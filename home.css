@@ -1,0 +1,95 @@
+@font-face { font-family: Nunito; src: url('./Nunito-bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; --paper: #fcf8ef; --ink: #282751; --leaf: #145540; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100svh; color: var(--ink); font: 700 18px/1.35 Nunito, 'Trebuchet MS', sans-serif;
+  background: radial-gradient(ellipse at 50% 40%, #fffef9, transparent 70%), var(--paper);
+  display: flex; flex-direction: column;
+}
+button, select { font: inherit; color: inherit; cursor: pointer; }
+a, button, select { touch-action: manipulation; }
+button, .label, .brand, header, .heading { display: flex; align-items: center; }
+button { min-height: 46px; gap: 9px; border-radius: 30px; border: 1.6px solid #dcd7ca; padding: 8px 18px; background: #fffdf7; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 4px solid #2369ce; outline-offset: 5px; }
+svg { flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+header { width: min(100%, 1300px); margin-inline: auto; padding: clamp(18px, 3.2vw, 42px) 5%; justify-content: space-between; gap: 10px; }
+.brand { gap: 11px; font-size: clamp(20px, 2.4vw, 25px); letter-spacing: -.8px; -webkit-text-stroke: .02em; }
+#parents { font-size: 16px; }
+main { width: min(94%, 1000px, 117svh); margin: auto; padding: 10px 12px clamp(36px, 8svh, 90px); }
+h1 { margin: 0 0 clamp(28px, 5svh, 56px); text-align: center; font-size: clamp(32px, 6vw, 62px); line-height: 1.15; letter-spacing: -.046em; -webkit-text-stroke: .027em; }
+h1 span { position: relative; }
+h1 span::after { content: ''; position: absolute; inset: auto -5% -.06em; height: .11em; border-radius: 65% 45% 45% 65%; background: #ffba42; transform: rotate(-3deg); }
+nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); }
+.choice {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center;
+  align-items: end; aspect-ratio: 500/460; border-radius: clamp(28px, 4vw, 44px);
+  text-decoration: none; box-shadow: inset 0 0 0 2px #ffffff38, 0 7px var(--edge), 0 16px 27px #35245612;
+  transition: transform .18s ease;
+}
+.space { background: radial-gradient(ellipse at 52% 47%, #6046b6, #252060 80%); --edge: #241e53; --accent: #ffdc65; --shadow: #e99731; color: var(--ink); }
+.garden { background: linear-gradient(160deg, #c0ebdc, #edf9d5 66%); --edge: #489678; --accent: #165741; --shadow: #103f32; color: #fffeed; }
+.scene, .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.backdrop { object-fit: cover; }
+.hero { position: absolute; left: 19%; top: 5%; width: 62%; height: 65%; object-fit: contain; transition: transform .3s ease; filter: drop-shadow(0 6px 3px #24174425); }
+.garden .hero { top: 14%; left: 20%; width: 60%; height: 57%; transform: rotate(-5deg); }
+.scene i { position: absolute; color: #ffeb9b; font-size: clamp(26px, 4.3vw, 54px); -webkit-text-stroke: .035em; font-style: normal; }
+.garden i { color: #35875f; }
+.scene i:first-of-type { top: 18%; left: 12%; transform: rotate(-13deg); }
+.scene i:nth-of-type(2) { top: 34%; right: 12%; transform: rotate(12deg); }
+.scene i:nth-of-type(3) { top: 44%; left: 15%; transform: rotate(12deg); }
+.garden i:first-of-type { top: 14%; left: 19%; color: #c7583f; }
+.garden i:nth-of-type(2) { top: 26%; right: 12%; color: #3771af; }
+.garden i:nth-of-type(3) { top: 39%; left: 11%; }
+.label { position: relative; justify-content: center; width: 75%; margin-bottom: 9%; border-radius: 100px; background: var(--accent); color: inherit; padding: .36em 0; font-size: clamp(27px, 3.9vw, 42px); letter-spacing: -.02em; -webkit-text-stroke: .025em; box-shadow: inset 0 3px #ffffff40, 0 5px var(--shadow); }
+.label svg { width: .72em; height: .72em; stroke-width: 2.8; position: absolute; right: 10%; }
+#notice { text-align: center; margin: 24px auto 0; font-size: 16px; }
+#notice:empty { display: none; }
+dialog { width: min(92vw, 490px); max-height: 90svh; padding: 0; border: 0; border-radius: 28px; color: inherit; background: var(--paper); box-shadow: 0 24px 80px #12112f44; }
+dialog::backdrop { background: #18163180; }
+form { padding: clamp(18px, 4vw, 32px); }
+.heading { justify-content: space-between; }
+h2 { margin: 0; letter-spacing: -.03em; }
+#close { width: 46px; padding: 0; justify-content: center; }
+label { display: block; font-size: 21px; margin: 22px 0 6px; }
+select { background: white; width: 100%; min-height: 50px; border: 1.6px solid #c9c4bc; border-radius: 13px; padding: 10px; font-size: 16px; }
+form p { font: 16px/1.45 system-ui, sans-serif; color: #4a495c; margin: 10px 0; }
+form a { font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; color: var(--leaf); }
+.save { justify-content: center; width: 100%; background: var(--ink); color: white; min-height: 54px; margin-top: 20px; border: 0; }
+@media (hover: hover) {
+  .choice:hover { transform: translateY(-4px); }
+  .choice:hover .hero { transform: rotate(4deg) scale(1.05); }
+  #parents:hover, #close:hover { background: #f0ecdf; }
+}
+.choice:active { transform: translateY(3px); }
+@media (max-width: 600px) and (orientation: portrait) {
+  main { width: min(100%, 440px); padding: 12px 6% 38px; }
+  nav { grid-template-columns: 1fr; gap: 22px; }
+  .choice { aspect-ratio: auto; height: clamp(192px, 32svh, 290px); }
+  .backdrop { object-position: 50% 53%; }
+  .label { font-size: clamp(24px, 3.6svh, 31px); margin-bottom: 5%; width: 72%; padding: .24em; }
+  .hero { top: 0; height: 68%; }
+  .garden .hero { top: 5%; height: 60%; }
+  .scene i { font-size: 32px; }
+  .garden i:nth-of-type(3) { top: 35%; left: 17%; }
+}
+@media (max-width: 480px) {
+  .brand { gap: 5px; font-size: 18px; }
+  .brand img { width: 32px; height: 32px; }
+  #parents { padding: 6px 11px; font-size: 14px; gap: 6px; }
+  #parents svg { width: 19px; }
+  h1 { margin-bottom: 24px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  header { padding-block: 8px; }
+  main { padding: 0 0 18px; width: min(92%, 146svh); }
+  h1 { font-size: 26px; margin-bottom: 14px; }
+  .label { font-size: 6svh; }
+  .scene i { font-size: 7svh; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-height: 620px) and (orientation: portrait) {
+  header { padding-block: 10px; }
+  main { padding-block: 6px 19px; }
+  .hero { top: 3%; height: 64%; }
+  h1 { margin-bottom: 19px; }
+}

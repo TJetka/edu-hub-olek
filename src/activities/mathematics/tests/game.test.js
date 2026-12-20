@@ -148,7 +148,7 @@ test('all planets use exactly the matching eight tasks including divisor lessons
     g.click('planet',i);
     assert.equal(g.run('S.mode'),'planet');
     assert.equal(g.run('S.setId'),417);
-    assert.deepEqual(JSON.parse(g.run('JSON.stringify(S.order)')),Array.from({length:8},(_,j)=>8*i+j));
+    assert.deepEqual(JSON.parse(g.run('JSON.stringify(S.order)')),JSON.parse(snapshot).order.slice(8*i,8*i+8));
     assert.equal(g.run('JSON.stringify(pool)'),tasks);
     const lessons=g.finish(i===2?1:0);
     assert.equal(lessons,i===3?12:0);
@@ -189,6 +189,66 @@ test('independent practice sessions resume after switching sets and reloading',(
   h.click('planet',2);
   assert.equal(h.run('S.index'),1);assert(h.run('S.current.hint'));
   assert.equal(h.run('S.order[1]'),17);
+});
+test('play 10, 5, 2 without changing question IDs, including full-mission saves before the lesson',()=>{
+  const storage=new Map(),g=game(storage);
+  g.click('start');
+  const expected=[30,31,27,28,29,24,25,26];
+  assert.deepEqual(JSON.parse(g.run('JSON.stringify(S.order.slice(24,32))')),expected);
+  g.run('S.order=Array.from({length:40},(_,i)=>i);saved()');
+  const h=game(storage);
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(S.order.slice(24,32))')),expected);
+  h.click('planet',3);
+  assert.equal(h.run('S.order.map(i=>pool[i].d).join()'),'10,10,5,5,5,2,2,2');
+  h.finish(0);
+  assert.equal(h.run('S.lessons.join()'),'10,5,2');
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(S.records.map(r=>r.i))')),expected);
+});
+test('resume an older divisibility attempt without reassigning answers or selected options',()=>{
+  const storage=new Map(),g=game(storage);
+  g.click('planet',3);
+  g.run('S.order=Array.from({length:8},(_,i)=>24+i);S.lessons=[2];go()');
+  for(let i=0;i<2;i++){
+    g.run('choose(S.current.choices.indexOf(problem().correct[0]))');g.click('next');
+  }
+  g.click('pick',1);
+  const before=g.run('JSON.stringify(S)');
+  const h=game(storage);
+  h.click('planet',3);
+  assert.equal(h.run('JSON.stringify(S)'),before);
+  h.run('S.order[3]=30;saved()');
+  assert.equal(h.run('readSlot(1,3)'),null);
+});
+test('pack full groups, explore every remainder, resume and return to an unscored example',()=>{
+  for(const [d,base] of [[10,20],[5,15],[2,8]]){
+    const storage=new Map(),g=game(storage);
+    g.click('planet',3);
+    g.run('S.index=S.order.findIndex(i=>pool[i].d==='+d+');S.records=S.order.slice(0,S.index).map(i=>({i,first:true}));go()');
+    assert.match(g.nodes.app.innerHTML,new RegExp('Pakuj po '+d));
+    g.click('teach');
+    assert.match(g.run('narration'),/pełne paczki po .*bez reszty/);
+    g.click('teach');g.click('adjust',-1);
+    const h=game(storage);
+    h.click('planet',3);
+    for(let i=0;i<=d;i++){
+      const body=h.nodes.app.innerHTML;
+      assert.equal((body.match(/class="pod full"/g)||[]).length,Math.floor((base+i)/d));
+      assert.equal((body.match(/class="empty"/g)||[]).length,(d-i)%d);
+      assert(body.includes('Liczba '+(base+i)+(i%d?' nie jest':' jest')+' podzielna przez '+d+'.'));
+      assert.equal(h.run('score()'),h.run('S.index'));
+      h.click('adjust',1);
+    }
+    h.click('teach');
+    assert.match(h.run('narration'),/ostatnią cyfrę/);
+    assert.equal((h.nodes.app.innerHTML.match(/class="pod full"/g)||[]).length,10/d);
+    h.click('back');assert.equal(h.run('S.extraStars'),d);
+    h.click('teach');h.click('teach');
+    assert.equal(h.run('S.extraStars'),undefined);
+    assert.match(h.nodes.app.innerHTML,/1 liczbę/);
+    h.run('choose(S.current.choices.findIndex(n=>!problem().correct.includes(n)))');
+    assert.match(h.nodes.app.innerHTML,/bez reszty/);
+    assert.equal((h.nodes.app.innerHTML.match(/<u>/g)||[]).length,4);
+  }
 });
 test('v1 results and attempts are retained, upcoming multiplications are updated',()=>{
   const storage=new Map(),g=game(storage);

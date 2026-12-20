@@ -2,6 +2,11 @@
 export const SERIES = 'milo-1000-v2';
 export const LIMIT = 1000;
 export const rules = {2:'0, 2, 4, 6, 8',5:'0 lub 5',10:'0'};
+export const endingRule = {
+  10:'Liczba podzielna przez dziesięć kończy się zerem.',
+  5:'Liczba podzielna przez pięć kończy się zerem albo piątką.',
+  2:'Liczba podzielna przez dwa ma na końcu zero, dwa, cztery, sześć lub osiem.'
+};
 export const SETS = 1000;
 export const SIZE = 8;
 export const MAIN = 5 * SIZE;
@@ -81,8 +86,8 @@ function divisible(d, count, min, max, roll) {
   }
 
   return {d, choices:[...choices], correct:[...choices].filter(n=>n%d===0),
-    hint:'Spójrz na ostatnią cyfrę. Szukaj '+rules[d]+'.',
-    spoken:'Spójrz na ostatnią cyfrę. '+(d===2?'Może to być zero, dwa, cztery, sześć lub osiem.':d===5?'Szukaj zera albo piątki.':'Szukaj zera.')};
+    hint:'Pełne paczki po '+d+', bez reszty. Szukaj na końcu '+rules[d]+'.',
+    spoken:'Pakuj po '+d+'. Nic nie może zostać. '+endingRule[d]};
 }
 
 export function signature(p) {

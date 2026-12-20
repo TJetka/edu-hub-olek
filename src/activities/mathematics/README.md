@@ -17,10 +17,16 @@ Publikację całego serwisu opisuje [README](../../../README.md). Poniższe pole
 | Dodawanie | Od sum do 10 po dopełnianie do pełnych setek |
 | Odejmowanie | Małe liczby, pełne dziesiątki i setki |
 | Mnożenie | Trzy podwojenia na początek, potem proste działania z 3, 5 i 10 oraz podwajanie liczb 11–14 lub pełnych dziesiątek. Iloczyny do 100 obowiązują też w finale i dogrywce |
-| Podzielność | Krótka lekcja przed każdą regułą, potem wybór jednej albo dwóch liczb |
+| Podzielność | Pakowanie gwiazdek po 10, potem po 5 i po 2. Po każdej lekcji wybór jednej albo dwóch liczb |
 | Wielki finał | Uzupełnianie luk i mieszane działania, ostatnia suma to 1000 |
 
 Dostępna jest też dogrywka z 6 zadaniami po ukończeniu pełnego testu. Każdy zestaw ma osobny zapis dla całej misji i każdej planety. Można wrócić przez Pauza → Ekran startowy i zmienić zestaw bez utraty postępu. Po powrocie do właściwego numeru **Gram dalej** wznawia pełną misję, a dotknięcie rozpoczętej planety wznawia jej trening. Tylko ukończone pełne testy trafiają do historii.
+
+## Jak pokazać podzielność
+
+Milo pakuje 20 gwiazdek po 10. Są dwie pełne paczki i nic nie zostaje. To właśnie znaczy, że liczba 20 jest podzielna przez 10. Dotknij **Dodaj 1**, a potem używaj **+** i **−**. Zapytaj dziecko, kiedy znów uda się spakować wszystkie gwiazdki bez reszty. Dopiero potem sprawdźcie, co podpowiada ostatnia cyfra. Przykłady z paczkami są bez punktów.
+
+Nowe treningi i misje pokazują dzielniki w kolejności 10, 5, 2. Rozpoczętą wcześniej lekcję lub rundę podzielności można dokończyć w poprzedniej kolejności. Numery zadań w zapisie, ich treść matematyczna i historia wyników pozostają bez zmian.
 
 ## Aktualizacja do wersji 1.1
 

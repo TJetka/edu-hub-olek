@@ -115,3 +115,33 @@ dialog h2 { margin: 0 0 25px; font-size: 28px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Keep the start action and adult preview notice within reach on short screens. */
+@media (max-height: 820px) {
+  .topbar { padding-block: 10px; min-height: 66px; }
+  main { padding-block: 8px 18px; min-height: calc(100svh - 125px); }
+  .home .eyebrow { display: none; }
+  .home h1 { font-size: clamp(36px, 6svh, 48px); margin-block: 8px 14px; }
+  .home .mascot { height: 74px; width: 94px; margin: 0 auto; }
+  .home .subtitle, fieldset { margin-bottom: 16px; }
+  .home-note { margin: 16px 0 0; }
+}
+@media (max-height: 690px) {
+  .home .subtitle, .home-note { display: none; }
+  .home .mascot { width: 74px; height: 60px; }
+  .home .start { min-height: 55px; padding-block: 10px; }
+  .home .level { min-height: 60px; padding-block: 10px; }
+  .reading-label { margin-top: 16px; }
+  .word-space { min-height: 135px; padding-block: 12px; }
+  .help { margin-bottom: 12px; }
+}
+@media (max-height: 490px) {
+  .home .mascot, body:has(.home) footer { display: none; }
+  .home h1 { font-size: 30px; margin: 0 0 8px; }
+  .home h1 br { display: none; }
+  .home h1 em::before { content: ' '; }
+  .home .levels { flex-direction: row; }
+  .home .level { padding: 8px; }
+  .home .level small { display: none; }
+  .home .level strong { font-size: 16px; }
+}

@@ -3,11 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test:reading": "npm --prefix src/activities/reading run check",
     "test:math": "npm --prefix src/activities/mathematics run check",
     "test": "npm run test:reading && npm run test:math",
-    "check": "npm test"
+    "check": "npm run build && npm test && npm run test:hub",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "test:hub": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/journeys.cjs",
+    "publish:pages": "npm run check && node scripts/publish.mjs"
   }
 }

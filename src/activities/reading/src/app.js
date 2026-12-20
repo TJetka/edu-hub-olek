@@ -4,6 +4,7 @@ import { currentWord, drawRound, initialState, transition } from './round.js';
 
 const app = document.querySelector('#app');
 const homeButton = document.querySelector('#home-button');
+const hubLink = document.querySelector('.topbar .hub-link');
 const dialog = document.querySelector('#exit-dialog');
 const announcement = document.querySelector('#announcement');
 let state = initialState();
@@ -80,6 +81,7 @@ function roundView() {
     <p class="help">${split ? icon(state.index === 0 ? 'hand' : 'speaker') + 'Dotknij sylaby, żeby jej posłuchać.' : 'Czytaj w swoim tempie.'}</p>
     ${state.error ? `<div class="audio-error" role="alert"><p>Nie udało się odtworzyć dźwięku.</p>${button('retryAudio', 'Spróbuj ponownie', 'speaker', 'secondary')}</div>` : ''}
     <div class="actions">${actions}</div>
+    ${buildInfo.mode === 'public-preview' ? '<p class="preview-note">Wersja próbna. Czytaj razem z dorosłym.</p>' : ''}
   </section>`;
 }
 
@@ -122,6 +124,7 @@ function render(previous) {
   const action = focused?.dataset?.action;
   const index = focused?.dataset?.index;
   homeButton.hidden = state.screen !== 'round';
+  if (hubLink) hubLink.hidden = state.screen === 'round';
   if (loadError) {
     app.innerHTML = `<section class="load-error"><p role="alert">Nie udało się wczytać słów. Spróbuj ponownie.</p>${button('reload', 'Spróbuj ponownie', 'repeat')}</section>`;
     return;
@@ -220,6 +223,15 @@ async function load() {
     catalogue = validateCatalogue(rawCatalogue, { allowDraftAudio: buildInfo.mode === 'preview' });
     state = initialState(buildInfo.levels.includes(state.level) ? state.level : buildInfo.levels[0]);
   } catch { loadError = true; }
+  if (!loadError && hubLink && location.hash) {
+    const level = hubLink.dataset.levels.split(',').indexOf(location.hash.slice(1)) + 1;
+    if (buildInfo.levels.includes(level)) {
+      history.replaceState(null, '', location.pathname);
+      state = initialState(level);
+      startRound();
+      return;
+    }
+  }
   render();
 }
 load();

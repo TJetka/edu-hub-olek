@@ -470,6 +470,12 @@ section.pause h2{font-size:26px}
  .routes .place{font-size:13px}
  .launch .smallLink{font-size:13px;min-height:34px;margin:-10px 0}
 }
+@media(max-width:350px){
+ header{padding-inline:10px}
+ header .tools{gap:5px}
+ header [data-a="info"]{padding-inline:10px;white-space:nowrap;font-size:14px}
+}
+header .round {min-width:44px;min-height:44px}
 
 </style></head>
 <body>
@@ -825,6 +831,9 @@ function makeSet(id, archived=[]) {
 const levels=['Dodawanie','Odejmowanie','Mnożenie','Podzielność','Wielki finał','Dogrywka'];
 const $=id=>document.getElementById(id);
 const app=$('app'), head=$('head'),dialog=$('overlay'),pane=$('pane');
+// The standalone download has no parent page or shared settings.
+const hub = location.protocol === 'file:' ? null : $('hub-navigation');
+const hubLink = hub?.innerHTML || '';
 const iconPaths={
  chevron:'<path d="M5 9l7 7 7-7" stroke-width="2.8"/>',
  dice:'<g transform="rotate(12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" stroke="none"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke="#38275b" stroke-width="2.8"/></g>',
@@ -953,7 +962,8 @@ function migrate(){
   put(key+'.selected',id);
 }
 migrate();
-let selectedId=get(key+'.selected')||1;
+const selectedSet=()=>{const id=get(key+'.selected');return validId(id)?id:1};
+let selectedId=selectedSet();
 let pool=makeSet(selectedId);
 const saved=()=>{
  if(!put(slot(S.setId,scope(S)),S)&&!warned){warned=true;toast('Po zamknięciu gry wynik może zniknąć. Brakuje miejsca na zapis.')}
@@ -1012,7 +1022,7 @@ function celebrate(big=false){
 }
 function toolbar(){
  let home=screen==='home';
- head.innerHTML=(home?btn('info',icon('users')+'Dla rodzica','round'):('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
+ head.innerHTML=(home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
  '<div class="tools">'+circle('sound',audioOn?'sound':'mute',audioOn?'Wyłącz dźwięk':'Włącz dźwięk')+(document.fullscreenEnabled?circle('full',document.fullscreenElement?'mini':'full',document.fullscreenElement?'Zamknij pełny ekran':'Pełny ekran'):'')+'</div>'
 }
 function mount(next,html,read='',say=true){
@@ -1043,7 +1053,7 @@ function drawSet(){
  pickSet(n>=selectedId?n+1:n);
 }
 function home(){
- selectedId=get(key+'.selected')||1;
+ selectedId=selectedSet();
  S=readSlot(selectedId);
  pool=S?restoreTasks(S):makeSet(selectedId);
  const ongoing=S&&!finished();
@@ -1223,7 +1233,7 @@ function end(say=true){
  const links=btn('report',icon('users')+'Wyniki','soft')+
    (single?btn('replay',icon('retry')+'Jeszcze raz','soft'):btn('home',icon('home')+'Menu','soft'));
  mount('end','<section class="pause">'+cat+'<h2>'+headline+'</h2><div class="score">'+star+count+' / '+S.order.length+
-   '</div><p>'+caption+'</p><div class="row">'+actions+'</div><div class="row">'+links+'</div></section>',
+   '</div><p>'+caption+'</p><div class="row">'+actions+'</div><div class="row">'+links+hubLink+'</div></section>',
    headline+' '+(main?'Wszystkie pięć planet zdobyte! ':'')+'Twój wynik to '+num(count)+'. '+
    (m?'Możesz jeszcze raz poćwiczyć trudniejsze zadania. ':'')+(main?'Chcesz więcej? Wybierz dogrywkę!':''),say);
  if(say){celebrate(true);music([523,659,784,1047,1319])}
@@ -1306,6 +1316,8 @@ function download(){
  for(let id of ['app','head'])copy.querySelector('#'+id).removeAttribute('inert');
  for(let id of ['toast','overlay'])copy.querySelector('#'+id).hidden=true;
  copy.querySelector('body').className='';
+ copy.querySelector('#hub-navigation')?.remove();
+ copy.querySelector('link[rel="icon"]')?.remove();
  copy.querySelectorAll('script[src]').forEach(x=>x.remove());
  let file=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}));
  const a=document.createElement('a');a.href=file;a.download='Kosmiczne_liczby.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),4000)
@@ -1339,7 +1351,7 @@ document.addEventListener('click',event=>{
   case 'sound':audioOn=!audioOn;put(key+'.sound',audioOn);toolbar();if(audioOn)speak(narration||'Cześć! Tu kot Milo. Lecimy razem?');else hush();break;
   case 'listen':clearTimeout(handle);speak(narration,true);if(screen==='game'&&S.current.outcome==='yes'&&!S.current.hint&&!S.current.errors.length){let action=app.querySelector('.act');if(!action.querySelector('button'))action.insertAdjacentHTML('beforeend',btn('next','Dalej'))}break;
   case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Pełny ekran jest niedostępny.'));break;
-  case 'pause':popup('Pauza','<p>Możesz wrócić do tej samej zagadki.</p>',btn('close',icon('play')+'Graj dalej')+btn('home',icon('home')+'Ekran startowy','soft')+btn('info',icon('users')+'Dla rodzica','soft'));break;
+  case 'pause':popup('Pauza','<p>Możesz wrócić do tej samej zagadki.</p>',btn('close',icon('play')+'Graj dalej')+btn('home',icon('home')+'Ekran startowy','soft')+btn('info',icon('users')+'Dla rodzica','soft')+hubLink);break;
   case 'info':parentPanel();break;
   case 'report':popup('Zestaw '+S.setId+' · Wyniki',report(),btn('close','Wróć'));break;
   case 'history':historyPanel();break;
@@ -1359,7 +1371,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target?.id==='setNumber'&&!dialog.hidden){e.preventDefault();selectTest();return}
  if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
  if(e.key==='Tab'&&!dialog.hidden){
-  let buttons=pane.querySelectorAll('button,input,summary'),first=buttons[0],last=buttons[buttons.length-1];
+  let buttons=pane.querySelectorAll('button,input,summary,a[href]'),first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
@@ -1370,6 +1382,14 @@ window.addEventListener('resize',resize);
 document.fonts.ready.then(resize);
 try{speechSynthesis.getVoices()}catch{}
 stars();home();
+if(hubLink){
+ const shortcut=location.hash.slice(1);
+ const planetIndex=hub.dataset.planets.split(',').indexOf(shortcut);
+ if(shortcut==='rodzic')parentPanel();
+ else if(planetIndex>=0)playPlanet(planetIndex);
+ if(shortcut==='rodzic'||planetIndex>=0)history.replaceState(null,'',location.pathname);
+}
+window.addEventListener('pagehide',hush);
 
 </script>
 </body></html>

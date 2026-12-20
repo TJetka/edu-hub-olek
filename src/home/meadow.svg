@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 460">
+  <defs>
+    <g id="flower">
+      <path d="M0 8v46m0-19q-17 1-19-14Q-3 21 0 35m1 9q18-1 19-17Q3 29 1 44" fill="#459465" stroke="#459465" stroke-width="3"/>
+      <path fill="#fffdf3" d="M-6-10C-7-26 8-26 7-10 17-21 26-9 13-3 30 1 21 15 10 7 16 24 1 25 0 12-4 26-19 20-10 7-26 14-27-4-13-3-26-12-13-21-6-10"/>
+      <circle r="7" fill="#ffb628"/>
+    </g>
+    <path id="cloud" d="M0 38Q0 14 26 19C29-11 71-14 77 19Q110 11 113 38Z" fill="#fffff2"/>
+  </defs>
+  <circle cx="410" cy="74" r="34" fill="#ffd561"/>
+  <g fill="none" stroke="#f5ab37" stroke-width="4.5" stroke-linecap="round">
+    <path d="M410 21v8m-39 6 6 6m-20 33h9m88 0h9m-19-33 6-6m-6 71 6 6"/>
+  </g>
+  <use href="#cloud" x="327" y="64"/><use href="#cloud" x="-14" y="30"/>
+  <path d="M0 267Q90 219 246 304Q376 216 500 249V460H0" fill="#a2d497"/>
+  <path d="M0 286Q134 245 294 328T500 310V460H0" fill="#83c699"/>
+  <path d="M0 374Q165 293 278 322T500 276V460H0" fill="#66b792"/>
+  <use href="#flower" transform="translate(61 286) rotate(-15)"/><use href="#flower" transform="translate(458 319) rotate(15) scale(.8)"/>
+  <use href="#flower" transform="translate(417 275) rotate(-8) scale(.58)"/>
+  <path d="M17 354q2-9-4-18m9 17q2-9 9-12m53-44q4-8-1-14m6 15q1-8 9-11m370 88q0-12-7-17m13 14 8-14" stroke="#308966" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

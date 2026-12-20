@@ -6,10 +6,10 @@ import { isMain, ROOT } from './validate.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.wav': 'audio/wav' };
+  '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8' };
 
 /** Serve only generated assets; never expose the checkout, review files or secrets. */
-export function createStaticServer(directory, { basePath = '/first-reading' } = {}) {
+export function createStaticServer(directory, { basePath = '/first-reading', mount = false } = {}) {
   if (!/^\/[a-z][a-z0-9-]*$/.test(basePath)) throw new Error('Invalid server base path');
   return createServer(async (request, response) => {
     try {
@@ -18,12 +18,14 @@ export function createStaticServer(directory, { basePath = '/first-reading' } = 
       if (path === '/' || path === basePath) {
         response.writeHead(302, { Location: `${basePath}/` }).end(); return;
       }
-      const pieces = path.split('/');
+      if (mount && !path.startsWith(basePath + '/')) { response.writeHead(404).end(); return; }
+      const relative = mount ? path.slice(basePath.length) : path;
+      const pieces = relative.split('/');
       if (pieces.some((piece) => piece.startsWith('.') || piece.includes('\\') || piece.includes('\0'))) {
         response.writeHead(404).end(); return;
       }
       const base = await realpath(directory);
-      const file = await realpath(resolve(directory, `.${path}${path.endsWith('/') ? 'index.html' : ''}`));
+      const file = await realpath(resolve(directory, `.${relative}${relative.endsWith('/') ? 'index.html' : ''}`));
       if (!file.startsWith(`${base}${sep}`) || !(await stat(file)).isFile() || !TYPES[extname(file)]) {
         response.writeHead(404).end(); return;
       }

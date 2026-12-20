@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8ef">
+  <meta name="description" content="Poćwicz liczenie z kotem Milo i czytanie po jednej sylabie.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Liczę i czytam</title>
+  <link rel="icon" href="./star.svg">
+  <link rel="stylesheet" href="./home.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./star.svg" alt="" width="44" height="44">Liczę i czytam</div>
+    <button id="parents" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.5"/><circle cx="17.5" cy="11" r="2.6"/><path d="M2 20v-1a6 6 0 0 1 12 0v1m0-3a4.5 4.5 0 0 1 8 3"/></svg>
+      Dla rodzica
+    </button>
+  </header>
+  <main>
+    <h1>Co <span>dziś</span> robimy?</h1>
+    <nav aria-label="Wybierz zabawę">
+      <a id="maths" href="./licze/" class="choice space">
+        <span class="scene" aria-hidden="true">
+          <img class="backdrop" src="./space.svg" alt="">
+          <img class="hero" src="./milo.svg" alt="">
+          <i>2</i><i>+</i><i>3</i>
+        </span>
+        <span class="label">Liczę<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <a id="reading" href="./czytam/" class="choice garden">
+        <span class="scene" aria-hidden="true">
+          <img class="backdrop" src="./meadow.svg" alt="">
+          <img class="hero" src="./book.svg" alt="">
+          <i>a</i><i>b</i><i>c</i>
+        </span>
+        <span class="label">Czytam<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </nav>
+    <p id="notice" role="status"></p>
+  </main>
+  <dialog aria-labelledby="parent-title">
+    <form>
+      <div class="heading">
+        <h2 id="parent-title">Dla rodzica</h2>
+        <button id="close" type="button" aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <p>Wybierz, co otworzy się po dotknięciu obrazka. Skróty zostaną w tej przeglądarce.</p>
+      <label for="maths-choice">Liczę</label>
+      <select id="maths-choice" name="maths">
+        <option value="">Menu z pięcioma planetami</option>
+        <option value="dodawanie">Dodawanie · 8 zadań</option>
+        <option value="odejmowanie">Odejmowanie · 8 zadań</option>
+        <option value="mnozenie">Mnożenie · 8 zadań</option>
+        <option value="podzielnosc">Podzielność · 8 zadań</option>
+        <option value="final">Wielki finał · 8 zadań</option>
+      </select>
+      <p>Planeta korzysta z ostatnio wybranego zestawu. Przerwane zadania można dokończyć.</p>
+      <a href="./licze/#rodzic">Zestawy i wyniki z matematyki →</a>
+      <label for="reading-choice">Czytam</label>
+      <select id="reading-choice" name="reading">
+        <option value="">Wybór poziomu</option>
+        <option value="proste">Proste słowa · 12 słów</option>
+        <option value="trudniejsze">Trudniejsze słowa · 12 słów</option>
+      </select>
+      <p>Czytajcie razem. Słowa i nagrania są jeszcze w wersji próbnej. Dziecko samo decyduje, kiedy przejść dalej. Nie zapisujemy wyników czytania.</p>
+      <button class="save" type="submit">Zapisz</button>
+    </form>
+  </dialog>
+</body>
+</html>

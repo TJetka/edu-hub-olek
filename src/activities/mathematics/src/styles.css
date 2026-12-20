@@ -367,3 +367,9 @@ section.pause h2{font-size:26px}
  .routes .place{font-size:13px}
  .launch .smallLink{font-size:13px;min-height:34px;margin:-10px 0}
 }
+@media(max-width:350px){
+ header{padding-inline:10px}
+ header .tools{gap:5px}
+ header [data-a="info"]{padding-inline:10px;white-space:nowrap;font-size:14px}
+}
+header .round {min-width:44px;min-height:44px}

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { audioPaths, catalogueCounts, validateCatalogue } from '../src/catalogue.js';
 import { checkRelease, readClip, sha256, wordHash } from './content.mjs';
@@ -25,8 +25,8 @@ export async function validatePublicAudio(catalogue, manifest, root) {
   return count;
 }
 
-/** Publish an app entry at the existing Pages main/root source, using source-relative assets. */
-export async function buildPages({ root = ROOT } = {}) {
+/** Validate the public preview and write its entry into the activity or hub build. */
+export async function buildPages({ root = ROOT, destination = root } = {}) {
   const catalogueBytes = await readFile(resolve(root, 'word-catalogue.json'));
   const catalogue = validateCatalogue(JSON.parse(catalogueBytes));
   checkRelease(catalogue.words);
@@ -50,10 +50,10 @@ export async function buildPages({ root = ROOT } = {}) {
     catalogueHash: sha256(catalogueBytes), publicAudioManifestHash: sha256(manifestBytes),
     sourceHash, sourceHashes, gitSHA, node: process.version, counts: catalogueCounts(catalogue.words),
     audioFiles, voice: manifest.settings?.voice ?? null, reviewStatus: 'pending' };
-  // All content/audio gates pass before publishing any root entry or metadata.
-  await writeFile(resolve(root, 'build-info.json'), `${JSON.stringify(metadata, null, 2)}\n`);
-  await writeFile(resolve(root, 'index.html'), html);
-  await writeFile(resolve(root, '.nojekyll'), '');
+  await mkdir(destination, { recursive: true });
+  await writeFile(resolve(destination, 'build-info.json'), `${JSON.stringify(metadata, null, 2)}\n`);
+  await writeFile(resolve(destination, 'index.html'), html);
+  await writeFile(resolve(destination, '.nojekyll'), '');
   return metadata;
 }
 

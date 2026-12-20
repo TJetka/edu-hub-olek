@@ -28,6 +28,14 @@ Milo pakuje 20 gwiazdek po 10. Są dwie pełne paczki i nic nie zostaje. To wła
 
 Nowe treningi i misje pokazują dzielniki w kolejności 10, 5, 2. Rozpoczętą wcześniej lekcję lub rundę podzielności można dokończyć w poprzedniej kolejności. Numery zadań w zapisie, ich treść matematyczna i historia wyników pozostają bez zmian.
 
+## Kosmiczne naleśniki
+
+Pod planetami wybierz **Kosmiczne naleśniki**. To pięć krótkich lotów bez punktów i limitu czasu. Milo ma odwiedzić każdą stację raz. Patelnia dodaje naleśniki, błyskawica podwaja zapas, a łakomczuch część zjada. Wybierz kolejność i dotknij **Podaj!**. Ufoludki dzielą się po równo. Na osobnym talerzu widać resztę.
+
+W pierwszym locie Milo ma 3 naleśniki. Dwa ufoludki chcą po 4. Jeśli najpierw podwoisz zapas, a potem dodasz jeden, będzie 7. Na talerzach znajdą się po 3 naleśniki, jeden zostanie. Użyj **Cofnij** i zamień kolejność stacji. Co się zmieniło? Żarówka pomaga znaleźć następny ruch albo pokazuje, ile ruchów warto cofnąć.
+
+Gra zapisuje tylko bieżący lot, trasę i informację o podaniu naleśników. Ten zapis jest wspólny dla wszystkich numerów zestawów i niezależny od testu. Możesz też wybrać grę jako skrót w ustawieniach rodzica.
+
 ## Aktualizacja do wersji 1.1
 
 W tej samej przeglądarce pod dotychczasowym adresem gra zachowuje historię oraz przenosi ostatni zapis z poprzedniej serii do 1000. Rozwiązane działania zachowują swoje pierwotne treści w wynikach. Nowe mnożenia są łatwiejsze. Wcześniejszy generator odtwarza kolejność pozostałych zadań. Ta sama seria i numer dają wciąż te same działania, również w treningu pojedynczej planety.
@@ -50,6 +58,8 @@ Polecenie buduje samodzielny HTML i sprawdza wszystkie zestawy, poprawność odp
 |---|---|
 | src/questions.js | Zakresy, typy zadań, obliczanie rozwiązań i podpowiedzi |
 | src/app.js | Ekrany, punkty, mowa, zapis i historia |
+| src/pancakes.js i src/cafe.js | Loty, trasy, podział porcji, podpowiedzi i ekran dodatkowej gry |
+| src/pancakes.css i src/pancakes.svg | Mapa, stacje, ufoludki i naleśniki |
 | src/layout.html i src/styles.css | Układ i własne ilustracje wektorowe |
 | src/Nunito-bold.woff i src/OFL.txt | Osadzony fragment fontu Nunito oraz licencja |
 | scripts/build.js | Łączenie plików w jeden dokument |

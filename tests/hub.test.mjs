@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
-import { links, levels, planets, preferences, readPreferences, savePreferences } from '../src/shared/preferences.js';
+import { links, levels, mathsChoices, planets, preferences, readPreferences, savePreferences } from '../src/shared/preferences.js';
 import { SERIES, makeSet } from '../src/activities/mathematics/src/questions.js';
 import { audioPaths, validateCatalogue } from '../src/activities/reading/src/catalogue.js';
 import { drawRound } from '../src/activities/reading/src/round.js';
@@ -17,6 +17,8 @@ test('only known shortcuts survive broken or unexpected parent settings', () => 
   }
   assert.deepEqual(links({ maths: 'final', reading: 'proste' }),
     { maths: './licze/#final', reading: './czytam/#proste' });
+  assert.equal(links({ maths: 'nalesniki' }).maths, './licze/#nalesniki');
+  assert.equal(planets.length, 5);
 });
 
 test('storage failure keeps both menus available and never touches maths history', t => {
@@ -47,7 +49,7 @@ test('both routes work below a nested Pages path and expose matching parent shor
     const target = (await file(path + '/index.html')).match(/class="hub-link" href="([^"]+)"/)[1];
     assert.equal(new URL(target, base).pathname, '/edu-hub-olek/');
   }
-  assert.deepEqual([...home.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]), [...planets, ...levels]);
+  assert.deepEqual([...home.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]), [...mathsChoices, ...levels]);
   assert.ok(math.includes('data-planets="' + planets.join(',') + '"'));
   assert.ok(read.includes('data-levels="' + levels.join(',') + '"'));
   assert.match(read, /<dialog[\s\S]*class="hub-link"/);

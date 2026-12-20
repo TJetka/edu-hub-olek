@@ -1,5 +1,7 @@
 
 import {SERIES, SETS, MAIN, BONUS, SIZE, makeSet, rules, endingRule} from './questions.js';
+import {newFlight, validFlight, flightMove, portions} from './pancakes.js';
+import {breakfast, cafeScreen} from './cafe.js';
 
 
 const levels=['Dodawanie','Odejmowanie','Mnożenie','Podzielność','Wielki finał','Dogrywka'];
@@ -215,7 +217,7 @@ function celebrate(big=false){
 }
 function toolbar(){
  let home=screen==='home';
- head.innerHTML=(home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
+ head.innerHTML=(screen==='cafe'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
  '<div class="tools">'+circle('sound',audioOn?'sound':'mute',audioOn?'Wyłącz dźwięk':'Włącz dźwięk')+(document.fullscreenEnabled?circle('full',document.fullscreenElement?'mini':'full',document.fullscreenElement?'Zamknij pełny ekran':'Pełny ekran'):'')+'</div>'
 }
 function mount(next,html,read='',say=true){
@@ -260,7 +262,38 @@ function home(){
  const launch=btn(ongoing?'go':'start',icon('play')+(ongoing?'GRAM DALEJ':'START'),'btn start');
  const planets='<div class="routes"><h2>Wybierz planetę <span>· 8 zadań</span></h2>'+course(-1,true)+'</div>';
  mount('home','<section class="lobby"><div class="cover"><div class="title"><h1>Kosmiczne<span>liczby</span></h1>'+picker+
-   '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+'</section>');
+   '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+
+   btn('pancakes',breakfast+'Kosmiczne naleśniki'+icon('play'),'bonus-game')+'</section>');
+}
+
+const cafeKey='kosmiczne.nalesniki-v1';
+let flight,showClue=false;
+function openCafe(){
+ const previous=get(cafeKey);
+ flight=validFlight(previous)?previous:newFlight();
+ showClue=false;
+ drawFlight(flight.route.at(-1));
+}
+function drawFlight(from,action=''){
+ const {html,read,win}=cafeScreen(flight,showClue,from,{btn,icon,circle});
+ mount('cafe',html,read);
+ if(action==='serve'&&win){celebrate(true);music([523,659,784,1047])}
+ else if(action==='visit')music([392,523+flight.route.length*66]);
+ const focus=win?'another':flight.served?'undo':portions(flight).ready?'serve':'visit';
+ const target=showClue?'.suggested, [data-a="undo"]:not(:disabled)':'[data-a="'+focus+'"]:not(:disabled)';
+ app.querySelector(target)?.focus({preventScroll:true});
+}
+function playFlight(action,id){
+ if(screen!=='cafe')return;
+ const from=flight.route.at(-1);
+ if(action==='clue')showClue=!showClue;
+ else{
+   const next=flightMove(flight,action,id);
+   if(next===flight)return;
+   flight=next;showClue=false;
+   if(!put(cafeKey,flight)&&!warned){warned=true;toast('Po zamknięciu gry trasa może zniknąć.')}
+ }
+ drawFlight(action==='another'?undefined:from,action);
 }
 function playPlanet(n){
  if(!Number.isInteger(n)||n<0||n>=5)return;
@@ -504,7 +537,8 @@ function parentPanel(){
  const text=ongoing?'Zestaw '+S.setId+' · '+(isPractice?levels[scope(S)]:'Test')+' · Zadanie '+(S.index+1)+' z '+S.order.length+'.':
     'Wybrany zestaw '+selectedId+'.';
  popup('Dla rodzica','<p>'+text+'</p><p>Każdy z 1000 zestawów ma stałe zadania. Kliknij START, żeby przejść cały test. Wybierz planetę, żeby poćwiczyć 8 zadań osobno.</p>'+
-    '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>',
+    '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>'+
+    '<details><summary>Kosmiczne naleśniki</summary><p>Osobna gra bez punktów. Odwiedź każdą stację raz. Patelnia dodaje naleśniki, błyskawica podwaja zapas, a łakomczuch część zjada. Zmień kolejność, żeby każdy dostał tyle, ile zamówił. Gra zapamiętuje lot i trasę w tej przeglądarce.</p></details>',
     (location.protocol==='file:'?'':btn('download',icon('down')+'Zapisz grę offline','soft'))+btn('close','Wróć','soft'))
 }
 function setPanel(){
@@ -569,6 +603,8 @@ document.addEventListener('click',event=>{
   case 'go':go();break;
   case 'last':lastResult();break;
   case 'planet':playPlanet(Number(b.dataset.k));break;
+  case 'pancakes':openCafe();break;
+  case 'visit':case 'serve':case 'undo':case 'clue':case 'another':playFlight(a,Number(b.dataset.k));break;
   case 'replay':start('planet',S.setId,scope(S));break;
   case 'random':drawSet();break;
   case 'recent':pickSet(Number(b.dataset.k));break;
@@ -608,7 +644,7 @@ document.addEventListener('click',event=>{
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeModal()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target?.id==='setNumber'&&!dialog.hidden){e.preventDefault();selectTest();return}
- if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
+ if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cafe')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
  if(e.key==='Tab'&&!dialog.hidden){
   let buttons=pane.querySelectorAll('button,input,summary,a[href]'),first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -621,11 +657,18 @@ window.addEventListener('resize',resize);
 document.fonts.ready.then(resize);
 try{speechSynthesis.getVoices()}catch{}
 stars();home();
-if(hubLink){
+function openShortcut(){
  const shortcut=location.hash.slice(1);
  const planetIndex=hub.dataset.planets.split(',').indexOf(shortcut);
+ if(shortcut!=='rodzic'&&shortcut!=='nalesniki'&&planetIndex<0)return;
+ if(!dialog.hidden)closeModal(false);
  if(shortcut==='rodzic')parentPanel();
- else if(planetIndex>=0)playPlanet(planetIndex);
- if(shortcut==='rodzic'||planetIndex>=0)history.replaceState(null,'',location.pathname);
+ else if(shortcut==='nalesniki')openCafe();
+ else playPlanet(planetIndex);
+ history.replaceState(null,'',location.pathname);
+}
+if(hubLink){
+ openShortcut();
+ window.addEventListener('hashchange',openShortcut);
 }
 window.addEventListener('pagehide',hush);

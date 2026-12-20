@@ -6,6 +6,11 @@
 such as **Dodawanie** to open or resume eight questions. Restore each menu by
 choosing the first option. Settings and maths history stay in this browser.
 
+The [divisibility planet](https://tjetka.github.io/edu-hub-olek/licze/#podzielnosc)
+uses packs of 10, 5 and 2. In [Kosmiczne naleśniki](https://tjetka.github.io/edu-hub-olek/licze/#nalesniki)
+the child plans five deliveries, changes the order of the stops and shares the
+pancakes. This optional game has its own local save and no score.
+
 Reading is a self-paced preview. Read together until the Polish recordings
 and syllables have been reviewed. No reading scores or history are collected.
 Reading clips are local. Maths narration uses the browser's Polish voice, which

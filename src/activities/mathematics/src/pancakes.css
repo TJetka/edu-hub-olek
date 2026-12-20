@@ -1,0 +1,145 @@
+/* A side trip below the five scored planets. */
+.lobby{gap:clamp(16px,3.2svh,32px);padding-bottom:4svh}
+@media(min-width:621px) and (min-height:541px) and (orientation:landscape){
+  .lobby{padding-bottom:2svh;gap:2.5svh}
+  .lobby .cover{width:min(77vw,102svh,1080px)}
+  .lobby h1{font-size:min(8.7vw,10.5svh,116px)}
+  .lobby .title{gap:2.4svh}
+  .lobby .routes{gap:3.4svh}
+}
+.bonus-game{
+  min-height:50px;padding:4px 19px 4px 12px;border-radius:28px;gap:12px;
+  background:linear-gradient(165deg,#574097,#322364);box-shadow:0 4px #1c134b;
+  border:2px solid #ffc96e;color:#ffe79e;font-size:clamp(16px,2.4svh,21px)
+}
+.bonus-game svg:first-child{width:49px;transform:rotate(-9deg)}
+.bonus-game .play{width:.8em}
+.cafe{
+  width:min(94%,800px);display:flex;flex-direction:column;align-items:center;
+  gap:clamp(12px,2.1svh,24px);padding:1svh 0 4svh;
+}
+.flight-title,.order,.flight-note,.flight-controls,.serving,.leftovers,.cargo,.faces{
+  display:flex;align-items:center;justify-content:center;gap:12px
+}
+.flight-title h2{color:#ffdc6b;font-size:clamp(21px,4.2svh,39px);line-height:1.1;text-shadow:0 3px #8e3d67}
+.flight-title span{font-size:clamp(15px,2.4svh,21px);color:var(--lilac);white-space:nowrap}
+.order{flex-direction:column;gap:3px;font-size:clamp(19px,3.1svh,30px)}
+.faces{gap:0}
+.diner,.diner svg,.guest .plate{display:block;width:100%}
+.faces .diner{width:min(9vw,7.3svh,65px)}
+.faces .guest:nth-child(even){transform:rotate(8deg)}
+.faces .guest:nth-child(odd){transform:rotate(-8deg)}
+.flight-map,.dinner{
+  width:100%;height:clamp(218px,40svh,410px);position:relative;
+  background:radial-gradient(ellipse,#6643ca42,transparent 71%)
+}
+.flight-path{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.flight-path ellipse,.flight-path polyline{fill:none;stroke:#cbbaff68;stroke-width:2.5;stroke-dasharray:3 10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flight-path polyline{stroke:var(--mango);stroke-width:4;stroke-dasharray:6 9}
+.stop{
+  position:absolute;translate:-50% -50%;width:clamp(70px,min(22vw,15.2svh),144px);aspect-ratio:1;
+  background:var(--world);border-radius:50%;border:2px solid #fff9;box-shadow:0 6px 0 var(--shadow),0 12px 19px #0903266b;
+  padding:0;isolation:isolate
+}
+.stop:before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 35% 20%,#fff6,transparent 56%),linear-gradient(155deg,transparent 52%,#54148088);z-index:-1}
+.stop.pan{--world:#43e3be;--shadow:#1476ad}
+.stop.cloner{--world:#6e9aff;--shadow:#4238b8}
+.stop.muncher{--world:#ff957c;--shadow:#b63b84}
+.stop svg{width:100%;height:100%}
+.stop b{
+  position:absolute;bottom:-13%;line-height:1.1;color:#23205d;border-radius:14px;
+  min-width:68%;padding:2px 6px;background:#fff;box-shadow:0 3px #b1a2ed;font-size:clamp(23px,4.4svh,42px)
+}
+.stop:disabled{background:#393774;box-shadow:0 4px #19165a;border:2px dashed #bdafff}
+.stop:disabled svg{opacity:.3}
+.stop:disabled b{background:#d3d4ff}
+.stop small{
+  position:absolute;left:-4%;top:0;border-radius:50%;width:1.55em;line-height:1.55em;
+  background:var(--mint);color:var(--navy);font-size:clamp(16px,2.7svh,26px)
+}
+.stop.suggested{box-shadow:0 0 0 6px var(--mango),0 0 36px #ffcf52}
+.pilot{
+  width:clamp(70px,min(23vw,16svh),160px);position:absolute;translate:-50% -54%;
+  pointer-events:none;animation:travel .42s ease-in-out;filter:drop-shadow(0 6px 6px #16084269)
+}
+.flight-map:has(.stop:disabled) .pilot{width:clamp(45px,min(14vw,9.5svh),90px);translate:-46% -67%}
+@keyframes travel{from{left:var(--from-x);top:var(--from-y)}50%{transform:translateY(-13%) rotate(9deg)}}
+.cargo{
+  position:absolute;left:50%;translate:-50% -50%;gap:7px;min-width:2.7em;
+  border-radius:38px;font-size:clamp(25px,4.6svh,42px);line-height:1.1;padding:5px 12px;
+  background:#231950;border:2px solid #ffc761;box-shadow:0 4px #170f40
+}
+.cargo svg{width:1.2em}
+.flight-map:has(.stop:enabled):not(:has(.stop:disabled)) .cargo{margin-top:min(10.3svh,14vw,100px)}
+.flight-note{min-height:48px;font-size:clamp(18px,3.1svh,28px);text-wrap:balance;line-height:1.15}
+.flight-controls{min-height:58px}
+.flight-controls button{min-height:46px}
+.flight-controls .circle{padding:0}
+.flight-controls button:disabled{opacity:.55}
+.flight-controls button[aria-pressed=true]{border-color:var(--mango)}
+.dinner{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.diners{display:grid;grid-template-columns:repeat(var(--guests),1fr);gap:8px;max-width:100%}
+.diners .guest{width:min(15svh,134px);max-width:16vw}
+.diners .guest:has(+.guest:last-child):first-child,.diners .guest:nth-child(2):last-child{max-width:31vw}
+.diners:has(.guest:nth-child(6)) .guest{width:min(9.4svh,16vw,100px)}
+.diners .plate{margin-top:-40%;position:relative}
+.feast .guest{animation:hop .65s ease-in-out 2;animation-delay:calc(.07s * var(--i))}
+@keyframes hop{50%{transform:translateY(-12%) rotate(-7deg)}}
+.serving{color:var(--mango);font-size:clamp(17px,2.9svh,26px);text-wrap:balance;width:fit-content}
+.serving:has(.leftovers) p{max-width:13em}
+.leftovers{gap:3px}
+.leftovers .plate{width:min(12vw,8svh)}
+@media(max-width:620px){
+  .lobby{padding-bottom:2.6svh;gap:clamp(14px,2.8svh,26px)}
+  .lobby .hero{width:min(46vw,22svh)}
+  .lobby h1{font-size:min(15vw,7.2svh)}
+  .bonus-game{min-height:46px;padding:3px 14px;gap:9px}
+  .bonus-game svg:first-child{width:42px}
+  .flight-title{gap:10px}
+  .flight-title h2{font-size:min(6.1vw,30px)}
+  .flight-title span{font-size:min(4.2vw,18px)}
+  .order{font-size:min(5.4vw,25px)}
+  .flight-controls{gap:9px}
+  .flight-controls .soft:not(.circle),.flight-controls .btn{font-size:17px;padding:10px 14px}
+  .flight-note{font-size:clamp(17px,4.9vw,23px)}
+  .diners{gap:4px}
+  .cargo{gap:4px;padding:4px 7px;font-size:clamp(24px,7vw,32px)}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .lobby{gap:12px;padding-bottom:12px}
+  .lobby .hero{width:min(35vw,16svh)}
+  .lobby h1{font-size:6.5svh}
+  .lobby .title{gap:11px}
+  .lobby .routes{gap:16px}
+  .lobby .launch{gap:13px}
+  .cafe{gap:8px;padding:2px 0 10px}
+  .flight-controls{min-height:50px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .lobby{display:grid;grid-template-columns:45% 55%;align-content:center;justify-items:center;gap:8px 0;padding:5px 0 10px}
+  .lobby .cover{display:contents}
+  .lobby .title{grid-area:1/1/4/2}
+  .lobby .hero{width:min(28svh,21vw);margin:0}
+  .lobby .routes{gap:11px}
+  .lobby .routes h2{white-space:nowrap}
+  .lobby .routes h2:before,.lobby .routes h2:after{width:3vw}
+  .routes .course{width:53vw}
+  .lobby .routes .place{font-size:min(1.7vw,13px)}
+  .routes .planet{width:min(10vw,11svh)}
+  .lobby .bonus-game{min-height:44px;font-size:15px}
+  .lobby .bonus-game svg:first-child{width:35px}
+  .lobby .round{min-height:44px}
+  .cafe{display:grid;grid-template-columns:55% 1fr;gap:8px 12px;padding:4px 0 8px;justify-items:center}
+  .flight-map,.dinner{grid-area:1/1/5/2;height:76svh}
+  .flight-title{flex-direction:column;gap:3px}
+  .flight-title h2{font-size:20px}
+  .order{font-size:17px}
+  .flight-controls{gap:6px;min-height:46px}
+  .flight-controls .soft:not(.circle),.flight-controls .btn{padding:8px 10px;font-size:16px}
+  .diners .guest{max-width:9vw}
+  .diners:has(.guest:nth-child(6)) .guest{width:min(16svh,9vw)}
+  .flight-map:has(.stop:enabled):not(:has(.stop:disabled)) .cargo{margin-top:57px}
+  .stop{width:min(13vw,22svh)}
+  .pilot{width:min(14vw,24svh)}
+  .faces .diner{width:min(3.9vw,10svh)}
+}

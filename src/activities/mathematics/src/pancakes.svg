@@ -1,0 +1,71 @@
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="cakeEdge" x2="0" y2="1">
+    <stop stop-color="#ffeb83"/><stop offset="1" stop-color="#ed862a"/>
+  </linearGradient>
+  <radialGradient id="cakeTop" cx=".35" cy=".32" r=".7">
+    <stop stop-color="#ffdc72"/><stop offset="1" stop-color="#ffad3c"/>
+  </radialGradient>
+  <g id="oneCake">
+    <path d="M7 10v5c0 12 66 12 66 0v-5" fill="url(#cakeEdge)" stroke="#9e4626" stroke-width="2.4"/>
+    <ellipse cx="40" cy="10" rx="33" ry="9" stroke="#ffe592" stroke-width="2.4" fill="url(#cakeTop)"/>
+  </g>
+  <g id="plate">
+    <path d="M0 10Q6 26 40 26T80 10" fill="#87afff" stroke="#332477" stroke-width="3"/>
+    <ellipse cx="40" cy="10" rx="40" ry="10" fill="#fff" stroke="#d9e3ff" stroke-width="2"/>
+    <ellipse cx="40" cy="10" rx="31" ry="7" fill="#c6d4ff"/>
+  </g>
+  <symbol id="breakfast" viewBox="-4 -4 88 71">
+    <use href="#plate" y="36"/>
+    <use href="#oneCake" y="27"/><use href="#oneCake" y="18"/><use href="#oneCake" y="9"/>
+    <use href="#oneCake"/>
+    <path fill="#c0521e" d="M15 8Q28 0 50 4T67 11Q60 12 60 21C60 27 53 28 53 21S49 14 43 15Q30 15 31 26C32 36 23 37 23 29S25 16 15 13Q10 10 15 8"/>
+    <path d="M28 6l12-5 13 3v6l-12 5-13-3z" fill="#ffe657" stroke="#ffb535" stroke-width="1.5"/>
+    <path d="M28 6l12-5 13 3-12 6z" fill="#fff7ae"/>
+  </symbol>
+  <symbol id="diner" viewBox="0 0 82 75">
+    <g stroke="#29205e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path d="M43 25Q45 13 57 9" fill="none" stroke="#f1ecff" stroke-width="4"/>
+      <circle cx="58" cy="8" r="6" fill="currentColor"/>
+      <path d="M20 53Q-1 35 4 25Q15 23 24 31M60 53Q81 35 78 25Q66 23 56 31" fill="currentColor"/>
+      <path d="M10 51Q11 16 41 16T72 51Q77 70 41 69T10 51" fill="currentColor"/>
+      <path d="M18 37Q22 24 34 22" fill="none" stroke="#fff" opacity=".65"/>
+      <ellipse cx="29" cy="40" rx="7" ry="10" fill="#fff"/>
+      <ellipse cx="53" cy="40" rx="7" ry="10" fill="#fff"/>
+      <path d="M29 40v3m24-3v3" stroke-width="7"/>
+      <path d="M34 52Q41 55 48 52Q46 64 41 63T34 52" fill="#612352" stroke-width="2"/>
+      <path d="M38 59h6" stroke="#ff98ad"/>
+      <path d="M17 51h5m38 0h5" stroke="#ff91a4" stroke-width="5"/>
+      <ellipse cx="23" cy="65" rx="8" ry="6" fill="currentColor"/>
+      <ellipse cx="59" cy="65" rx="8" ry="6" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="pan" viewBox="0 0 110 110">
+    <g transform="rotate(-12 55 55)">
+      <path d="M17 54h57Q73 79 46 79T17 54" fill="url(#metal)" stroke="#29205e" stroke-width="4"/>
+      <path d="M70 60L98 48" stroke="#29205e" stroke-width="13" stroke-linecap="round"/>
+      <path d="M78 56L97 48" stroke="#a8acfa" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="46" cy="54" rx="29" ry="7" fill="#28215e" stroke="#ebeeff" stroke-width="3"/>
+      <g transform="translate(22 21) scale(.8) rotate(23 39 15)"><use href="#oneCake"/></g>
+      <path d="M34 47l-3-7M67 49l3-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="cloner" viewBox="0 0 110 110">
+    <use href="#breakfast" x="6" y="26" width="44" height="44"/>
+    <use href="#breakfast" x="60" y="26" width="44" height="44"/>
+    <path d="M62 15L40 53H53L46 83 72 43H59Z" fill="#fff47c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M21 21h9m-4-5v10M77 72h9m-4-5v10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="muncher" viewBox="0 0 110 110">
+    <path d="M20 43Q12 10 41 30M90 43Q97 10 69 30" fill="#a71f5d" stroke="#702662" stroke-width="3"/>
+    <path d="M14 50Q16 20 55 20T96 50Q96 84 55 84T14 50" fill="#ff86ac"/>
+    <g fill="#382358">
+      <path d="M22 48Q55 55 88 48Q87 82 55 82T22 48"/>
+      <circle cx="40" cy="37" r="6"/><circle cx="70" cy="37" r="6"/>
+    </g>
+    <path d="M28 49l7 12 7-11m30 0 5 11 7-12" fill="white"/>
+    <path d="M40 77Q54 59 70 77Q55 85 40 77" fill="#ff6990"/>
+    <use href="#oneCake" transform="translate(31 56) scale(.61) rotate(-8 40 10)"/>
+  </symbol>
+</defs>
+</svg>

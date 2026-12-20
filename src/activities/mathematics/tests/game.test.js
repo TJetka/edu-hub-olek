@@ -250,6 +250,29 @@ test('pack full groups, explore every remainder, resume and return to an unscore
     assert.equal((h.nodes.app.innerHTML.match(/<u>/g)||[]).length,4);
   }
 });
+test('pancake flights keep a separate resume point and leave the mission, planet and history intact',()=>{
+  const storage=new Map(),g=game(storage);
+  g.click('start');g.click('hint');g.click('home');
+  g.click('planet',3);g.click('teach');g.click('home');
+  const before=[...storage];
+  g.click('pancakes');g.click('visit',0);g.click('home');
+  const h=game(storage);
+  h.click('pancakes');
+  assert.equal(h.run('portions(flight).total'),6);
+  h.click('visit',1);h.click('serve');
+  assert.match(h.nodes.app.innerHTML,/Reszta to 1/);
+  h.click('clue');assert.match(h.nodes.app.innerHTML,/Cofnij 2 ruchy/);
+  h.click('undo');h.click('undo');h.click('visit',1);h.click('visit',0);h.click('serve');
+  assert.match(h.nodes.app.innerHTML,/W sam raz/);
+  h.click('another');assert.equal(h.run('flight.level'),1);
+  const cafeKey=h.run('cafeKey');
+  assert.deepEqual([...storage].filter(([key])=>key!==cafeKey),before);
+  storage.set(cafeKey,JSON.stringify({level:0,route:['<img>'],served:false}));
+  h.click('home');h.click('pancakes');
+  assert.equal(h.run('flight.route.length'),0);
+  assert.doesNotMatch(h.nodes.app.innerHTML,/<img>/);
+  h.click('home');h.click('go');assert.equal(h.run('S.current.hint'),true);
+});
 test('v1 results and attempts are retained, upcoming multiplications are updated',()=>{
   const storage=new Map(),g=game(storage);
   const prior='kosmiczne.milo-1000-v1';

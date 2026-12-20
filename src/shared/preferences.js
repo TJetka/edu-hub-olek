@@ -1,11 +1,12 @@
 /** Parent choices only. Never store reading events or merge the two activities' scores. */
 export const key = 'licze-czytam.preferences.v1';
 export const planets = ['dodawanie', 'odejmowanie', 'mnozenie', 'podzielnosc', 'final'];
+export const mathsChoices = [...planets, 'nalesniki'];
 export const levels = ['proste', 'trudniejsze'];
 
 export function preferences(value) {
   return {
-    maths: planets.includes(value?.maths) ? value.maths : '',
+    maths: mathsChoices.includes(value?.maths) ? value.maths : '',
     reading: levels.includes(value?.reading) ? value.reading : '',
   };
 }

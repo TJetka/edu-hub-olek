@@ -7,6 +7,12 @@ mascots and short Polish labels make both choices usable before fluent reading.
 - **Liczę.** Keep Milo, the five eight-question planets and the full 40-question
   mission. Resume by set and planet. Preserve help, second chances, separate
   unassisted results, local history and the standalone offline download.
+  Show divisibility by packing stars in tens, fives and pairs. Let the child
+  change the number and see the remainder before learning a last-digit rule.
+- **Kosmiczne naleśniki.** Offer a separate, untimed game in Liczę. A child
+  visits each station once and feeds the aliens their requested portions.
+  After seeing an uneven split, the child can undo a move, change the route
+  and serve again. Resume independently of numbered sets and scores.
 - **Czytam.** Offer two levels, twelve words and tap-to-listen syllables. Keep
   pace and completion under the child's control. Show the adult-assisted preview
   notice until editorial and audio review. No reading scores or history.

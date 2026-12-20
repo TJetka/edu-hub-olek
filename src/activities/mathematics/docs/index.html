@@ -503,6 +503,152 @@ section.pause h2{font-size:26px}
 }
 header .round {min-width:44px;min-height:44px}
 
+/* A side trip below the five scored planets. */
+.lobby{gap:clamp(16px,3.2svh,32px);padding-bottom:4svh}
+@media(min-width:621px) and (min-height:541px) and (orientation:landscape){
+  .lobby{padding-bottom:2svh;gap:2.5svh}
+  .lobby .cover{width:min(77vw,102svh,1080px)}
+  .lobby h1{font-size:min(8.7vw,10.5svh,116px)}
+  .lobby .title{gap:2.4svh}
+  .lobby .routes{gap:3.4svh}
+}
+.bonus-game{
+  min-height:50px;padding:4px 19px 4px 12px;border-radius:28px;gap:12px;
+  background:linear-gradient(165deg,#574097,#322364);box-shadow:0 4px #1c134b;
+  border:2px solid #ffc96e;color:#ffe79e;font-size:clamp(16px,2.4svh,21px)
+}
+.bonus-game svg:first-child{width:49px;transform:rotate(-9deg)}
+.bonus-game .play{width:.8em}
+.cafe{
+  width:min(94%,800px);display:flex;flex-direction:column;align-items:center;
+  gap:clamp(12px,2.1svh,24px);padding:1svh 0 4svh;
+}
+.flight-title,.order,.flight-note,.flight-controls,.serving,.leftovers,.cargo,.faces{
+  display:flex;align-items:center;justify-content:center;gap:12px
+}
+.flight-title h2{color:#ffdc6b;font-size:clamp(21px,4.2svh,39px);line-height:1.1;text-shadow:0 3px #8e3d67}
+.flight-title span{font-size:clamp(15px,2.4svh,21px);color:var(--lilac);white-space:nowrap}
+.order{flex-direction:column;gap:3px;font-size:clamp(19px,3.1svh,30px)}
+.faces{gap:0}
+.diner,.diner svg,.guest .plate{display:block;width:100%}
+.faces .diner{width:min(9vw,7.3svh,65px)}
+.faces .guest:nth-child(even){transform:rotate(8deg)}
+.faces .guest:nth-child(odd){transform:rotate(-8deg)}
+.flight-map,.dinner{
+  width:100%;height:clamp(218px,40svh,410px);position:relative;
+  background:radial-gradient(ellipse,#6643ca42,transparent 71%)
+}
+.flight-path{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.flight-path ellipse,.flight-path polyline{fill:none;stroke:#cbbaff68;stroke-width:2.5;stroke-dasharray:3 10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flight-path polyline{stroke:var(--mango);stroke-width:4;stroke-dasharray:6 9}
+.stop{
+  position:absolute;translate:-50% -50%;width:clamp(70px,min(22vw,15.2svh),144px);aspect-ratio:1;
+  background:var(--world);border-radius:50%;border:2px solid #fff9;box-shadow:0 6px 0 var(--shadow),0 12px 19px #0903266b;
+  padding:0;isolation:isolate
+}
+.stop:before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 35% 20%,#fff6,transparent 56%),linear-gradient(155deg,transparent 52%,#54148088);z-index:-1}
+.stop.pan{--world:#43e3be;--shadow:#1476ad}
+.stop.cloner{--world:#6e9aff;--shadow:#4238b8}
+.stop.muncher{--world:#ff957c;--shadow:#b63b84}
+.stop svg{width:100%;height:100%}
+.stop b{
+  position:absolute;bottom:-13%;line-height:1.1;color:#23205d;border-radius:14px;
+  min-width:68%;padding:2px 6px;background:#fff;box-shadow:0 3px #b1a2ed;font-size:clamp(23px,4.4svh,42px)
+}
+.stop:disabled{background:#393774;box-shadow:0 4px #19165a;border:2px dashed #bdafff}
+.stop:disabled svg{opacity:.3}
+.stop:disabled b{background:#d3d4ff}
+.stop small{
+  position:absolute;left:-4%;top:0;border-radius:50%;width:1.55em;line-height:1.55em;
+  background:var(--mint);color:var(--navy);font-size:clamp(16px,2.7svh,26px)
+}
+.stop.suggested{box-shadow:0 0 0 6px var(--mango),0 0 36px #ffcf52}
+.pilot{
+  width:clamp(70px,min(23vw,16svh),160px);position:absolute;translate:-50% -54%;
+  pointer-events:none;animation:travel .42s ease-in-out;filter:drop-shadow(0 6px 6px #16084269)
+}
+.flight-map:has(.stop:disabled) .pilot{width:clamp(45px,min(14vw,9.5svh),90px);translate:-46% -67%}
+@keyframes travel{from{left:var(--from-x);top:var(--from-y)}50%{transform:translateY(-13%) rotate(9deg)}}
+.cargo{
+  position:absolute;left:50%;translate:-50% -50%;gap:7px;min-width:2.7em;
+  border-radius:38px;font-size:clamp(25px,4.6svh,42px);line-height:1.1;padding:5px 12px;
+  background:#231950;border:2px solid #ffc761;box-shadow:0 4px #170f40
+}
+.cargo svg{width:1.2em}
+.flight-map:has(.stop:enabled):not(:has(.stop:disabled)) .cargo{margin-top:min(10.3svh,14vw,100px)}
+.flight-note{min-height:48px;font-size:clamp(18px,3.1svh,28px);text-wrap:balance;line-height:1.15}
+.flight-controls{min-height:58px}
+.flight-controls button{min-height:46px}
+.flight-controls .circle{padding:0}
+.flight-controls button:disabled{opacity:.55}
+.flight-controls button[aria-pressed=true]{border-color:var(--mango)}
+.dinner{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.diners{display:grid;grid-template-columns:repeat(var(--guests),1fr);gap:8px;max-width:100%}
+.diners .guest{width:min(15svh,134px);max-width:16vw}
+.diners .guest:has(+.guest:last-child):first-child,.diners .guest:nth-child(2):last-child{max-width:31vw}
+.diners:has(.guest:nth-child(6)) .guest{width:min(9.4svh,16vw,100px)}
+.diners .plate{margin-top:-40%;position:relative}
+.feast .guest{animation:hop .65s ease-in-out 2;animation-delay:calc(.07s * var(--i))}
+@keyframes hop{50%{transform:translateY(-12%) rotate(-7deg)}}
+.serving{color:var(--mango);font-size:clamp(17px,2.9svh,26px);text-wrap:balance;width:fit-content}
+.serving:has(.leftovers) p{max-width:13em}
+.leftovers{gap:3px}
+.leftovers .plate{width:min(12vw,8svh)}
+@media(max-width:620px){
+  .lobby{padding-bottom:2.6svh;gap:clamp(14px,2.8svh,26px)}
+  .lobby .hero{width:min(46vw,22svh)}
+  .lobby h1{font-size:min(15vw,7.2svh)}
+  .bonus-game{min-height:46px;padding:3px 14px;gap:9px}
+  .bonus-game svg:first-child{width:42px}
+  .flight-title{gap:10px}
+  .flight-title h2{font-size:min(6.1vw,30px)}
+  .flight-title span{font-size:min(4.2vw,18px)}
+  .order{font-size:min(5.4vw,25px)}
+  .flight-controls{gap:9px}
+  .flight-controls .soft:not(.circle),.flight-controls .btn{font-size:17px;padding:10px 14px}
+  .flight-note{font-size:clamp(17px,4.9vw,23px)}
+  .diners{gap:4px}
+  .cargo{gap:4px;padding:4px 7px;font-size:clamp(24px,7vw,32px)}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .lobby{gap:12px;padding-bottom:12px}
+  .lobby .hero{width:min(35vw,16svh)}
+  .lobby h1{font-size:6.5svh}
+  .lobby .title{gap:11px}
+  .lobby .routes{gap:16px}
+  .lobby .launch{gap:13px}
+  .cafe{gap:8px;padding:2px 0 10px}
+  .flight-controls{min-height:50px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .lobby{display:grid;grid-template-columns:45% 55%;align-content:center;justify-items:center;gap:8px 0;padding:5px 0 10px}
+  .lobby .cover{display:contents}
+  .lobby .title{grid-area:1/1/4/2}
+  .lobby .hero{width:min(28svh,21vw);margin:0}
+  .lobby .routes{gap:11px}
+  .lobby .routes h2{white-space:nowrap}
+  .lobby .routes h2:before,.lobby .routes h2:after{width:3vw}
+  .routes .course{width:53vw}
+  .lobby .routes .place{font-size:min(1.7vw,13px)}
+  .routes .planet{width:min(10vw,11svh)}
+  .lobby .bonus-game{min-height:44px;font-size:15px}
+  .lobby .bonus-game svg:first-child{width:35px}
+  .lobby .round{min-height:44px}
+  .cafe{display:grid;grid-template-columns:55% 1fr;gap:8px 12px;padding:4px 0 8px;justify-items:center}
+  .flight-map,.dinner{grid-area:1/1/5/2;height:76svh}
+  .flight-title{flex-direction:column;gap:3px}
+  .flight-title h2{font-size:20px}
+  .order{font-size:17px}
+  .flight-controls{gap:6px;min-height:46px}
+  .flight-controls .soft:not(.circle),.flight-controls .btn{padding:8px 10px;font-size:16px}
+  .diners .guest{max-width:9vw}
+  .diners:has(.guest:nth-child(6)) .guest{width:min(16svh,9vw)}
+  .flight-map:has(.stop:enabled):not(:has(.stop:disabled)) .cargo{margin-top:57px}
+  .stop{width:min(13vw,22svh)}
+  .pilot{width:min(14vw,24svh)}
+  .faces .diner{width:min(3.9vw,10svh)}
+}
+
 </style></head>
 <body>
 <div id="sky" aria-hidden="true"><div id="stars"></div>
@@ -634,6 +780,78 @@ header .round {min-width:44px;min-height:44px}
 <path d="M72 311l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5ZM451 160l3 9 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3Z" fill="#83fff0"/>
 </symbol>
 </defs></svg>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="cakeEdge" x2="0" y2="1">
+    <stop stop-color="#ffeb83"/><stop offset="1" stop-color="#ed862a"/>
+  </linearGradient>
+  <radialGradient id="cakeTop" cx=".35" cy=".32" r=".7">
+    <stop stop-color="#ffdc72"/><stop offset="1" stop-color="#ffad3c"/>
+  </radialGradient>
+  <g id="oneCake">
+    <path d="M7 10v5c0 12 66 12 66 0v-5" fill="url(#cakeEdge)" stroke="#9e4626" stroke-width="2.4"/>
+    <ellipse cx="40" cy="10" rx="33" ry="9" stroke="#ffe592" stroke-width="2.4" fill="url(#cakeTop)"/>
+  </g>
+  <g id="plate">
+    <path d="M0 10Q6 26 40 26T80 10" fill="#87afff" stroke="#332477" stroke-width="3"/>
+    <ellipse cx="40" cy="10" rx="40" ry="10" fill="#fff" stroke="#d9e3ff" stroke-width="2"/>
+    <ellipse cx="40" cy="10" rx="31" ry="7" fill="#c6d4ff"/>
+  </g>
+  <symbol id="breakfast" viewBox="-4 -4 88 71">
+    <use href="#plate" y="36"/>
+    <use href="#oneCake" y="27"/><use href="#oneCake" y="18"/><use href="#oneCake" y="9"/>
+    <use href="#oneCake"/>
+    <path fill="#c0521e" d="M15 8Q28 0 50 4T67 11Q60 12 60 21C60 27 53 28 53 21S49 14 43 15Q30 15 31 26C32 36 23 37 23 29S25 16 15 13Q10 10 15 8"/>
+    <path d="M28 6l12-5 13 3v6l-12 5-13-3z" fill="#ffe657" stroke="#ffb535" stroke-width="1.5"/>
+    <path d="M28 6l12-5 13 3-12 6z" fill="#fff7ae"/>
+  </symbol>
+  <symbol id="diner" viewBox="0 0 82 75">
+    <g stroke="#29205e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path d="M43 25Q45 13 57 9" fill="none" stroke="#f1ecff" stroke-width="4"/>
+      <circle cx="58" cy="8" r="6" fill="currentColor"/>
+      <path d="M20 53Q-1 35 4 25Q15 23 24 31M60 53Q81 35 78 25Q66 23 56 31" fill="currentColor"/>
+      <path d="M10 51Q11 16 41 16T72 51Q77 70 41 69T10 51" fill="currentColor"/>
+      <path d="M18 37Q22 24 34 22" fill="none" stroke="#fff" opacity=".65"/>
+      <ellipse cx="29" cy="40" rx="7" ry="10" fill="#fff"/>
+      <ellipse cx="53" cy="40" rx="7" ry="10" fill="#fff"/>
+      <path d="M29 40v3m24-3v3" stroke-width="7"/>
+      <path d="M34 52Q41 55 48 52Q46 64 41 63T34 52" fill="#612352" stroke-width="2"/>
+      <path d="M38 59h6" stroke="#ff98ad"/>
+      <path d="M17 51h5m38 0h5" stroke="#ff91a4" stroke-width="5"/>
+      <ellipse cx="23" cy="65" rx="8" ry="6" fill="currentColor"/>
+      <ellipse cx="59" cy="65" rx="8" ry="6" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="pan" viewBox="0 0 110 110">
+    <g transform="rotate(-12 55 55)">
+      <path d="M17 54h57Q73 79 46 79T17 54" fill="url(#metal)" stroke="#29205e" stroke-width="4"/>
+      <path d="M70 60L98 48" stroke="#29205e" stroke-width="13" stroke-linecap="round"/>
+      <path d="M78 56L97 48" stroke="#a8acfa" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="46" cy="54" rx="29" ry="7" fill="#28215e" stroke="#ebeeff" stroke-width="3"/>
+      <g transform="translate(22 21) scale(.8) rotate(23 39 15)"><use href="#oneCake"/></g>
+      <path d="M34 47l-3-7M67 49l3-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="cloner" viewBox="0 0 110 110">
+    <use href="#breakfast" x="6" y="26" width="44" height="44"/>
+    <use href="#breakfast" x="60" y="26" width="44" height="44"/>
+    <path d="M62 15L40 53H53L46 83 72 43H59Z" fill="#fff47c" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M21 21h9m-4-5v10M77 72h9m-4-5v10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="muncher" viewBox="0 0 110 110">
+    <path d="M20 43Q12 10 41 30M90 43Q97 10 69 30" fill="#a71f5d" stroke="#702662" stroke-width="3"/>
+    <path d="M14 50Q16 20 55 20T96 50Q96 84 55 84T14 50" fill="#ff86ac"/>
+    <g fill="#382358">
+      <path d="M22 48Q55 55 88 48Q87 82 55 82T22 48"/>
+      <circle cx="40" cy="37" r="6"/><circle cx="70" cy="37" r="6"/>
+    </g>
+    <path d="M28 49l7 12 7-11m30 0 5 11 7-12" fill="white"/>
+    <path d="M40 77Q54 59 70 77Q55 85 40 77" fill="#ff6990"/>
+    <use href="#oneCake" transform="translate(31 56) scale(.61) rotate(-8 40 10)"/>
+  </symbol>
+</defs>
+</svg>
+
 <header id="head"></header>
 <main id="app"></main>
 <div class="modal" hidden id="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalName" id="pane"></div></div>
@@ -855,6 +1073,179 @@ function makeSet(id, archived=[]) {
   return tasks;
 }
 
+// One visit per station. The order changes how many pancakes get doubled.
+const flights = [
+  { start: 3, guests: 2, each: 4, stops: ['×2', '+1'] },
+  { start: 6, guests: 2, each: 5, stops: ['×2', '−2', '+1'] },
+  { start: 5, guests: 5, each: 3, stops: ['−3', '×2', '+4'] },
+  { start: 5, guests: 5, each: 4, stops: ['×2', '−1', '+3', '+4'] },
+  { start: 5, guests: 10, each: 2, stops: ['×2', '−2', '×2', '+1'] }
+];
+
+function newFlight(level=0){
+  return {level, route:[], served:false};
+}
+
+function validFlight(s){
+  if(!Number.isInteger(s?.level) || !flights[s.level] || !Array.isArray(s.route) ||
+     typeof s.served!=='boolean')return false;
+  const count=flights[s.level].stops.length;
+  return s.route.length<=count && (!s.served || s.route.length===count) &&
+    s.route.every(i=>Number.isInteger(i) && i>=0 && i<count) && new Set(s.route).size===s.route.length;
+}
+
+// Recompute food and portions from the route. No stored totals or scores.
+function portions({level,route}){
+  const {start,guests,each,stops}=flights[level];
+  const totals=[start];
+  for(const id of route){
+    const op=stops[id],n=totals.at(-1),amount=Number(op.slice(1));
+    totals.push(op[0]==='×'?n*amount:op[0]==='+'?n+amount:n-amount);
+  }
+  const total=totals.at(-1);
+  return {totals,total,share:Math.floor(total/guests),left:total%guests,
+    difference:total-guests*each,ready:route.length===stops.length};
+}
+
+// At most 4! routes. Prefer a solution retaining as much of the child's route as possible.
+function routeHint({level,route}){
+  const {stops}=flights[level];
+  function solve(prefix){
+    if(prefix.length===stops.length)return portions({level,route:prefix}).difference===0?prefix:null;
+    for(const i of stops.keys()){
+      if(prefix.includes(i))continue;
+      const result=solve([...prefix,i]);
+      if(result)return result;
+    }
+    return null;
+  }
+  for(let keep=route.length;keep>=0;keep--){
+    const solution=solve(route.slice(0,keep));
+    if(solution)return {undo:route.length-keep,next:solution[keep]};
+  }
+  throw Error('Brak trasy dla lotu '+(level+1));
+}
+
+function flightMove(s,action,id){
+  const {ready,difference}=portions(s);
+  const win=s.served && difference===0;
+  if(win && action==='another')return newFlight((s.level+1)%flights.length);
+  if(win)return s;
+  if(action==='undo' && s.route.length)return {...s,route:s.route.slice(0,-1),served:false};
+  if(action==='serve' && ready && !s.served)return {...s,served:true};
+  if(action==='visit' && !ready){
+    const move={...s,route:[...s.route,id]};
+    if(validFlight(move))return move;
+  }
+  return s;
+}
+
+
+
+const cafeArt=(id,box='0 0 110 110')=>'<svg aria-hidden="true" viewBox="'+box+'"><use href="#'+id+'"/></svg>';
+const breakfast=cafeArt('breakfast','-4 -4 88 71');
+const alienColors=['#78f3b2','#c09aff','#74dcff','#ffd26e','#ff97c5'];
+const diner=i=>'<span class="diner" style="color:'+alienColors[i%alienColors.length]+'">'+cafeArt('diner','0 0 82 75')+'</span>';
+const guests=(n,plate='')=>Array.from({length:n},(_,i)=>'<div class="guest" style="--i:'+i+'">'+diner(i)+plate+'</div>').join('');
+const stationArt={'+':'pan','−':'muncher','×':'cloner'};
+const stationName=op=>op==='×2'?'Podwój liczbę naleśników':op[0]==='+'?'Usmaż '+op.slice(1):'Łakomczuch zjada '+op.slice(1);
+const wanted=n=>n+(n>=2&&n<=4?' naleśniki':' naleśników');
+const guestCount=n=>n+(n===2?' ufoludki':' ufoludków');
+
+function plateOf(count){
+  const gap=Math.min(8,44/Math.max(1,count-1));
+  const stack=Array.from({length:count},(_,i)=>'<use href="#oneCake" y="'+(44-i*gap)+'"/>').join('');
+  return '<svg class="plate" aria-hidden="true" viewBox="-4 -4 88 83"><use href="#plate" y="46"/>'+stack+'</svg>';
+}
+
+const positions={
+  2:[[17,49],[83,49]],
+  3:[[17,28],[83,28],[50,77]],
+  4:[[17,24],[83,24],[83,76],[17,76]]
+};
+function flightMap({level,route},total,from,next){
+  const {stops}=flights[level],points=positions[stops.length];
+  const origin=[50,stops.length===3?27:49];
+  const at=i=>points[i]||origin;
+  const [x,y]=at(route.at(-1)),[oldX,oldY]=at(from);
+  const trail=[origin,...route.map(at)].map(point=>point.join(',')).join(' ');
+  const paths='<svg class="flight-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+    '<ellipse cx="50" cy="50" rx="40" ry="36"/><polyline points="'+trail+'"/></svg>';
+  const buttons=stops.map((op,i)=>{
+    const step=route.indexOf(i),visited=step!==-1;
+    const label=stationName(op)+(visited?', odwiedzona stacja '+(step+1):'');
+    const style='left:'+points[i][0]+'%;top:'+points[i][1]+'%';
+    return '<button type="button" class="stop '+stationArt[op[0]]+(i===next?' suggested':'')+'" style="'+style+
+      '" data-a="visit" data-k="'+i+'" aria-label="'+label+'"'+(visited?' disabled':'')+'>'+
+      cafeArt(stationArt[op[0]])+'<b>'+op+'</b>'+(visited?'<small>'+ (step+1)+'</small>':'')+'</button>';
+  }).join('');
+  const milo='<div class="pilot" style="--from-x:'+oldX+'%;--from-y:'+oldY+'%;left:'+x+'%;top:'+y+'%">'+cafeArt('milo','0 0 495 485')+'</div>';
+  const load='<div class="cargo" style="top:'+origin[1]+'%">'+breakfast+'<b>'+total+'</b></div>';
+  return '<div class="flight-map">'+paths+buttons+load+milo+'</div>';
+}
+
+function dinner({level},food){
+  const {guests:n}=flights[level];
+  const {share,left,difference}=food;
+  const caption='Każdy dostaje po '+share+'. '+(left?'Reszta to '+left+'.':'Nic nie zostaje.');
+  const leftovers=left?'<div class="leftovers">'+plateOf(left)+'<span>+'+left+'</span></div>':'';
+  return '<div class="dinner '+(difference?'':'feast')+'">'+
+    '<div class="diners" aria-hidden="true" style="--guests:'+Math.min(5,n)+'">'+guests(n,plateOf(share))+'</div>'+
+    '<div class="serving"><p>'+caption+'</p>'+leftovers+'</div></div>';
+}
+
+function flightClue(state,food){
+  const {stops,guests,each}=flights[state.level];
+  const target=guests*each;
+  const {undo,next}=routeHint(state);
+  if(undo)return {text:'Cel to '+target+'. Cofnij '+undo+(undo===1?' ruch.':' ruchy.')};
+  if(food.ready)return {text:'Masz dokładnie '+target+'. Podaj naleśniki!'};
+  return {next,text:guests+' razy '+each+' to '+target+'. '+stationName(stops[next])+'.'};
+}
+
+/** Render a flight from validated indices and game constants only. */
+function cafeScreen(state,help,from,{btn,icon,circle}){
+  const {level,route,served}=state,{stops,guests:n,each}=flights[level];
+  const food=portions(state),{ready,totals,total,difference}=food;
+  const win=served && !difference,last=level===flights.length-1;
+  const clue=help?flightClue(state,food):null;
+  const title='<div class="flight-title"><h2>Kosmiczne naleśniki</h2><span>Lot '+(level+1)+' / '+flights.length+'</span></div>';
+  const goal=guestCount(n)+' · po '+wanted(each);
+  const order='<div class="order">'+(!served?'<div class="faces" aria-hidden="true">'+guests(n)+'</div>':'')+
+    '<p>'+goal+'</p></div>';
+  let text,read,controls='';
+  if(served){
+    text=win?(last?'Uczta gotowa!':'Mniam! W sam raz!'):difference<0?'Brakuje '+(-difference)+'.':'O '+difference+' za dużo!';
+    read='Każdy dostaje po '+food.share+'. '+(food.left?'Reszta to '+food.left+'. ':'Nic nie zostaje. ')+
+      text+(win?(last?' Wszystkie ufoludki najedzone!':''):' Cofnij ruch i zmień kolejność stacji.');
+  }else{
+    const op=stops[route.at(-1)];
+    text='Odwiedź każdą stację raz.';
+    read='Milo ma '+wanted(total)+'. '+guestCount(n)+'. Każdy chce '+wanted(each)+'. '+
+      (ready?'Podaj naleśniki!':'Odwiedź każdą stację raz. Ty wybierasz kolejność.');
+    if(route.length){
+      const effect={'+':'Hop!', '−':'Chaps!', '×':'Pstryk!'}[op[0]];
+      text=effect+' '+totals.at(-2)+' '+op[0]+' '+op.slice(1)+' = '+total;
+      const what=op==='×2'?'Podwajamy!':op[0]==='+'?'Milo dodaje '+op.slice(1)+'.':'Łakomczuch zjada '+op.slice(1)+'.';
+      read=effect+' '+what+' Teraz masz '+total+'. '+(ready?'Podaj naleśniki!':'Dokąd teraz?');
+    }
+  }
+  if(clue){text=clue.text;read=text}
+  if(win){
+    controls=btn('another',last?'Zagraj jeszcze raz':'Następny lot','btn');
+  }else{
+    controls=btn('undo',icon('retry')+'Cofnij','soft',route.length?'':'disabled')+
+      (ready&&!served?btn('serve','Podaj!'):'')+
+      btn('clue',icon('bulb'),'soft circle','aria-label="Podpowiedź" aria-pressed="'+help+'"');
+  }
+  const stage=served?dinner(state,food):flightMap(state,total,from,clue?.next);
+  const note='<div class="flight-note" role="status"><span>'+text+'</span>'+circle('listen','sound','Posłuchaj jeszcze raz')+'</div>';
+  const html='<section class="cafe">'+title+order+stage+note+'<div class="flight-controls">'+controls+'</div></section>';
+  return {html,read,win};
+}
+
+
+
 
 
 
@@ -1072,7 +1463,7 @@ function celebrate(big=false){
 }
 function toolbar(){
  let home=screen==='home';
- head.innerHTML=(home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
+ head.innerHTML=(screen==='cafe'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
  '<div class="tools">'+circle('sound',audioOn?'sound':'mute',audioOn?'Wyłącz dźwięk':'Włącz dźwięk')+(document.fullscreenEnabled?circle('full',document.fullscreenElement?'mini':'full',document.fullscreenElement?'Zamknij pełny ekran':'Pełny ekran'):'')+'</div>'
 }
 function mount(next,html,read='',say=true){
@@ -1117,7 +1508,38 @@ function home(){
  const launch=btn(ongoing?'go':'start',icon('play')+(ongoing?'GRAM DALEJ':'START'),'btn start');
  const planets='<div class="routes"><h2>Wybierz planetę <span>· 8 zadań</span></h2>'+course(-1,true)+'</div>';
  mount('home','<section class="lobby"><div class="cover"><div class="title"><h1>Kosmiczne<span>liczby</span></h1>'+picker+
-   '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+'</section>');
+   '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+
+   btn('pancakes',breakfast+'Kosmiczne naleśniki'+icon('play'),'bonus-game')+'</section>');
+}
+
+const cafeKey='kosmiczne.nalesniki-v1';
+let flight,showClue=false;
+function openCafe(){
+ const previous=get(cafeKey);
+ flight=validFlight(previous)?previous:newFlight();
+ showClue=false;
+ drawFlight(flight.route.at(-1));
+}
+function drawFlight(from,action=''){
+ const {html,read,win}=cafeScreen(flight,showClue,from,{btn,icon,circle});
+ mount('cafe',html,read);
+ if(action==='serve'&&win){celebrate(true);music([523,659,784,1047])}
+ else if(action==='visit')music([392,523+flight.route.length*66]);
+ const focus=win?'another':flight.served?'undo':portions(flight).ready?'serve':'visit';
+ const target=showClue?'.suggested, [data-a="undo"]:not(:disabled)':'[data-a="'+focus+'"]:not(:disabled)';
+ app.querySelector(target)?.focus({preventScroll:true});
+}
+function playFlight(action,id){
+ if(screen!=='cafe')return;
+ const from=flight.route.at(-1);
+ if(action==='clue')showClue=!showClue;
+ else{
+   const next=flightMove(flight,action,id);
+   if(next===flight)return;
+   flight=next;showClue=false;
+   if(!put(cafeKey,flight)&&!warned){warned=true;toast('Po zamknięciu gry trasa może zniknąć.')}
+ }
+ drawFlight(action==='another'?undefined:from,action);
 }
 function playPlanet(n){
  if(!Number.isInteger(n)||n<0||n>=5)return;
@@ -1361,7 +1783,8 @@ function parentPanel(){
  const text=ongoing?'Zestaw '+S.setId+' · '+(isPractice?levels[scope(S)]:'Test')+' · Zadanie '+(S.index+1)+' z '+S.order.length+'.':
     'Wybrany zestaw '+selectedId+'.';
  popup('Dla rodzica','<p>'+text+'</p><p>Każdy z 1000 zestawów ma stałe zadania. Kliknij START, żeby przejść cały test. Wybierz planetę, żeby poćwiczyć 8 zadań osobno.</p>'+
-    '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>',
+    '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>'+
+    '<details><summary>Kosmiczne naleśniki</summary><p>Osobna gra bez punktów. Odwiedź każdą stację raz. Patelnia dodaje naleśniki, błyskawica podwaja zapas, a łakomczuch część zjada. Zmień kolejność, żeby każdy dostał tyle, ile zamówił. Gra zapamiętuje lot i trasę w tej przeglądarce.</p></details>',
     (location.protocol==='file:'?'':btn('download',icon('down')+'Zapisz grę offline','soft'))+btn('close','Wróć','soft'))
 }
 function setPanel(){
@@ -1426,6 +1849,8 @@ document.addEventListener('click',event=>{
   case 'go':go();break;
   case 'last':lastResult();break;
   case 'planet':playPlanet(Number(b.dataset.k));break;
+  case 'pancakes':openCafe();break;
+  case 'visit':case 'serve':case 'undo':case 'clue':case 'another':playFlight(a,Number(b.dataset.k));break;
   case 'replay':start('planet',S.setId,scope(S));break;
   case 'random':drawSet();break;
   case 'recent':pickSet(Number(b.dataset.k));break;
@@ -1465,7 +1890,7 @@ document.addEventListener('click',event=>{
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeModal()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target?.id==='setNumber'&&!dialog.hidden){e.preventDefault();selectTest();return}
- if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
+ if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cafe')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
  if(e.key==='Tab'&&!dialog.hidden){
   let buttons=pane.querySelectorAll('button,input,summary,a[href]'),first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -1478,12 +1903,19 @@ window.addEventListener('resize',resize);
 document.fonts.ready.then(resize);
 try{speechSynthesis.getVoices()}catch{}
 stars();home();
-if(hubLink){
+function openShortcut(){
  const shortcut=location.hash.slice(1);
  const planetIndex=hub.dataset.planets.split(',').indexOf(shortcut);
+ if(shortcut!=='rodzic'&&shortcut!=='nalesniki'&&planetIndex<0)return;
+ if(!dialog.hidden)closeModal(false);
  if(shortcut==='rodzic')parentPanel();
- else if(planetIndex>=0)playPlanet(planetIndex);
- if(shortcut==='rodzic'||planetIndex>=0)history.replaceState(null,'',location.pathname);
+ else if(shortcut==='nalesniki')openCafe();
+ else playPlanet(planetIndex);
+ history.replaceState(null,'',location.pathname);
+}
+if(hubLink){
+ openShortcut();
+ window.addEventListener('hashchange',openShortcut);
 }
 window.addEventListener('pagehide',hush);
 

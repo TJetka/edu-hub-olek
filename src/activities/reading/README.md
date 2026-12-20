@@ -1,0 +1,35 @@
+# Czytam po kawałku
+
+Polish syllable-reading practice: 12 words, two levels, tap-to-listen help.
+Vanilla HTML/CSS/JS; no runtime dependencies, accounts or system speech.
+
+**[Open the app](https://tjetka.github.io/edu-hub-olek/czytam/)** — public preview with
+500 words and 1,300 bundled Polish MP3s. Native-speaker/educator review is pending.
+
+```sh
+npm ci
+npm run check
+npm run dev
+```
+
+Open `http://localhost:8000/first-reading/`. Node 25.9.0 is pinned; Node 22+ works.
+Without a server, run `npm run build:preview` and open
+`preview/first-reading/local-preview.html` directly in Chrome.
+
+Compare syllable audio locally: `npm run compare`, or `npm run compare:build` for
+an offline HTML file. See the [listening lab](tools/listening/README.md).
+
+Try real human speech: `npm run human:build`, then open
+`.cache/listening-lab/human/index.html`. Five words with editable syllable cuts,
+Piper references and credited WAV exports. [Setup](tools/human-listening/README.md).
+
+- `src/`: interface, catalogue validation, round state and audio controller.
+- `scripts/`: validation, review manifests, static builds and local server.
+- `tests/`: deterministic draw, flow, audio and build checks.
+- `content/reviews.json`: educator/audio approvals. `audio/`: public preview MP3s and source notice.
+- [BUILD.md](BUILD.md): commands and recording/release procedure.
+- [docs/stories.md](docs/stories.md): implementation status and remaining gates.
+- [PRD.md](PRD.md): product requirements; [word-catalogue.json](word-catalogue.json): 500 candidate words.
+
+Run these commands from this activity directory. Publish via the [hub](../../../README.md).
+`npm run build` remains the stricter reviewed-release gate. See [BUILD.md](BUILD.md).

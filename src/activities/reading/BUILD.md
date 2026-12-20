@@ -20,21 +20,7 @@ Open `.cache/listening-lab/human/index.html`; [setup and controls](tools/human-l
 
 ## GitHub Pages
 
-Pages publishes **main / (root)**. The root `index.html` opens the app; `.nojekyll`
-prevents Jekyll from turning README into the site. After changing the app or catalogue:
-
-```sh
-npm run check
-npm run build:pages
-git add index.html build-info.json .nojekyll src scripts content audio
-git commit -m "Update Pages app"
-git push origin main
-```
-
-Commit source changes with the generated entry. `build:pages` validates all 500 words,
-1,300 MP3 signatures/hashes and voice provenance before writing the entry. It records
-source/catalogue/audio hashes and Git SHA. Verify the [live app](https://tjetka.github.io/first-reading/)
-after Pages deploys. Keep the visible preview notice until native review passes.
+Publish through the [hub](../../../README.md). Its build validates the public MP3s and keeps the preview notice visible. Run activity commands from this directory.
 
 ## Audio and review
 

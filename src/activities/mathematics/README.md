@@ -1,0 +1,51 @@
+# Kosmiczne liczby
+
+Polska gra matematyczna z kotem Milo. Działa na telefonie i komputerze, także jako pojedynczy plik HTML. Do generowania zadań nie potrzeba internetu ani modelu językowego.
+
+Publikację całego serwisu opisuje [README](../../../README.md). Poniższe polecenia dotyczą katalogu tej gry.
+
+## Jak regularnie ćwiczyć
+
+1. Dotknij przycisku **Zestaw** na ekranie startowym. Wybierz numer od 1 do 1000 za pomocą przycisków − i +, wpisz numer lub wybierz go z listy ostatnich zestawów. **Losuj** wybiera inny numer. Wybór numeru nie uruchamia testu. Ten sam numer daje takie same zadania na różnych urządzeniach, ale zmienia się kolejność przycisków z odpowiedziami.
+2. Naciśnij **START**, aby rozpocząć cały test. Każdy zestaw obejmuje 5 planet po 8 zadań. Przejście gry zajmuje zwykle 20–25 minut, zależnie od tempa dziecka. Nie ma odliczania. Po zakończeniu pełnej misji gra proponuje następny numer. Po zestawie 1000 wraca do pierwszego.
+3. Dotknij jednej z pięciu planet, żeby przećwiczyć tylko jej 8 zadań. Przykładowo, po wybraniu zestawu 42 naciśnij pomarańczową planetę ×. Zobaczysz mnożenie z zestawu 42. Po powrocie do menu możesz wybrać kolejną planetę z tego samego zestawu. Ułamek obok planety pokazuje numer bieżącego zadania. Zielony znaczek oznacza ukończoną rundę. Ponowne dotknięcie ukończonej planety rozpoczyna nową próbę.
+4. **Historia wyników** zawiera 20 ostatnich ukończonych głównych testów w tej przeglądarce. Dotknij wyniku, aby zobaczyć poszczególne rundy i liczbę pierwszych trafień bez podpowiedzi. Dogrywka i powtórki są oddzielne.
+5. Po pierwszej pomyłce pojawia się wskazówka. Po drugiej gra pokazuje poprawne rozwiązanie. Po teście można powtórzyć trudniejsze zadania.
+
+| Planeta | Ćwiczenie |
+|---|---|
+| Dodawanie | Od sum do 10 po dopełnianie do pełnych setek |
+| Odejmowanie | Małe liczby, pełne dziesiątki i setki |
+| Mnożenie | Trzy podwojenia na początek, potem proste działania z 3, 5 i 10 oraz podwajanie liczb 11–14 lub pełnych dziesiątek. Iloczyny do 100 obowiązują też w finale i dogrywce |
+| Podzielność | Krótka lekcja przed każdą regułą, potem wybór jednej albo dwóch liczb |
+| Wielki finał | Uzupełnianie luk i mieszane działania, ostatnia suma to 1000 |
+
+Dostępna jest też dogrywka z 6 zadaniami po ukończeniu pełnego testu. Każdy zestaw ma osobny zapis dla całej misji i każdej planety. Można wrócić przez Pauza → Ekran startowy i zmienić zestaw bez utraty postępu. Po powrocie do właściwego numeru **Gram dalej** wznawia pełną misję, a dotknięcie rozpoczętej planety wznawia jej trening. Tylko ukończone pełne testy trafiają do historii.
+
+## Aktualizacja do wersji 1.1
+
+W tej samej przeglądarce pod dotychczasowym adresem gra zachowuje historię oraz przenosi ostatni zapis z poprzedniej serii do 1000. Rozwiązane działania zachowują swoje pierwotne treści w wynikach. Nowe mnożenia są łatwiejsze. Wcześniejszy generator odtwarza kolejność pozostałych zadań. Ta sama seria i numer dają wciąż te same działania, również w treningu pojedynczej planety.
+
+## Prywatność i zapis
+
+Gra nie ma własnego serwera ani bazy danych. Używa localStorage. Postęp jest przypisany do przeglądarki i adresu strony. Tryb prywatny, wyczyszczenie danych albo przeniesienie lokalnego pliku może zakończyć dostęp do zapisu. Na nowej domenie i w nowej serii do 1000 gra zaczyna od początku. Lektor korzysta z mechanizmu mowy przeglądarki. W pliku otwartym z dysku wymaga lokalnego polskiego głosu. W wersji online preferuje głos lokalny, ale może skorzystać z głosu sieciowego udostępnianego przez system.
+
+## Uruchomienie i rozwój
+
+Otwórz [docs/index.html](docs/index.html) w przeglądarce. Do pracy ze źródłami potrzebujesz Node.js 20 lub nowszego i npm. Projekt nie ma zależności zewnętrznych. Uruchom w katalogu głównym projektu.
+
+```sh
+npm run check
+```
+
+Polecenie buduje samodzielny HTML i sprawdza wszystkie zestawy, poprawność odpowiedzi, podstawowe scenariusze gry, historię oraz wznowienie. Aby zobaczyć stronę jak na serwerze, możesz użyć `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` i otworzyć [podgląd lokalny](http://127.0.0.1:8000).
+
+| Plik | Przeznaczenie |
+|---|---|
+| src/questions.js | Zakresy, typy zadań, obliczanie rozwiązań i podpowiedzi |
+| src/app.js | Ekrany, punkty, mowa, zapis i historia |
+| src/layout.html i src/styles.css | Układ i własne ilustracje wektorowe |
+| src/Nunito-bold.woff i src/OFL.txt | Osadzony fragment fontu Nunito oraz licencja |
+| scripts/build.js | Łączenie plików w jeden dokument |
+| tests | Testy generatora i gry bez dodatkowych pakietów |
+| docs | Samodzielna gra kopiowana do serwisu |

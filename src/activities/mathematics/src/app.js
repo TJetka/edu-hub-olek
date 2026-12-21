@@ -1,7 +1,5 @@
 
 import {SERIES, SETS, MAIN, BONUS, SIZE, makeSet, rules, endingRule} from './questions.js';
-import {newServing, validServing, cafeMove, orders} from './pancakes.js';
-import {breakfast, cafeScreen} from './cafe.js';
 import {newCup, validCup, cupAction, arenas} from './cup.js';
 import {trophy, cupScreen, animateCup} from './arena.js';
 
@@ -219,7 +217,7 @@ function celebrate(big=false){
 }
 function toolbar(){
  let home=screen==='home';
- head.innerHTML=(screen==='cafe'||screen==='cup'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
+ head.innerHTML=(screen==='cup'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
  '<div class="tools">'+circle('sound',audioOn?'sound':'mute',audioOn?'Wyłącz dźwięk':'Włącz dźwięk')+(document.fullscreenEnabled?circle('full',document.fullscreenElement?'mini':'full',document.fullscreenElement?'Zamknij pełny ekran':'Pełny ekran'):'')+'</div>'
 }
 function mount(next,html,read='',say=true){
@@ -250,8 +248,7 @@ function drawSet(){
  pickSet(n>=selectedId?n+1:n);
 }
 function home(){
- if(screen==='cafe'||screen==='cup')$('toast').hidden=true;
- if(screen==='cup')$('confetti').innerHTML='';
+ if(screen==='cup'){$('toast').hidden=true;$('confetti').innerHTML=''}
  selectedId=selectedSet();
  S=readSlot(selectedId);
  pool=S?restoreTasks(S):makeSet(selectedId);
@@ -267,8 +264,7 @@ function home(){
  const planets='<div class="routes"><h2>Wybierz planetę <span>· 8 zadań</span></h2>'+course(-1,true)+'</div>';
  mount('home','<section class="lobby"><div class="cover"><div class="title"><h1>Kosmiczne<span>liczby</span></h1>'+picker+
    '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+
-   '<div class="side-games">'+btn('cup',trophy+'Puchar Galaktyki'+icon('play'),'bonus-game cup-entry')+
-   btn('pancakes',breakfast+'<span>Naleśniki</span>','bonus-game cafe-entry','aria-label="Kosmiczne naleśniki"')+'</div></section>');
+   btn('cup',trophy+'Puchar Galaktyki'+icon('play'),'cup-entry')+'</section>');
 }
 
 const cupKey='kosmiczne.puchar-v1';
@@ -308,44 +304,6 @@ function playCup(action,id){
  drawCup(action,id,result.error);
 }
 
-// A former flight route cannot be interpreted as a plate. Leave the v1 save untouched.
-const cafeKey='kosmiczne.nalesniki-v2';
-let serving;
-function openCafe(){
- const previous=get(cafeKey);
- serving=validServing(previous)?previous:newServing();
- drawCafe();
-}
-function drawCafe(action='',id){
- const {plate,served,guest}=serving;
- const checked=action==='serve';
- const {html,read,cue}=cafeScreen(serving,checked,{btn,circle,num});
- const moved=action==='cake'?'[data-a="cake"][data-k="'+id+'"]':null;
- const before=moved && app.querySelector(moved)?.getBoundingClientRect?.();
- mount('cafe',html,read,!moved);
- if(moved){
-   const cake=app.querySelector(moved);
-   if(before && cake && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-     const after=cake.getBoundingClientRect();
-     cake.querySelector('svg').animate([{translate:(before.left-after.left)+'px '+(before.top-after.top)+'px'},{translate:'0 0'}],
-       {duration:230,easing:'ease-out'});
-   }
-   speak(num(plate.length)+'.'+(plate.length>=orders[guest]?' '+cue:''));
- }else if(checked && served){
-   celebrate(guest===orders.length-1);music([523,659,784,1047]);
- }
- const target=served?'[data-a="another"]':plate.length===orders[guest]?'[data-a="serve"]':
-   plate.length>orders[guest]?'.dish button':'.tray button';
- app.querySelector(target)?.focus({preventScroll:true});
-}
-function playCafe(action,id){
- if(screen!=='cafe')return;
- const next=cafeMove(serving,action,id);
- if(next===serving && action!=='serve')return;
- serving=next;
- if(!put(cafeKey,serving)&&!warned){warned=true;toast('Po zamknięciu gry postęp może zniknąć.')}
- drawCafe(action,id);
-}
 function playPlanet(n){
  if(!Number.isInteger(n)||n<0||n>=5)return;
  const existing=readSlot(selectedId,n);
@@ -580,7 +538,7 @@ function report(){
  }).join('');
  return '<p>Za pierwszym razem <b>'+score()+' z '+rec.length+'</b>, w tym bez podpowiedzi <b>'+independent+'</b>.</p>'+rows+'<p>Udane poprawki <b>'+rec.filter(r=>r.correct&&!r.first).length+'</b><br>Zadania z wybraną podpowiedzią <b>'+hints+' z '+rec.length+'</b></p>'+(notes?'<h3>Do powtórki</h3>'+notes:'')
 }
-const parentInfo='<p>Pięć planet po 8 zadań. Wszystkie liczby mieszczą się w zakresie do 1000. Cała misja zajmie około 20–25 minut. Nie ma odliczania. Dla chętnych jest jeszcze 6 dodatkowych zagadek.</p><h3>Jak grać?</h3><p>Na ekranie startowym dotknij numeru zestawu lub wylosuj inny. START uruchamia cały test. Każda planeta otwiera 8 zadań z tego samego zestawu i ma osobny zapis. Dotknij jej ponownie, żeby dokończyć trening.</p><p>Dotknij odpowiedzi. Jeśli Milo prosi o dwie liczby, zaznacz obie i wybierz „Sprawdź”. Ponowne dotknięcie cofa wybór.</p><p>Głośnik u góry włącza lub wyłącza automatyczne czytanie i dźwięki. Głośnik przy zadaniu powtarza polecenie. Do czytania potrzebny jest polski głos w przeglądarce. W pliku offline używamy wyłącznie głosu z urządzenia.</p><h3>Gry pod planetami</h3><p>W Pucharze Galaktyki można zmieniać gry, dotykając obrazków u góry. Gwiazdka oznacza ukończenie gry, także z pomocą. Pięć gwiazdek daje puchar. Turniej i naleśniki mają osobne zapisy i nie wpływają na wynik testu.</p><h3>Wynik testu</h3><p>Gwiazdka oznacza poprawną pierwszą odpowiedź, także po podpowiedzi. W wynikach osobno widać trafienia bez pomocy. Po pomyłce Milo daje wskazówkę i drugą szansę, a potem pokazuje wynik.</p><p>Postęp i 20 ostatnich ukończonych testów zapisuje ta przeglądarka, jeśli dostępna jest pamięć lokalna. Wyniki nie przechodzą na inne urządzenia. Pojedyncze planety, powtórki i dogrywki nie zmieniają wyniku pełnego testu.</p>';
+const parentInfo='<p>Pięć planet po 8 zadań. Wszystkie liczby mieszczą się w zakresie do 1000. Cała misja zajmie około 20–25 minut. Nie ma odliczania. Dla chętnych jest jeszcze 6 dodatkowych zagadek.</p><h3>Jak grać?</h3><p>Na ekranie startowym dotknij numeru zestawu lub wylosuj inny. START uruchamia cały test. Każda planeta otwiera 8 zadań z tego samego zestawu i ma osobny zapis. Dotknij jej ponownie, żeby dokończyć trening.</p><p>Dotknij odpowiedzi. Jeśli Milo prosi o dwie liczby, zaznacz obie i wybierz „Sprawdź”. Ponowne dotknięcie cofa wybór.</p><p>Głośnik u góry włącza lub wyłącza automatyczne czytanie i dźwięki. Głośnik przy zadaniu powtarza polecenie. Do czytania potrzebny jest polski głos w przeglądarce. W pliku offline używamy wyłącznie głosu z urządzenia.</p><h3>Wynik testu</h3><p>Gwiazdka oznacza poprawną pierwszą odpowiedź, także po podpowiedzi. W wynikach osobno widać trafienia bez pomocy. Po pomyłce Milo daje wskazówkę i drugą szansę, a potem pokazuje wynik.</p><p>Postęp i 20 ostatnich ukończonych testów zapisuje ta przeglądarka, jeśli dostępna jest pamięć lokalna. Wyniki nie przechodzą na inne urządzenia. Pojedyncze planety, powtórki i dogrywki nie zmieniają wyniku pełnego testu.</p>';
 function parentPanel(){
  const ongoing=S&&!finished(),isPractice=scope(S)>=0;
  const buttons=btn('sets','Wybierz zestaw','btn')+btn('history','Historia wyników','soft')+
@@ -589,8 +547,7 @@ function parentPanel(){
     'Wybrany zestaw '+selectedId+'.';
  popup('Dla rodzica','<p>'+text+'</p><p>Każdy z 1000 zestawów ma stałe zadania. Kliknij START, żeby przejść cały test. Wybierz planetę, żeby poćwiczyć 8 zadań osobno.</p>'+
     '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>'+
-    '<details><summary>Puchar Galaktyki</summary><p>Pięć krótkich gier. U góry można wybrać dowolną z nich. Za ukończenie każdej Milo dostaje gwiazdkę. Pięć gwiazdek daje puchar. Strzałka w kółko pozwala zagrać ponownie z innymi liczbami. Postęp jest zapisywany osobno i nie wpływa na wyniki testu.</p></details>'+
-    '<details><summary>Kosmiczne naleśniki</summary><p>Ufoludek prosi o naleśniki. Dotknij naleśnika na tacy, żeby przenieść go na talerz. Dotknij go ponownie, żeby go zdjąć. Gdy porcja jest gotowa, wybierz „Podaj!”. Gra jest bez punktów i zapamiętuje talerz w tej przeglądarce.</p></details>',
+    '<details><summary>Puchar Galaktyki</summary><p>Pięć krótkich gier. U góry można wybrać dowolną z nich. Za ukończenie każdej gry Milo dostaje gwiazdkę, także po skorzystaniu z podpowiedzi. Pięć gwiazdek daje puchar. Strzałka w kółko pozwala zagrać ponownie z innymi liczbami. Postęp jest zapisywany osobno i nie wpływa na wyniki testu.</p></details>',
     (location.protocol==='file:'?'':btn('download',icon('down')+'Zapisz grę offline','soft'))+btn('close','Wróć','soft'))
 }
 function setPanel(){
@@ -657,8 +614,6 @@ document.addEventListener('click',event=>{
   case 'planet':playPlanet(Number(b.dataset.k));break;
   case 'cup':openCup();break;
   case 'move':case 'board':case 'advance':case 'rematch':case 'newCup':case 'cupHelp':playCup(a,Number(b.dataset.k));break;
-  case 'pancakes':openCafe();break;
-  case 'cake':case 'serve':case 'another':playCafe(a,Number(b.dataset.k));break;
   case 'replay':start('planet',S.setId,scope(S));break;
   case 'random':drawSet();break;
   case 'recent':pickSet(Number(b.dataset.k));break;
@@ -698,7 +653,7 @@ document.addEventListener('click',event=>{
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeModal()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target?.id==='setNumber'&&!dialog.hidden){e.preventDefault();selectTest();return}
- if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cafe'||screen==='cup')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
+ if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cup')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
  if(e.key==='Tab'&&!dialog.hidden){
   let buttons=pane.querySelectorAll('button,input,summary,a[href]'),first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -714,10 +669,9 @@ stars();home();
 function openShortcut(){
  const shortcut=location.hash.slice(1);
  const planetIndex=hub.dataset.planets.split(',').indexOf(shortcut);
- if(shortcut!=='rodzic'&&shortcut!=='nalesniki'&&shortcut!=='puchar'&&planetIndex<0)return;
+ if(shortcut!=='rodzic'&&shortcut!=='puchar'&&planetIndex<0)return;
  if(!dialog.hidden)closeModal(false);
  if(shortcut==='rodzic')parentPanel();
- else if(shortcut==='nalesniki')openCafe();
  else if(shortcut==='puchar')openCup();
  else playPlanet(planetIndex);
  history.replaceState(null,'',location.pathname);

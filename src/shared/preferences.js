@@ -1,7 +1,7 @@
 /** Parent choices only. Never store reading events or merge the two activities' scores. */
 export const key = 'licze-czytam.preferences.v1';
 export const planets = ['dodawanie', 'odejmowanie', 'mnozenie', 'podzielnosc', 'final'];
-export const mathsChoices = [...planets, 'puchar', 'nalesniki'];
+export const mathsChoices = [...planets, 'puchar'];
 export const levels = ['proste', 'trudniejsze'];
 
 export function preferences(value) {

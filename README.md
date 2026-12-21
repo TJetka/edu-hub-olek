@@ -7,14 +7,10 @@ such as **Dodawanie** to open or resume eight questions. Restore each menu by
 choosing the first option. Settings and maths history stay in this browser.
 
 The [divisibility planet](https://tjetka.github.io/edu-hub-olek/licze/#podzielnosc)
-uses packs of 10, 5 and 2. Two bonus games have separate local saves and parent
-shortcuts. Neither affects test scores.
-
-- [Puchar Galaktyki](https://tjetka.github.io/edu-hub-olek/licze/#puchar) lets the
-  child use arithmetic to score a goal, build a bridge, fly a rocket, wire a
-  robot and defend a city. Play in any order or replay a favourite.
-- In [Kosmiczne naleśniki](https://tjetka.github.io/edu-hub-olek/licze/#nalesniki)
-  the child counts pancakes onto a plate for one hungry alien at a time.
+uses packs of 10, 5 and 2. [Puchar Galaktyki](https://tjetka.github.io/edu-hub-olek/licze/#puchar)
+lets the child use arithmetic to score a goal, build a bridge, fly a rocket,
+wire a robot and defend a city. The cup has its own parent shortcut and local
+save. Playing in any order or replaying a favourite leaves test scores intact.
 
 Reading is a self-paced preview. Read together until the Polish recordings
 and syllables have been reviewed. No reading scores or history are collected.

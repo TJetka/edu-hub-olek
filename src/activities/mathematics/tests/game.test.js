@@ -250,38 +250,10 @@ test('pack full groups, explore every remainder, resume and return to an unscore
     assert.equal((h.nodes.app.innerHTML.match(/<u>/g)||[]).length,4);
   }
 });
-test('the café resumes one plate without altering the old route, mission, planet or history',()=>{
+test('the cup resumes a pass, preserves the planet and main test and ignores a corrupted board',()=>{
   const storage=new Map(),g=game(storage);
   g.click('start');g.click('hint');g.click('home');
   g.click('planet',3);g.click('teach');g.click('home');
-  storage.set('kosmiczne.nalesniki-v1',JSON.stringify({level:3,route:[1,2],served:false}));
-  const before=[...storage];
-  g.click('pancakes');
-  assert.match(g.run('narration'),/Poproszę dwa naleśniki/);
-  assert.equal((g.nodes.app.innerHTML.match(/class="cake-outline"/g)||[]).length,2);
-  g.click('cake',4);g.click('home');
-  const h=game(storage);
-  h.click('pancakes');
-  assert.equal(h.run('serving.plate.join()'),'4');
-  h.click('serve');
-  assert.match(h.nodes.app.innerHTML,/Dołóż 1 naleśnik/);
-  h.click('cake',1);h.click('cake',2);h.click('serve');
-  assert.match(h.nodes.app.innerHTML,/Zdejmij 1 naleśnik/);
-  h.click('cake',2);h.click('serve');
-  assert.match(h.nodes.app.innerHTML,/Mniam!/);
-  h.click('another');assert.equal(h.run('serving.guest'),1);
-  const cafeKey=h.run('cafeKey');
-  assert.deepEqual([...storage].filter(([key])=>key!==cafeKey),before);
-  storage.set(cafeKey,JSON.stringify({guest:0,plate:['<img>'],served:false}));
-  h.click('home');h.click('pancakes');
-  assert.equal(h.run('serving.plate.length'),0);
-  assert.doesNotMatch(h.nodes.app.innerHTML,/<img>/);
-  h.click('home');h.click('go');assert.equal(h.run('S.current.hint'),true);
-});
-test('the cup resumes a pass, preserves the café and main test and ignores a corrupted board',()=>{
-  const storage=new Map(),g=game(storage);
-  g.click('start');g.click('hint');g.click('home');
-  g.click('pancakes');g.click('cake',2);g.click('home');
   const before=[...storage];
   g.click('cup');g.click('move',0);g.click('cupHelp');
   assert.match(g.run('narration'),/Do 10 brakuje 6/);

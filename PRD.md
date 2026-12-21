@@ -14,10 +14,6 @@ mascots and short Polish labels make both choices usable before fluent reading.
   game one rule and a visible result for each move. Let the child switch freely,
   recover from mistakes and replay a favourite with different numbers. Five
   stars earn the cup. They record completion only, separately from test results.
-- **Kosmiczne naleśniki.** Practise counting to five with one hungry alien
-  and one plate. Match each requested pancake to a visible space. The child
-  can tap pancakes onto the plate or back onto the tray, correct the portion
-  and serve it. Keep the game untimed, unscored and separate from numbered sets.
 - **Czytam.** Offer two levels, twelve words and tap-to-listen syllables. Keep
   pace and completion under the child's control. Show the adult-assisted preview
   notice until editorial and audio review. No reading scores or history.

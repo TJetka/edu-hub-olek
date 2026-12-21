@@ -40,14 +40,6 @@ Wybierz złoty puchar pod planetami. Na górze ekranu jest pięć obrazków. Dot
 
 Każda ukończona gra daje jedną gwiazdkę, także po skorzystaniu z **Pomocy**. Po zdobyciu pięciu wybierz **Odbierz puchar!** Okrągła strzałka po wygranej pozwala powtórzyć grę z innymi liczbami. **Nowy turniej** rozpoczyna kolejną piątkę gier. Nie ma limitu czasu. Przeglądarka zapamiętuje ruchy w każdej grze osobno. Gwiazdki nie zmieniają wyników testów.
 
-## Kosmiczne naleśniki
-
-Pod planetami dotknij obrazka z naleśnikami obok pucharu. Pierwszy ufoludek prosi o 2 naleśniki. Na talerzu są dwa puste miejsca. Dotknij dwóch naleśników na tacy, a potem wybierz **Podaj!**
-
-Za dużo? Dotknij naleśnika na talerzu, żeby go zdjąć. Jeśli czegoś brakuje, gra podpowie, ile dołożyć. Każdy z pięciu gości zamawia od 1 do 5 naleśników. Nie ma punktów ani limitu czasu.
-
-Przeglądarka zapamiętuje gościa, zawartość talerza i informację o podaniu porcji. Nowa gra zaczyna się od pierwszego gościa. Jej zapis jest niezależny od dawnej gry z lotami i od zestawów zadań. Możesz też wybrać grę jako skrót w ustawieniach rodzica.
-
 ## Aktualizacja do wersji 1.1
 
 W tej samej przeglądarce pod dotychczasowym adresem gra zachowuje historię oraz przenosi ostatni zapis z poprzedniej serii do 1000. Rozwiązane działania zachowują swoje pierwotne treści w wynikach. Nowe mnożenia są łatwiejsze. Wcześniejszy generator odtwarza kolejność pozostałych zadań. Ta sama seria i numer dają wciąż te same działania, również w treningu pojedynczej planety.
@@ -72,8 +64,6 @@ Polecenie buduje samodzielny HTML i sprawdza wszystkie zestawy, poprawność odp
 | src/app.js | Ekrany, punkty, mowa, zapis i historia |
 | src/cup.js i src/arena.js | Zagadki, reguły ruchów i ekrany pięciu gier w Pucharze Galaktyki |
 | src/cup.css i src/cup.svg | Plansze, animacje i ilustracje turnieju |
-| src/pancakes.js i src/cafe.js | Zamówienia, przenoszenie naleśników i podpowiedzi |
-| src/pancakes.css i src/pancakes.svg | Ufoludki, talerz, taca i naleśniki |
 | src/layout.html i src/styles.css | Układ i własne ilustracje wektorowe |
 | src/Nunito-bold.woff i src/OFL.txt | Osadzony fragment fontu Nunito oraz licencja |
 | scripts/build.js | Łączenie plików w jeden dokument |

@@ -1,10 +1,54 @@
+/* A side trip below the five scored planets. */
+.lobby{gap:clamp(16px,3.2svh,32px);padding-bottom:4svh}
+@media(min-width:621px) and (min-height:541px) and (orientation:landscape){
+  .lobby{padding-bottom:2svh;gap:2.5svh}
+  .lobby .cover{width:min(77vw,102svh,1080px)}
+  .lobby h1{font-size:min(8.7vw,10.5svh,116px)}
+  .lobby .title{gap:2.4svh}
+  .lobby .routes{gap:3.4svh}
+}
+.cup-entry{
+  min-height:50px;padding:4px 19px 4px 12px;border-radius:28px;gap:12px;
+  background:linear-gradient(160deg,#ffe98a,#ffb435);box-shadow:0 5px #b15a30,0 8px #170f4666;
+  border:2px solid #fff1b1;color:#291c53;font-size:clamp(16px,2.4svh,21px)
+}
+.cup-entry svg:first-child{width:49px;transform:rotate(-9deg)}
+.cup-entry .play{width:.8em}
+@media(max-width:620px){
+  .lobby{padding-bottom:2.6svh;gap:clamp(14px,2.8svh,26px)}
+  .lobby .hero{width:min(46vw,22svh)}
+  .lobby h1{font-size:min(15vw,7.2svh)}
+  .cup-entry{min-height:46px;padding:3px 14px;gap:9px}
+  .cup-entry svg:first-child{width:42px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .lobby{gap:12px;padding-bottom:12px}
+  .lobby .hero{width:min(35vw,16svh)}
+  .lobby h1{font-size:6.5svh}
+  .lobby .title{gap:11px}
+  .lobby .routes{gap:16px}
+  .lobby .launch{gap:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .lobby{display:grid;grid-template-columns:45% 55%;align-content:center;justify-items:center;gap:8px 0;padding:5px 0 10px}
+  .lobby .cover{display:contents}
+  .lobby .title{grid-area:1/1/4/2}
+  .lobby .hero{width:min(28svh,21vw);margin:0}
+  .lobby .routes{gap:11px}
+  .lobby .routes h2{white-space:nowrap}
+  .lobby .routes h2:before,.lobby .routes h2:after{width:3vw}
+  .routes .course{width:53vw}
+  .lobby .routes .place{font-size:min(1.7vw,13px)}
+  .routes .planet{width:min(10vw,11svh)}
+  .lobby .cup-entry{min-height:44px;font-size:15px}
+  .lobby .cup-entry svg:first-child{width:35px}
+  .lobby .round{min-height:44px}
+}
+
 /* One game at a time, with a five-stop path to the cup. */
-.side-games,.cup,.cup-nav,.cup-controls,.cup-footer,.cup-message,.cup-display,.squad,.supplies,.dice-rack,.blocks{
+.cup,.cup-nav,.cup-controls,.cup-footer,.cup-message,.cup-display,.squad,.supplies,.dice-rack,.blocks{
   display:flex;align-items:center;justify-content:center
 }
-.side-games{gap:14px}
-.cup-entry{background:linear-gradient(160deg,#ffe98a,#ffb435);box-shadow:0 5px #b15a30,0 8px #170f4666;border-color:#fff1b1;color:#291c53}
-.cafe-entry{color:#fff;border-color:#9984d5}
 body:has(.cup) .toast{top:8px;bottom:auto;pointer-events:none}
 .cup{
   width:min(94vw,68svh,680px);flex-direction:column;gap:clamp(8px,1.8svh,20px);
@@ -133,16 +177,8 @@ body:has(.cup) .toast{top:8px;bottom:auto;pointer-events:none}
 @keyframes cup-float{to{transform:translateY(-5%) rotate(6deg)}}
 .podium p{font-size:clamp(19px,3.4svh,31px);margin-bottom:12px}
 @media(max-width:620px){
-  .side-games{gap:8px}
-  .side-games .bonus-game{gap:6px;padding:4px 12px;font-size:clamp(14px,4vw,18px)}
-  .side-games .cafe-entry{padding:4px 10px}
-  .side-games .cafe-entry svg:first-child{width:32px}
   .cup-controls .soft{padding:8px 11px}
   .cup-message{min-height:2.35em}
-}
-@media(max-width:365px),(max-height:540px) and (orientation:landscape){
-  .side-games .cafe-entry span{display:none}
-  .side-games .bonus-game{padding:3px 11px}
 }
 @media(max-height:540px) and (orientation:landscape){
   .cup{width:min(96vw,920px);display:grid;grid-template-columns:56fr 44fr;gap:10px 16px;justify-items:center;padding:1svh 0 3svh}

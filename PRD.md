@@ -9,10 +9,10 @@ mascots and short Polish labels make both choices usable before fluent reading.
   unassisted results, local history and the standalone offline download.
   Show divisibility by packing stars in tens, fives and pairs. Let the child
   change the number and see the remainder before learning a last-digit rule.
-- **Kosmiczne naleśniki.** Offer a separate, untimed game in Liczę. A child
-  visits each station once and feeds the aliens their requested portions.
-  After seeing an uneven split, the child can undo a move, change the route
-  and serve again. Resume independently of numbered sets and scores.
+- **Kosmiczne naleśniki.** Practise counting to five with one hungry alien
+  and one plate. Match each requested pancake to a visible space. The child
+  can tap pancakes onto the plate or back onto the tray, correct the portion
+  and serve it. Keep the game untimed, unscored and separate from numbered sets.
 - **Czytam.** Offer two levels, twelve words and tap-to-listen syllables. Keep
   pace and completion under the child's control. Show the adult-assisted preview
   notice until editorial and audio review. No reading scores or history.

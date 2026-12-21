@@ -30,11 +30,11 @@ Nowe treningi i misje pokazują dzielniki w kolejności 10, 5, 2. Rozpoczętą w
 
 ## Kosmiczne naleśniki
 
-Pod planetami wybierz **Kosmiczne naleśniki**. To pięć krótkich lotów bez punktów i limitu czasu. Milo ma odwiedzić każdą stację raz. Patelnia dodaje naleśniki, błyskawica podwaja zapas, a łakomczuch część zjada. Wybierz kolejność i dotknij **Podaj!**. Ufoludki dzielą się po równo. Na osobnym talerzu widać resztę.
+Pod planetami wybierz **Kosmiczne naleśniki**. Pierwszy ufoludek prosi o 2 naleśniki. Na talerzu są dwa puste miejsca. Dotknij dwóch naleśników na tacy, a potem wybierz **Podaj!**
 
-W pierwszym locie Milo ma 3 naleśniki. Dwa ufoludki chcą po 4. Jeśli najpierw podwoisz zapas, a potem dodasz jeden, będzie 7. Na talerzach znajdą się po 3 naleśniki, jeden zostanie. Użyj **Cofnij** i zamień kolejność stacji. Co się zmieniło? Żarówka pomaga znaleźć następny ruch albo pokazuje, ile ruchów warto cofnąć.
+Za dużo? Dotknij naleśnika na talerzu, żeby go zdjąć. Jeśli czegoś brakuje, gra podpowie, ile dołożyć. Każdy z pięciu gości zamawia od 1 do 5 naleśników. Nie ma punktów ani limitu czasu.
 
-Gra zapisuje tylko bieżący lot, trasę i informację o podaniu naleśników. Ten zapis jest wspólny dla wszystkich numerów zestawów i niezależny od testu. Możesz też wybrać grę jako skrót w ustawieniach rodzica.
+Przeglądarka zapamiętuje gościa, zawartość talerza i informację o podaniu porcji. Nowa gra zaczyna się od pierwszego gościa. Jej zapis jest niezależny od dawnej gry z lotami i od zestawów zadań. Możesz też wybrać grę jako skrót w ustawieniach rodzica.
 
 ## Aktualizacja do wersji 1.1
 
@@ -58,8 +58,8 @@ Polecenie buduje samodzielny HTML i sprawdza wszystkie zestawy, poprawność odp
 |---|---|
 | src/questions.js | Zakresy, typy zadań, obliczanie rozwiązań i podpowiedzi |
 | src/app.js | Ekrany, punkty, mowa, zapis i historia |
-| src/pancakes.js i src/cafe.js | Loty, trasy, podział porcji, podpowiedzi i ekran dodatkowej gry |
-| src/pancakes.css i src/pancakes.svg | Mapa, stacje, ufoludki i naleśniki |
+| src/pancakes.js i src/cafe.js | Zamówienia, przenoszenie naleśników i podpowiedzi |
+| src/pancakes.css i src/pancakes.svg | Ufoludki, talerz, taca i naleśniki |
 | src/layout.html i src/styles.css | Układ i własne ilustracje wektorowe |
 | src/Nunito-bold.woff i src/OFL.txt | Osadzony fragment fontu Nunito oraz licencja |
 | scripts/build.js | Łączenie plików w jeden dokument |

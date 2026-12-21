@@ -1,6 +1,6 @@
 
 import {SERIES, SETS, MAIN, BONUS, SIZE, makeSet, rules, endingRule} from './questions.js';
-import {newFlight, validFlight, flightMove, portions} from './pancakes.js';
+import {newServing, validServing, cafeMove, orders} from './pancakes.js';
 import {breakfast, cafeScreen} from './cafe.js';
 
 
@@ -248,6 +248,7 @@ function drawSet(){
  pickSet(n>=selectedId?n+1:n);
 }
 function home(){
+ if(screen==='cafe')$('toast').hidden=true;
  selectedId=selectedSet();
  S=readSlot(selectedId);
  pool=S?restoreTasks(S):makeSet(selectedId);
@@ -266,34 +267,43 @@ function home(){
    btn('pancakes',breakfast+'Kosmiczne naleśniki'+icon('play'),'bonus-game')+'</section>');
 }
 
-const cafeKey='kosmiczne.nalesniki-v1';
-let flight,showClue=false;
+// A former flight route cannot be interpreted as a plate. Leave the v1 save untouched.
+const cafeKey='kosmiczne.nalesniki-v2';
+let serving;
 function openCafe(){
  const previous=get(cafeKey);
- flight=validFlight(previous)?previous:newFlight();
- showClue=false;
- drawFlight(flight.route.at(-1));
+ serving=validServing(previous)?previous:newServing();
+ drawCafe();
 }
-function drawFlight(from,action=''){
- const {html,read,win}=cafeScreen(flight,showClue,from,{btn,icon,circle});
- mount('cafe',html,read);
- if(action==='serve'&&win){celebrate(true);music([523,659,784,1047])}
- else if(action==='visit')music([392,523+flight.route.length*66]);
- const focus=win?'another':flight.served?'undo':portions(flight).ready?'serve':'visit';
- const target=showClue?'.suggested, [data-a="undo"]:not(:disabled)':'[data-a="'+focus+'"]:not(:disabled)';
+function drawCafe(action='',id){
+ const {plate,served,guest}=serving;
+ const checked=action==='serve';
+ const {html,read,cue}=cafeScreen(serving,checked,{btn,circle,num});
+ const moved=action==='cake'?'[data-a="cake"][data-k="'+id+'"]':null;
+ const before=moved && app.querySelector(moved)?.getBoundingClientRect?.();
+ mount('cafe',html,read,!moved);
+ if(moved){
+   const cake=app.querySelector(moved);
+   if(before && cake && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const after=cake.getBoundingClientRect();
+     cake.querySelector('svg').animate([{translate:(before.left-after.left)+'px '+(before.top-after.top)+'px'},{translate:'0 0'}],
+       {duration:230,easing:'ease-out'});
+   }
+   speak(num(plate.length)+'.'+(plate.length>=orders[guest]?' '+cue:''));
+ }else if(checked && served){
+   celebrate(guest===orders.length-1);music([523,659,784,1047]);
+ }
+ const target=served?'[data-a="another"]':plate.length===orders[guest]?'[data-a="serve"]':
+   plate.length>orders[guest]?'.dish button':'.tray button';
  app.querySelector(target)?.focus({preventScroll:true});
 }
-function playFlight(action,id){
+function playCafe(action,id){
  if(screen!=='cafe')return;
- const from=flight.route.at(-1);
- if(action==='clue')showClue=!showClue;
- else{
-   const next=flightMove(flight,action,id);
-   if(next===flight)return;
-   flight=next;showClue=false;
-   if(!put(cafeKey,flight)&&!warned){warned=true;toast('Po zamknięciu gry trasa może zniknąć.')}
- }
- drawFlight(action==='another'?undefined:from,action);
+ const next=cafeMove(serving,action,id);
+ if(next===serving && action!=='serve')return;
+ serving=next;
+ if(!put(cafeKey,serving)&&!warned){warned=true;toast('Po zamknięciu gry postęp może zniknąć.')}
+ drawCafe(action,id);
 }
 function playPlanet(n){
  if(!Number.isInteger(n)||n<0||n>=5)return;
@@ -538,7 +548,7 @@ function parentPanel(){
     'Wybrany zestaw '+selectedId+'.';
  popup('Dla rodzica','<p>'+text+'</p><p>Każdy z 1000 zestawów ma stałe zadania. Kliknij START, żeby przejść cały test. Wybierz planetę, żeby poćwiczyć 8 zadań osobno.</p>'+
     '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>'+
-    '<details><summary>Kosmiczne naleśniki</summary><p>Osobna gra bez punktów. Odwiedź każdą stację raz. Patelnia dodaje naleśniki, błyskawica podwaja zapas, a łakomczuch część zjada. Zmień kolejność, żeby każdy dostał tyle, ile zamówił. Gra zapamiętuje lot i trasę w tej przeglądarce.</p></details>',
+    '<details><summary>Kosmiczne naleśniki</summary><p>Ufoludek prosi o naleśniki. Dotknij naleśnika na tacy, żeby przenieść go na talerz. Dotknij go ponownie, żeby go zdjąć. Gdy porcja jest gotowa, wybierz „Podaj!”. Gra jest bez punktów i zapamiętuje talerz w tej przeglądarce.</p></details>',
     (location.protocol==='file:'?'':btn('download',icon('down')+'Zapisz grę offline','soft'))+btn('close','Wróć','soft'))
 }
 function setPanel(){
@@ -604,7 +614,7 @@ document.addEventListener('click',event=>{
   case 'last':lastResult();break;
   case 'planet':playPlanet(Number(b.dataset.k));break;
   case 'pancakes':openCafe();break;
-  case 'visit':case 'serve':case 'undo':case 'clue':case 'another':playFlight(a,Number(b.dataset.k));break;
+  case 'cake':case 'serve':case 'another':playCafe(a,Number(b.dataset.k));break;
   case 'replay':start('planet',S.setId,scope(S));break;
   case 'random':drawSet();break;
   case 'recent':pickSet(Number(b.dataset.k));break;

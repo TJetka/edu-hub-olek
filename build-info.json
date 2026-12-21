@@ -1,8 +1,8 @@
 {
-  "gitSHA": "3b12cf6c0ccea4ffd462d35a263c67c743ba6af646a4302a5b0123f7d75241f0",
+  "gitSHA": "b8cc4a85d85c07c7546657d14aa9c424e859f07b3bfb38e31f7ab2f48c5d8d62",
   "node": "v25.9.0",
   "series": "milo-1000-v2",
-  "mathsHash": "37c65e555689ce1c71cefce7920196c045fd4badde5f0f46f70092541c481c70",
+  "mathsHash": "cbd2b8d1819e438bbcd4689d5feea292b4724e79c2a5407a54b58e13610533e5",
   "readingMode": "public-preview",
   "catalogueHash": "188b13c846cc6e44691abbe4aeb081f69ed97969590eda1cae7b6e7a422a2822",
   "audioManifestHash": "4ec1fa36eb135cbbefca774ea296a5810948fb02484e6d05149090b0abb8478d",

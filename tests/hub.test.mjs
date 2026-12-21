@@ -18,6 +18,7 @@ test('only known shortcuts survive broken or unexpected parent settings', () => 
   assert.deepEqual(links({ maths: 'final', reading: 'proste' }),
     { maths: './licze/#final', reading: './czytam/#proste' });
   assert.equal(links({ maths: 'nalesniki' }).maths, './licze/#nalesniki');
+  assert.equal(links({ maths: 'puchar' }).maths, './licze/#puchar');
   assert.equal(planets.length, 5);
 });
 

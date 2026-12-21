@@ -14,7 +14,10 @@ for (const [width, height] of [[320, 568], [768, 1024]]) {
     await once(server, 'listening');
     t.after(() => server.close());
     const base = 'http://127.0.0.1:' + server.address().port + basePath + '/';
-    const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
+    const browser = await chromium.launch({
+      channel: process.env.BROWSER_CHANNEL || undefined,
+      executablePath: process.env.CHROMIUM_BIN || undefined,
+    });
     t.after(() => browser.close());
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce' });
     page.setDefaultTimeout(5000);
@@ -154,11 +157,46 @@ for (const [width, height] of [[320, 568], [768, 1024]]) {
     await tap('[data-a="planet"][data-k="3"]');
     assert.equal(await el('.count').innerText(), '22');
     await fits();
+    await tap('[data-a="pause"]');
+    await tap('#pane .hub-link');
+    await tap('#parents');
+    await el('#maths-choice').selectOption('puchar');
+    await tap('.save');
+    await tap('#maths');
+    await visible('.cup.goal');
+    await fits();
+    assert.equal(await el('.cup-stop').count(), 5);
+    const move = id => el('[data-a="move"][data-k="' + id + '"]');
+    await move(0).press('Enter');
+    await move(1).tap();
+    assert.match(await el('.cup-message').innerText(), /4 \+ 7 = 11/);
+    await move(2).tap();
+    await move(4).tap();
+    await visible('.goal.victory');
+    await tap('[data-a="advance"]');
+    await move(4).tap();
+    await move(3).tap();
+    assert.match(await el('.cup h2').innerText(), /Cofnij/);
+    await move(-1).tap();
+    await page.reload();
+    await tap('[data-a="cup"]');
+    await visible('.cup.bridge');
+    assert.equal(await el('.cup-display strong').innerText(), '4');
+    await move(4).tap();
+    await visible('.bridge.victory');
+    assert.equal(await el('.cup-stop .earned').count(), 2);
+    await fits();
     await page.addInitScript(() => {
       Object.defineProperty(window, 'localStorage', { get() { throw Error('unavailable'); } });
       Object.defineProperty(window, 'speechSynthesis', { value: undefined });
     });
     await page.reload();
+    await tap('[data-a="cup"]');
+    await move(1).tap();
+    await tap('[data-a="home"]');
+    await tap('[data-a="cup"]');
+    assert.equal(await el('.jersey.picked').innerText(), '7');
+    await tap('[data-a="home"]');
     await bonus.tap();
     await el('.tray button').first().tap();
     await tap('[data-a="home"]');

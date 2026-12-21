@@ -628,6 +628,163 @@ body:has(.cafe) .toast{pointer-events:none;top:8px;bottom:auto;padding:7px 14px;
   .cafe .btn{min-height:46px;font-size:19px}
 }
 
+/* One game at a time, with a five-stop path to the cup. */
+.side-games,.cup,.cup-nav,.cup-controls,.cup-footer,.cup-message,.cup-display,.squad,.supplies,.dice-rack,.blocks{
+  display:flex;align-items:center;justify-content:center
+}
+.side-games{gap:14px}
+.cup-entry{background:linear-gradient(160deg,#ffe98a,#ffb435);box-shadow:0 5px #b15a30,0 8px #170f4666;border-color:#fff1b1;color:#291c53}
+.cafe-entry{color:#fff;border-color:#9984d5}
+body:has(.cup) .toast{top:8px;bottom:auto;pointer-events:none}
+.cup{
+  width:min(94vw,68svh,680px);flex-direction:column;gap:clamp(8px,1.8svh,20px);
+  padding:1svh 0 2.4svh;--cup-edge:#8984db;--cup-dark:#171449
+}
+.cup-nav{width:96%;max-width:510px;position:relative;justify-content:space-between}
+.cup-nav:before{content:'';position:absolute;inset:49% 4% auto;border-top:3px dashed #aaa4ed8c}
+.cup-stop{
+  position:relative;width:clamp(44px,min(13vw,7.3svh),72px);aspect-ratio:1;border-radius:50%;
+  border:2px solid #9597f4;padding:5px;background:linear-gradient(#524594,#2c2066);box-shadow:0 4px #130e46
+}
+.cup-stop[aria-pressed=true]{border-color:#fff6a1;background:linear-gradient(#ffce54,#f17628);box-shadow:0 3px #a13656,0 0 20px #ffc14e77}
+.cup-stop svg,.cup .backdrop svg,.match-ball svg,.keeper svg,.cup .walker svg,.ship svg,.android svg,.hero-cat svg,.cup .prize svg{width:100%;height:100%}
+.cup .earned{position:absolute;right:-16%;bottom:-10%;width:48%;height:48%;filter:drop-shadow(0 2px 2px #241356)}
+.cup h2{font-size:clamp(20px,min(5.7vw,3.8svh),37px);line-height:1.15;text-wrap:balance}
+.cup.victory h2,.podium h2{color:#ffdc57;text-shadow:0 3px #7f4089}
+.cup .arena{
+  width:100%;aspect-ratio:600/490;position:relative;isolation:isolate;overflow:hidden;
+  border-radius:clamp(20px,4.7vw,40px);background:#201c65;container-type:inline-size;
+  box-shadow:0 0 0 3px #aaa6ff8c,0 7px #221656,0 13px 40px #10093466
+}
+.cup .backdrop,.space-track,.wires{position:absolute;inset:0;pointer-events:none}
+.cup-choice{padding:0;min-width:44px;min-height:44px;position:relative;touch-action:manipulation}
+.cup-choice:focus-visible{outline:4px solid #fff;outline-offset:1px;box-shadow:0 0 0 7px #412693}
+.cup-message{min-height:1.5em;color:#ffdf80;font-size:clamp(16px,min(4.5vw,2.9svh),28px);line-height:1.17;text-wrap:balance}
+.victory .cup-message{color:var(--mint)}
+.cup-footer{flex-direction:column;gap:clamp(5px,1svh,12px);width:100%}
+.cup-controls{gap:clamp(8px,2.7vw,20px);min-height:52px}
+.cup-controls button{min-height:46px;font-size:clamp(16px,min(4.5vw,2.7svh),22px);padding:8px 18px}
+.cup-controls .circle{padding:0}
+.cup-controls .btn{min-width:7em}
+.cup-controls .soft[aria-pressed=true]{background:#5b4788;border-color:#ffd653}
+.cup-display{
+  position:absolute;top:2.5%;left:50%;translate:-50% 0;font-size:6.4cqw;padding:1% 4%;gap:.3em;white-space:nowrap;line-height:1.1;
+  background:linear-gradient(#25255e,#10163b);border-radius:16px;border:2px solid #9deafa;box-shadow:0 4px #19194f;
+  font-variant-numeric:tabular-nums
+}
+.cup-display strong{color:var(--mango)}
+.cup-display b{color:#a7fff5}
+.squad{position:absolute;top:61%;width:96%;left:2%;justify-content:space-around}
+.jersey{width:20%;aspect-ratio:116/122;border-radius:14px;color:var(--shirt)}
+.jersey svg{width:100%;filter:drop-shadow(0 4px 2px #053c5390)}
+.jersey b{position:absolute;color:#fff;text-shadow:0 2px 1px #2326679c;font-size:8.7cqw;top:21%}
+.jersey.picked svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff13b)}
+.jersey.picked:after{content:'✓';position:absolute;right:-5%;top:-2%;border-radius:50%;width:1.35em;background:#fff079;font-size:4.7cqw;color:#262366}
+.keeper{position:absolute;top:22%;left:50%;translate:-50% 0;width:27%;transform-origin:50% 80%}
+.keeper.dive-left{transform:translate(-65%,4%) rotate(-58deg)}
+.keeper.dive-right{transform:translate(65%,4%) rotate(58deg)}
+.victory .keeper{animation:dive .56s ease-in-out both}
+@keyframes dive{from{transform:none}}
+.match-ball,.aim,.walker,.square,.ship,.terminal,.meteor{position:absolute;translate:-50% -50%}
+.match-ball{width:10%;pointer-events:none;filter:drop-shadow(0 4px 2px #19344a88)}
+.aim{
+  width:15%;aspect-ratio:1;border-radius:50%;background:#ffdf3c4d;border:4px dashed #fff079;
+  box-shadow:0 0 25px #ffe93c66
+}
+.aim span{width:40%;height:40%;border-radius:50%;background:#ffde46;box-shadow:0 0 0 3px white;animation:aim-glow .65s ease-in-out alternate infinite}
+@keyframes aim-glow{to{scale:1.35}}
+.span-gap{position:absolute;left:16.5%;width:67%;top:42%;display:flex;align-items:center}
+.span-gap .blocks{display:contents}
+.blocks i{flex:none;position:relative;display:block;width:calc(100% / var(--cells));aspect-ratio:1;
+  background:var(--side);box-shadow:inset 0 0 0 1px #20245e7d,inset 0 -4px #21194b4a}
+.blocks i:before{content:'';display:block;height:30%;background:var(--top-edge);border:1px solid #ffffff50}
+.blocks i:after{content:'';position:absolute;left:15%;top:45%;width:26%;height:24%;background:#fff3}
+.material-2{--side:#bb6739;--top-edge:#ffbe61}
+.material-3{--side:#5066c5;--top-edge:#98bcff}
+.material-4{--side:#883fc2;--top-edge:#df9dff}
+.material-empty i{background:#1238669e;box-shadow:none;border:1.6px dashed #effdff}
+.material-empty i:before,.material-empty i:after{display:none}
+.walker{width:17%;top:31.8%;filter:drop-shadow(0 3px 1px #16224a66)}
+.supplies,.dice-rack{position:absolute;width:100%;bottom:4%;gap:3%}
+.beam{
+  width:28%;padding:2.4% 1.5% 1.6%;flex-direction:column;gap:1cqw;font-size:6cqw;
+  border-radius:4cqw;border:2px solid #cfe7ff;background:#17214ded;box-shadow:0 5px #16214e
+}
+.beam .blocks i{width:5.7cqw}
+.beam b{line-height:1.1}
+.orbit .arena{
+  background:radial-gradient(ellipse at 98% 90%,#dd89d6,transparent 55%),radial-gradient(ellipse at 12% 25%,#2176ae,transparent 55%),
+             linear-gradient(165deg,#141039,#282969 45%,#772f9e)
+}
+.space-track{background:radial-gradient(#fff9 1px,transparent 1.4px) 7px 11px/51px 67px,radial-gradient(#ffd28298 1.3px,transparent 1.5px) 16px 9px/71px 49px}
+.space-track path{stroke:#dbe5ff;stroke-width:6;fill:none;stroke-dasharray:6 5}
+.square{
+  display:grid;place-items:center;width:13%;aspect-ratio:1.04;font-size:5.5cqw;background:linear-gradient(#6758bb,#443f94);
+  border:2px solid #aebafa;color:white;border-radius:25%;box-shadow:0 4px #211e60
+}
+.square.destination{background:linear-gradient(#fff9a3,#ffc342);color:#32234f;border-color:white;box-shadow:0 4px #c3691f,0 0 19px #ffdb61}
+.square.current{background:#1b7279;border-color:var(--mint);color:#d8fff9}
+.ship{width:11%;pointer-events:none;transform:translate(-42%,-42%);filter:drop-shadow(0 1px 2px #12214aa3)}
+.dice-rack{gap:8%}
+.space-die{
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10%;padding:2%;
+  width:16%;aspect-ratio:1;border-radius:23%;background:linear-gradient(#fff,#e3e3ff);
+  box-shadow:0 5px #a9a4ed,0 8px #2c2351
+}
+.space-die i{width:100%;height:100%;border-radius:50%;background:#30275e}
+.robot .arena{
+  background:radial-gradient(circle at 50% 60%,#154069,transparent 55%),
+    repeating-linear-gradient(#7e9bee22 0 1px,transparent 1px 5cqw),
+    repeating-linear-gradient(90deg,#7e9bee22 0 1px,transparent 1px 5cqw),linear-gradient(145deg,#141844,#29235b)
+}
+.android{position:absolute;top:.7%;left:50%;width:25%;translate:-50% 0;filter:grayscale(.85)}
+.robot.victory .android{filter:drop-shadow(0 0 12px #80fbff);animation:robot-dance .47s ease-in-out 4 alternate}
+@keyframes robot-dance{to{transform:translateY(-8%) rotate(-13deg) scale(1.09)}}
+.wires{width:100%;height:100%}
+.wires path{stroke:currentColor;fill:none;stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 4px currentColor)}
+.terminal{
+  width:26%;height:17%;background:linear-gradient(#feffff,#c4d5ff);border-radius:3cqw;
+  color:#221d53;font-size:6.8cqw;box-shadow:0 5px #7d89cf,0 8px #111635
+}
+.terminal:after{content:'';position:absolute;right:-10%;width:16%;aspect-ratio:1;border-radius:50%;border:3px solid #959fe1;background:#252652}
+.terminal:nth-of-type(n+4):after{right:auto;left:-10%}
+.terminal.picked{background:#ffde53;box-shadow:0 5px #de8729,0 0 18px #ffcd44}
+.terminal.wired{background:#142454;color:var(--cable);border:2px solid var(--cable);box-shadow:none}
+.terminal.wired:after{background:var(--cable)}
+.terminal small{font-size:.48em;position:absolute;top:-18%;right:-5%;width:1.35em;border-radius:50%;background:var(--cable);color:#142454}
+.meteor{width:29%;aspect-ratio:1;border-radius:50%;font-size:6.2cqw;filter:drop-shadow(0 0 10px #ff812faa)}
+.meteor svg{width:100%}
+.meteor b{position:absolute;text-shadow:0 2px #311b46}
+.shattered{opacity:0;pointer-events:none}
+.hero-cat{position:absolute;left:28%;width:43%;bottom:0;filter:drop-shadow(0 5px 5px #10092999)}
+.force-field{position:absolute;bottom:-72%;left:-6%;width:112%;height:117%;border:5px solid #74fcff;border-radius:50%;
+  opacity:calc(.12 + var(--power) * .28);background:linear-gradient(#46edfd70,transparent 36%);box-shadow:0 0 20px #5bf7ff,inset 0 0 16px #47fff4}
+.podium .prize{width:55%;filter:drop-shadow(0 0 35px #ffc42f70);animation:cup-float 2.6s ease-in-out infinite alternate}
+@keyframes cup-float{to{transform:translateY(-5%) rotate(6deg)}}
+.podium p{font-size:clamp(19px,3.4svh,31px);margin-bottom:12px}
+@media(max-width:620px){
+  .side-games{gap:8px}
+  .side-games .bonus-game{gap:6px;padding:4px 12px;font-size:clamp(14px,4vw,18px)}
+  .side-games .cafe-entry{padding:4px 10px}
+  .side-games .cafe-entry svg:first-child{width:32px}
+  .cup-controls .soft{padding:8px 11px}
+  .cup-message{min-height:2.35em}
+}
+@media(max-width:365px),(max-height:540px) and (orientation:landscape){
+  .side-games .cafe-entry span{display:none}
+  .side-games .bonus-game{padding:3px 11px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .cup{width:min(96vw,920px);display:grid;grid-template-columns:56fr 44fr;gap:10px 16px;justify-items:center;padding:1svh 0 3svh}
+  .cup .arena,.podium .prize{grid-area:1/1/4/2;width:min(92svh,52vw)}
+  .cup-nav{width:100%}
+  .cup-stop{width:clamp(44px,6.6vw,54px);padding:4px}
+  .cup-controls{gap:7px}
+  .cup-controls .soft,.cup-controls .btn{padding:8px;font-size:16px}
+  .cup-message{font-size:16px}
+  .podium .prize{width:48svh}
+}
+
 </style></head>
 <body>
 <div id="sky" aria-hidden="true"><div id="stars"></div>
@@ -833,6 +990,178 @@ body:has(.cafe) .toast{pointer-events:none;top:8px;bottom:auto;padding:7px 14px;
       <rect x="38" y="27" width="25" height="17" rx="4" fill="#fff185"/>
       <path d="M41 33q0-3 3-3h10" stroke="#fffcd7" stroke-width="3" stroke-linecap="round" fill="none"/>
     </g>
+  </symbol>
+</defs>
+</svg>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2=".35">
+    <stop stop-color="#f19021"/><stop offset=".23" stop-color="#ffce39"/><stop offset=".44" stop-color="#fff5a4"/><stop offset=".68" stop-color="#ffdc3f"/><stop offset="1" stop-color="#ef781b"/>
+  </linearGradient>
+  <linearGradient id="cupRed" x2="0" y2="1"><stop stop-color="#ff9163"/><stop offset=".5" stop-color="#ff4559"/><stop offset="1" stop-color="#9d215c"/></linearGradient>
+  <linearGradient id="cupNight" x2=".2" y2="1"><stop stop-color="#101345"/><stop offset=".54" stop-color="#30389c"/><stop offset="1" stop-color="#9a55dc"/></linearGradient>
+  <linearGradient id="cupSteel" x2="0" y2="1"><stop stop-color="#ccfbff"/><stop offset=".48" stop-color="#72d8ff"/><stop offset="1" stop-color="#3451bf"/></linearGradient>
+  <symbol id="cup-prize" viewBox="0 0 120 120">
+    <g stroke="#833c31" stroke-width="3.5" stroke-linejoin="round" fill="url(#cupGold)">
+      <path d="M37 24H4Q4 64 42 68L38 57Q15 52 15 34H35M83 24H116Q116 64 78 68L82 57Q105 52 105 34H85"/>
+      <path d="M53 67Q57 91 40 95H80Q63 91 67 67Z"/>
+      <path d="M24 17H96L91 46Q87 76 60 79Q33 76 29 46Z"/>
+      <rect x="20" y="12" width="80" height="12" rx="6"/>
+      <path d="M27 109L32 95Q60 89 88 95L93 109Z" fill="url(#metal)"/>
+      <rect x="23" y="106" width="74" height="9" rx="4"/>
+    </g>
+    <path d="M33 18H52M35 32L38 48" stroke="#fffacc" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="48" r="20" fill="#d77b19" stroke="#fff7ad" stroke-width="2"/>
+    <use href="#star" x="42" y="29" width="36" height="36"/>
+    <path d="M104 0l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM18 64l4 10 10 4-10 3-4 11-4-11-9-3 9-4Z" fill="#fff9cd"/>
+  </symbol>
+  <symbol id="cup-goal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="url(#suit)" stroke="#26205e" stroke-width="4"/>
+    <g fill="#28295c" stroke="#28295c" stroke-width="2" stroke-linejoin="round">
+      <path d="M50 29L69 43 62 64H38L31 43Z M34 9L50 17 66 9Q50 2 34 9 M5 41L20 34 18 19Q8 26 5 41 M95 41L80 34 82 19Q92 26 95 41 M9 70L24 72 27 89Q16 84 9 70 M91 70L76 72 73 89Q84 84 91 70 M35 93L50 83 65 93Q50 99 35 93"/>
+      <path d="M50 30V17M31 43L20 34M69 43L80 34M38 64L24 72M62 64L76 72M50 83L25 72M50 83L75 72" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="cup-bridge" viewBox="0 0 100 100">
+    <g stroke-linejoin="round" stroke-width="3" stroke="#1b3148">
+      <path d="M5 24L50 4 95 24 50 45Z" fill="#a5f059"/>
+      <path d="M5 24L50 45V96L5 74Z" fill="#c97742"/>
+      <path d="M50 45L95 24V74L50 96Z" fill="#874131"/>
+    </g>
+    <path d="M6 26L49 46V66L34 59V67L25 63V50L6 41Z" fill="#5bc13c"/>
+    <path d="M51 46L94 26V43L84 48V57L74 61V54L51 65Z" fill="#349639"/>
+    <path d="M24 24l16-7 11 5-15 7zm29 6 14-7 9 4-13 7z" fill="#7bd940"/>
+    <path d="M12 52l9 4v9l-9-4zm22 20 9 5v8l-9-4z" fill="#f3a761"/>
+    <path d="M58 67l9-4v9l-9 4zm18 2 12-6v8l-12 6z" fill="#5d3540"/>
+  </symbol>
+  <symbol id="cup-orbit" viewBox="0 0 100 100">
+    <g transform="rotate(40 50 50)" stroke="#24205d" stroke-width="3.3" stroke-linejoin="round">
+      <path d="M38 69Q30 84 50 100Q70 84 62 69Z" fill="#ff862e" stroke="none"/>
+      <path d="M45 70Q39 82 50 92Q61 82 55 70Z" fill="#fffa87" stroke="none"/>
+      <path d="M35 39Q8 51 18 81L37 67H63L82 81Q92 51 65 39" fill="url(#cupRed)"/>
+      <path d="M35 69Q19 27 50 1Q81 27 65 69L59 75H41Z" fill="url(#suit)"/>
+      <path d="M32 25Q37 10 50 1Q63 10 68 25Z" fill="url(#cupRed)"/>
+      <circle cx="50" cy="42" r="13" fill="url(#aqua)"/>
+      <path d="M44 41q0-5 5-5" stroke="white" fill="none" stroke-linecap="round" stroke-width="4"/>
+      <path d="M35 68H65L62 76H38Z" fill="url(#metal)"/>
+    </g>
+  </symbol>
+  <symbol id="cup-robot" viewBox="0 0 100 100">
+    <g fill="url(#cupSteel)" stroke="#202057" stroke-width="4">
+      <path d="M50 14V30" stroke-width="6"/><circle cx="50" cy="13" r="9" fill="#ffe24c"/>
+      <rect x="3" y="44" width="94" height="28" rx="10" fill="#ff9d42"/>
+      <rect x="12" y="26" width="76" height="60" rx="21"/>
+      <rect x="20" y="38" width="60" height="37" rx="14" fill="#1e2457"/>
+    </g>
+    <path d="M35 51v7M65 51v7" stroke="#9ffafa" stroke-width="8" stroke-linecap="round"/>
+    <path d="M44 62q6 8 12 0" fill="none" stroke="#9ffafa" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 33H44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cup-shield" viewBox="0 0 100 100">
+    <path d="M50 3L94 20L88 58Q81 80 50 97Q19 80 12 58L6 20Z" fill="url(#cupGold)" stroke="#602854" stroke-width="4"/>
+    <path d="M50 14L83 27L78 54Q72 71 50 84Q28 71 22 54L17 27Z" fill="url(#cupRed)" stroke="#fff799" stroke-width="3"/>
+    <path d="M52 22L30 53H47L41 76L72 41H54L65 22Z" fill="#fff0a5" stroke="#b35118" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cup-kit" viewBox="0 0 116 122">
+    <path d="M40 11Q58 20 76 11L110 30 98 57 86 52 91 108Q58 117 25 108L30 52 18 57 6 30Z" fill="currentColor" stroke="#22225a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M9 29L40 12 46 24 18 42M107 29L76 12 70 24 98 42" fill="#fff" opacity=".34"/>
+    <path d="M24 54l5-3-3 56 65 1-5-57 8 4-5 15 2 38Q55 118 25 108l3-43Z" fill="#2b226c" opacity=".35"/>
+    <path d="M41 12Q58 44 75 12M14 46l13-6M102 46l-13-6" fill="none" stroke="#fffcda" stroke-width="6"/>
+  </symbol>
+  <pattern id="crowd" width="58" height="32" patternUnits="userSpaceOnUse">
+    <rect width="58" height="32" fill="#342473"/>
+    <g stroke-width="8" stroke-linecap="round">
+      <path d="M4 6h2M41 25h3" stroke="#aecbff"/><path d="M17 7h3M55 24h1" stroke="#f55c91"/>
+      <path d="M32 5h2M10 23h3" stroke="#fbd073"/><path d="M26 25h2M49 8h1" stroke="#65d5e0"/>
+    </g>
+  </pattern>
+  <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 11H22M11 0V22" stroke="#deffff" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <linearGradient id="turf" x2="0" y2="1"><stop stop-color="#198477"/><stop offset=".5" stop-color="#21ae70"/><stop offset="1" stop-color="#43d081"/></linearGradient>
+  <symbol id="cup-pitch" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#cupNight)"/>
+    <path d="M0 30Q300 175 600 30V230H0Z" fill="url(#crowd)" stroke="#939fff" stroke-width="8"/>
+    <path d="M0 104Q300 217 600 104M0 174Q300 258 600 174" stroke="#442d84" stroke-width="18" fill="none"/>
+    <path d="M0 106Q300 219 600 106" stroke="#8beaff" stroke-width="4" fill="none"/>
+    <path d="M0 187Q300 238 600 187V490H0Z" fill="url(#turf)" stroke="#bbffdf" stroke-width="4"/>
+    <path d="M0 219H600V244H0ZM0 276H600V313H0ZM0 353H600V404H0ZM0 449H600V490H0Z" fill="#056959" opacity=".23"/>
+    <path d="M88 215L23 293H577L512 215M188 293Q300 361 412 293" fill="none" stroke="#b2fcd3" stroke-width="5"/>
+    <ellipse cx="300" cy="257" rx="9" ry="5" fill="#d9ffe9"/>
+    <path d="M108 229L122 86H478L492 229Z" fill="#102159" stroke="#1d2559" stroke-width="12"/>
+    <path d="M108 229L122 86H478L492 229Z" fill="url(#net)"/>
+    <path d="M108 229L122 86H478L492 229" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M14 16L96 39 166 232 0 154ZM586 16L504 39 434 232 600 154Z" fill="#dafaff" opacity=".22"/>
+    <path d="M16 19L90 39M584 19L510 39" stroke="#fffde1" stroke-width="19" stroke-dasharray="14 5"/>
+  </symbol>
+  <symbol id="cup-keeper" viewBox="0 0 160 132">
+    <ellipse cx="80" cy="123" rx="60" ry="7" fill="#102447" opacity=".54"/>
+    <g stroke="#22205b" stroke-width="5" stroke-linejoin="round">
+      <path d="M57 89L41 118M103 89L119 118" stroke="#2b315c" stroke-width="17"/>
+      <path d="M49 71L19 52M111 71L141 52" stroke="#ffd04a" stroke-width="16"/>
+      <path d="M36 116H50M110 116H124" stroke="#b2e8ff" stroke-width="14" stroke-linecap="round"/>
+      <rect x="41" y="56" width="78" height="48" rx="19" fill="url(#cupGold)"/>
+      <path d="M13 68Q-3 50 9 28Q18 19 24 45L35 40Q44 48 26 64ZM147 68Q163 50 151 28Q142 19 136 45L125 40Q116 48 134 64Z" fill="url(#suit)"/>
+    </g>
+    <use href="#cup-robot" x="26" y="-19" width="108" height="108"/>
+    <use href="#star" x="65" y="72" width="30" height="30"/>
+  </symbol>
+  <linearGradient id="cupSky" x2="0" y2="1"><stop stop-color="#28b8fa"/><stop offset="1" stop-color="#bbfaff"/></linearGradient>
+  <pattern id="rockFace" width="72" height="72" patternUnits="userSpaceOnUse">
+    <rect width="72" height="72" fill="#6d4762"/>
+    <path d="M0 0H35V36H0M36 36H72V72H36Z" fill="#905b55"/>
+    <path d="M0 48H24V72H0M35 0H60V15H35Z" fill="#553b56"/>
+    <path d="M8 5h20v7H8zm37 44h16v13H45z" fill="#b77457"/>
+  </pattern>
+  <g id="cliff">
+    <rect x="0" y="214" width="100" height="276" fill="url(#rockFace)"/>
+    <path d="M0 238H100V291H72V318H50V277H14V302H0Z" fill="#39644c"/>
+    <path d="M0 235H100V277H70V300H48V268H13V284H0Z" fill="#39a247"/>
+    <path d="M0 205H100V241H0Z" fill="#80d740"/>
+    <path d="M0 205H100V217H0Z" fill="#d2ff74"/>
+  </g>
+  <symbol id="cup-canyon" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#cupSky)"/>
+    <path d="M0 78H46V52H119V70H154V101H0M432 66H480V40H553V60H600V90H432Z" fill="#ecffff" opacity=".8"/>
+    <path d="M0 206H84V148H123V103H157V148H186V177H213V240H340V190H390V130H439V81H516V167H600V400H0Z" fill="#5bb7c8"/>
+    <path d="M0 177H54V121H82V163H125V264H165V215H193V276H235V315H330V277H413V237H450V182H538V114H600V385H0Z" fill="#2887a0"/>
+    <path d="M0 295H137V323H187V368H370V339H435V295H600V490H0Z" fill="#325488"/>
+    <path d="M149 304H194V490H149ZM415 277H460V490H415Z" fill="#79deff"/>
+    <path d="M119 348h50v14h-50zm18 43h79v14h-79zm253-77h38v10h-38zm22 37h67v12h-67z" fill="#e1fcff"/>
+    <rect y="405" width="600" height="85" fill="#249bdd"/>
+    <path d="M0 411H600M170 439h78M393 468h77M363 430h35" stroke="#77fcff" stroke-width="9"/>
+    <use href="#cliff"/><use href="#cliff" transform="translate(600 0) scale(-1 1)"/>
+    <path d="M555 203V76" stroke="#383365" stroke-width="9"/>
+    <path d="M552 77H485L500 106 485 134H552Z" fill="url(#cupRed)" stroke="#af284a" stroke-width="3"/>
+    <use href="#star" x="508" y="87" width="36" height="36"/>
+    <path d="M530 386h18v-24h19v25h-19v19h-18zm-486 6h20v-18h12v31H44z" fill="#62f3f5"/>
+  </symbol>
+  <symbol id="cup-rock" viewBox="0 0 158 158">
+    <path d="M5 87L18 36 49 12 96 5 140 32 154 87 130 127 89 152 42 143Z" fill="#9d493d" stroke="#ffac4d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M5 87L18 36 49 12 96 5 140 32 130 64 145 94 99 133 43 123Z" fill="#dd6b3f"/>
+    <path d="M20 37L53 15 96 8 127 32 70 29 38 55Z" fill="#ffc16b"/>
+    <path d="M20 72L43 36 101 27 136 52 143 96 108 122 42 119 14 92Z" fill="#432649"/>
+    <path d="M44 130l19-4 12 15zm78-105 11 12-24-5zm-65-5 19-4-4 8z" fill="#883e44"/>
+  </symbol>
+  <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#222467"/><stop offset=".48" stop-color="#8643b2"/><stop offset=".8" stop-color="#ff8577"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
+  <pattern id="windows" width="31" height="29" patternUnits="userSpaceOnUse">
+    <path d="M3 3h7v10H3zm15 0h8v10h-8z" fill="#ffe983"/>
+    <path d="M3 18h7v8H3" fill="#649cf3"/>
+  </pattern>
+  <symbol id="cup-city" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#twilight)"/>
+    <circle cx="460" cy="320" r="118" fill="#ffc99e"/>
+    <path d="M0 240h60v70h72v-58h40v74h87v-22h77v-55h18v44h54v-35h62v55h63v-76h36v-41h31v340H0Z" fill="#814976"/>
+    <defs><path id="cityEdge" d="M0 298H47V268H84V392H101V345H166V416H185V366H249V400H280V340H299V317H320V339H340V396H403V354H475V288H491V244H512V289H533V377H560V330H600V490H0Z"/></defs>
+    <use href="#cityEdge" fill="#22245b"/>
+    <use href="#cityEdge" fill="url(#windows)" opacity=".72"/>
+    <path d="M0 424H94V465H194V423H260V480H445V416H510V457H600V490H0Z" fill="#191843"/>
+  </symbol>
+  <symbol id="cup-hero" viewBox="0 0 210 184">
+    <path d="M102 97Q51 72 26 111T-10 157L18 151 23 169Q78 161 110 133Z" fill="url(#cupRed)" stroke="#861947" stroke-width="4"/>
+    <use href="#milo" x="32" y="0" width="179" height="175"/>
+    <use href="#cup-shield" x="112" y="87" width="93" height="93"/>
   </symbol>
 </defs>
 </svg>
@@ -1127,6 +1456,378 @@ function cafeScreen(state,checked,{btn,circle,num}){
   return {html,read,cue};
 }
 
+// The Cup has its own small puzzles. Their numbers never change the numbered test series.
+const arenas=['goal','bridge','orbit','robot','shield'];
+const kits=[
+  [4,7,6,3],[2,5,7,4],[5,3,6,8],[7,4,5,8],
+  [2,1,6,7],[9,5,4,8],[8,6,5,7],[3,8,7,2]
+];
+const crossings=[8,9,7,10,11,9,8,10];
+const flights=[
+  [2,6,11],[1,5,10],[3,8,12],[2,5,11],
+  [1,6,9],[3,6,10],[2,8,11],[1,7,12]
+];
+// Each column represents one distinct value. Keep the arithmetic small enough to do mentally.
+const formulas=[
+  ['3+4','10−5','2×4'],['6+3','12−4','2×3'],['5+6','14−5','2×5'],['4+4','11−4','2×2'],
+  ['7+5','13−6','2×5'],['5+4','15−4','2×4'],['4+3','12−3','2×6'],['6+5','10−4','2×5']
+];
+const cupLimit=100000;
+const rotate=(list,step)=>list.map((_,i)=>list[(i+step)%list.length]);
+const equationValue=expression=>{
+  const [a,b]=expression.split(/[+−×]/).map(Number);
+  return expression.includes('+')?a+b:expression.includes('−')?a-b:a*b;
+};
+
+function cupPuzzle(kind,seed){
+  const k=seed%kits.length;
+  if(kind==='goal'){
+    const [a,b,c,d]=kits[k];
+    const layout=[[a,b,c,d],[a,c,b,d],[a,b,d,c]][seed%3];
+    return {shirts:rotate(layout,Math.floor(seed/kits.length)),target:a+c};
+  }
+  if(kind==='bridge')return {length:crossings[k],pieces:[2,3,4]};
+  if(kind==='orbit'){
+    const [start,mid,end]=flights[k];
+    const path=seed%2===0?[start,mid,end]:[end,mid,start];
+    const dice=path.slice(1).map((tile,i)=>{
+      const jump=Math.abs(tile-path[i]);
+      // Even a missed landing should be a square the child can point to.
+      const beyond=tile+Math.sign(tile-path[i]);
+      const shorter=jump===6||beyond<1||beyond>12;
+      const sides=[jump,shorter?jump-2:jump+1,jump-1];
+      return rotate(sides,seed+i+1);
+    });
+    return {path,dice};
+  }
+  const sums=rotate(formulas[(k+(kind==='shield'?3:0))%formulas.length],seed%3);
+  const values=sums.map(equationValue);
+  const sockets=rotate(values,1+seed%2);
+  if(seed%3===2)sockets.reverse();
+  return {sums,values,sockets};
+}
+
+const cupStage=seed=>({seed,moves:[],medal:false});
+function newCup(round=0){
+  return {round,at:0,stages:arenas.map(()=>cupStage(round))};
+}
+
+const builtLength=moves=>moves.reduce((sum,n)=>sum+n,0);
+function cupDone(kind,puzzle,moves){
+  if(kind==='bridge')return builtLength(moves)===puzzle.length;
+  return moves.length===({goal:3,orbit:2,robot:6,shield:3})[kind];
+}
+
+// Wrong moves only give feedback. The picture, previous moves and current goal stay in place.
+function tryMove(kind,p,moves,id){
+  const bad=(text,detail='')=>({moves,error:{id,text,detail}});
+  const add=()=>({moves:[...moves,id]});
+  const keep={moves};
+  if(!Number.isInteger(id)||cupDone(kind,p,moves))return keep;
+  switch(kind){
+    case 'goal': {
+      if(moves.length===2)return id===4||id===5?add():keep;
+      if(id<0||id>=p.shirts.length)return keep;
+      if(!moves.length)return add();
+      if(id===moves[0])return {moves:[]};
+      const a=p.shirts[moves[0]],b=p.shirts[id],delta=p.target-a-b;
+      if(!delta)return add();
+      return bad(delta>0?'Brakuje '+delta+'.':'O '+(-delta)+' za dużo.',a+' + '+b+' = '+(a+b));
+    }
+    case 'bridge': {
+      if(id===-1)return {moves:moves.slice(0,-1)};
+      if(!p.pieces.includes(id))return keep;
+      const left=p.length-builtLength(moves);
+      if(left===1)return bad('Zostało 1 pole. Cofnij ruch.');
+      if(id>left)return bad('Za długi! Zostały '+left+' pola.');
+      return add();
+    }
+    case 'orbit': {
+      const i=moves.length,from=p.path[i],to=p.path[i+1];
+      if(!p.dice[i].includes(id))return keep;
+      const tile=from+Math.sign(to-from)*id;
+      if(tile===to)return add();
+      return bad('Cel to pole '+to+'.',from+(to>from?' + ':' − ')+id+' = '+tile);
+    }
+    case 'robot': {
+      if(id<0||id>5)return keep;
+      const first=moves.length%2?moves.at(-1):null;
+      if(first===id)return {moves:moves.slice(0,-1)};
+      if(moves.includes(id))return keep;
+      if(first===null)return add();
+      if((id<3)===(first<3))return {moves:[...moves.slice(0,-1),id]};
+      const left=Math.min(first,id),right=Math.max(first,id)-3;
+      if(p.values[left]!==p.sockets[right])return bad('Sprawdź wynik.',p.sums[left]+' ≠ '+p.sockets[right]);
+      return add();
+    }
+    case 'shield': {
+      if(id<0||id>=3||moves.includes(id))return keep;
+      const largest=Math.max(...p.values.filter((_,i)=>!moves.includes(i)));
+      return p.values[id]===largest?add():bad('Szukaj większego wyniku.',p.sums[id]+' = '+p.values[id]);
+    }
+  }
+  return keep;
+}
+
+const validCupNumber=n=>Number.isInteger(n)&&n>=0&&n<cupLimit;
+// Replay at most six taps per board before using anything from browser storage.
+function validCup(cup){
+  if(!validCupNumber(cup?.round)||!Number.isInteger(cup.at)||cup.at<0||cup.at>arenas.length||
+    !Array.isArray(cup.stages)||cup.stages.length!==arenas.length)return false;
+  return cup.stages.every((s,i)=>{
+    if(!validCupNumber(s?.seed)||!Array.isArray(s.moves)||s.moves.length>6||typeof s.medal!=='boolean')return false;
+    const kind=arenas[i],p=cupPuzzle(kind,s.seed);
+    let moves=[];
+    for(const id of s.moves){
+      const step=tryMove(kind,p,moves,id);
+      if(step.moves.length!==moves.length+1)return false;
+      moves=step.moves;
+    }
+    return s.medal===(s.seed!==cup.round||cupDone(kind,p,moves)) && (cup.at!==arenas.length||s.medal);
+  });
+}
+
+function cupAction(cup,action,id){
+  const {at,stages}=cup;
+  if(action==='board' && Number.isInteger(id) && arenas[id])return {cup:{...cup,at:id}};
+  if(at===arenas.length){
+    if(action!=='newCup')return {cup};
+    // Five boards and eight variants leave room to skip any just played in a rematch.
+    let round=(cup.round+1)%cupLimit;
+    while(stages.some(s=>s.seed%kits.length===round%kits.length))round=(round+1)%cupLimit;
+    return {cup:newCup(round)};
+  }
+  const s=stages[at],kind=arenas[at],p=cupPuzzle(kind,s.seed);
+  const done=cupDone(kind,p,s.moves);
+  if(done&&action==='advance'){
+    const next=rotate(arenas.map((_,i)=>i),at+1).find(i=>!stages[i].medal);
+    return {cup:{...cup,at:next??arenas.length}};
+  }
+  let stage;
+  if(done&&action==='rematch'){
+    let seed=(s.seed+1)%cupLimit;
+    if(seed===cup.round)seed=(seed+1)%cupLimit;
+    stage={...cupStage(seed),medal:true};
+  }else if(!done&&action==='move'){
+    const {moves,error}=tryMove(kind,p,s.moves,id);
+    if(moves===s.moves)return {cup,error};
+    stage={...s,moves,medal:s.medal||cupDone(kind,p,moves)};
+  }else return {cup};
+  return {cup:{...cup,stages:stages.map((old,i)=>i===at?stage:old)}};
+}
+
+
+
+const arenaNames=['Gol','Most','Rakieta','Robot','Tarcza'];
+const arenaMark=(name,box='0 0 100 100')=>`<svg aria-hidden="true" viewBox="${box}"><use href="#cup-${name}"/></svg>`;
+const trophy=arenaMark('prize','0 0 120 120');
+const sceneArt=name=>`<div class="backdrop">${arenaMark(name,'0 0 600 490')}</div>`;
+const targetAt=(x,y)=>`left:${x}%;top:${y}%`;
+const choice=(id,label,picture,style='',off=false,position='')=>
+  `<button type="button" class="cup-choice ${style}" data-a="move" data-k="${id}" aria-label="${label}" style="${position}"${off?' disabled':''}>${picture}</button>`;
+const mathWords=s=>s.replaceAll('+',' plus ').replaceAll('−',' minus ').replaceAll('×',' razy ')
+  .replaceAll('=',' to ').replaceAll('≠',' to nie ').replace(/ +/g,' ');
+const sumText=(a,b,c,op='+')=>`<b>${a}</b> ${op} <b>${b}</b> = <strong>${c}</strong>`;
+const displayLine=content=>`<div class="cup-display">${content}</div>`;
+
+function football(p,m,done){
+  const [first,second,corner]=m,aim=m.length===2;
+  const colors=['#7354dc','#fa4a5c','#1174ee','#ed6c18'];
+  const players=p.shirts.map((n,i)=>choice(i,'Koszulka numer '+n,
+    arenaMark('kit','0 0 116 122')+'<b>'+n+'</b>','jersey'+(m.includes(i)?' picked':''),aim||done,
+    '--shirt:'+colors[i])).join('');
+  const rings=aim?[4,5].map(id=>choice(id,id===4?'Strzel w lewy róg':'Strzel w prawy róg',
+    '<span></span>','aim',false,targetAt(id===4?29:71,30))).join(''):'';
+  const position=done?targetAt(corner===4?29:71,30):m.length?targetAt(14+24*m.at(-1),90):targetAt(50,55);
+  const score=sumText(p.shirts[first]??'?',p.shirts[second]??'?',p.target);
+  const board=sceneArt('pitch')+displayLine(score)+
+    `<div class="keeper ${done?(corner===4?'dive-right':'dive-left'):''}">${arenaMark('keeper','0 0 160 132')}</div>`+
+    `<div class="squad">${players}</div>${rings}<div class="match-ball" style="${position}">${arenaMark('goal')}</div>`;
+  const title=aim?'Strzel w róg bramki!':m.length?'Wybierz drugą koszulkę':'Wybierz dwie koszulki';
+  const tip=m.length?'Do '+p.target+' brakuje '+(p.target-p.shirts[first])+'.':'Spróbuj z numerem '+p.shirts[0]+'.';
+  return {board,title,tip,read:aim?'Teraz strzel! Dotknij kółka w bramce.':title+'. Numery mają razem dać '+p.target+'.',
+    win:'Gooool!',detail:p.shirts[first]+' + '+p.shirts[second]+' = '+p.target};
+}
+
+const blocks=(n,style)=>`<span class="blocks material-${style}" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+function bridge(p,m,done){
+  const built=builtLength(m),left=p.length-built;
+  const gap=`<div class="span-gap" style="--cells:${p.length}">${m.map(n=>blocks(n,n)).join('')}${blocks(left,'empty')}</div>`;
+  const walker=`<div class="walker" style="left:${done?91:8+67*built/p.length}%"><svg aria-hidden="true" viewBox="0 0 495 485"><use href="#milo"/></svg></div>`;
+  const pieces=p.pieces.map(n=>choice(n,'Dołóż '+n+' klocki',blocks(n,n)+'<b>'+n+'</b>','beam',done)).join('');
+  const board=sceneArt('canyon')+displayLine(sumText(p.length,built,left,'−'))+
+    gap+walker+'<div class="supplies">'+pieces+'</div>';
+  const stuck=left===1;
+  const remaining=left<=4?'Zostały '+left+' pola':'Zostało '+left+' pól';
+  const title=stuck?'Cofnij ostatni ruch':built?remaining:'Zbuduj most';
+  const fitting=p.pieces.find(n=>left===n||left-n>=2);
+  const tip=stuck?'Zostało 1 pole. Cofnij ruch.':'Spróbuj dołożyć '+fitting+' klocki.';
+  return {board,title,tip,undo:m.length>0,read:stuck?tip:(built?'':'Zbuduj most. ')+remaining+'. Wybierz kawałek mostu.',
+    win:'Most gotowy!',detail:m.join(' + ')+' = '+p.length};
+}
+
+const dots={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function die(n,off){
+  const face=dots[n].map(i=>`<i style="grid-area:${1+Math.floor(i/3)}/${i%3+1}"></i>`).join('');
+  return choice(n,'Kostka, '+n,face,'space-die',off);
+}
+function orbit(p,m,done){
+  const step=m.length,from=p.path[step],to=p.path[step+1],forward=p.path[0]<p.path[1];
+  const op=forward?'+':'−';
+  const point=tile=>[10+(tile<=6?tile-1:12-tile)*16,tile<=6?57:29];
+  const tiles=Array.from({length:12},(_,i)=>{
+    const n=i+1,mode=n===to?' destination':n===from?' current':'';
+    return `<span class="square${mode}" style="${targetAt(...point(n))}">${n}</span>`;
+  }).join('');
+  const dice=p.dice[Math.min(step,1)].map(n=>die(n,done)).join('');
+  const target=done?sumText(p.path[1],m[1],from,op):sumText(from,'?',to,op);
+  const board=`<div class="space-track"><svg viewBox="0 0 600 490" aria-hidden="true"><path d="M60 279H540V142H60"/></svg></div>`+
+    tiles+`<div class="ship" style="${targetAt(...point(from))}">${arenaMark('orbit')}</div>`+
+    displayLine(target)+'<div class="dice-rack">'+dice+'</div>';
+  const title='Doleć na pole '+to;
+  return {board,title,read:title+'. Wybierz kostkę. Policz, o ile pól trzeba '+(forward?'polecieć do przodu.':'się cofnąć.'),
+    tip:'Od pola '+from+' do '+to+' masz '+Math.abs(to-from)+' '+(Math.abs(to-from)<=4?'pola.':'pól.'),
+    win:'Lądowanie!',detail:p.path.join(' → ')};
+}
+
+function robot(p,m,done){
+  const wires=[],connected=new Set();
+  const colors=['#ffcf51','#66ffd9','#ff85d9'];
+  const row=i=>34+24*(i%3);
+  for(let i=0;i+1<m.length;i+=2){
+    const l=Math.min(m[i],m[i+1]),r=Math.max(m[i],m[i+1]);
+    connected.add(l);connected.add(r);
+    const y=row(l)*4.9,z=row(r)*4.9;
+    wires.push(`<path d="M160 ${y} C300 ${y},300 ${z},440 ${z}" style="color:${colors[l]}"/>`);
+  }
+  const picked=m.length%2?m.at(-1):null;
+  const buttons=[...p.sums,...p.sockets].map((n,i)=>{
+    const locked=connected.has(i);
+    const style='terminal'+(i===picked?' picked':'')+(locked?' wired':'');
+    const color=i<3?colors[i]:colors[p.values.indexOf(n)];
+    return choice(i,mathWords(String(n)),n+(locked?'<small>✓</small>':''),style,locked,
+      targetAt(i<3?17:83,row(i))+(locked?';--cable:'+color:''));
+  }).join('');
+  const board=`<div class="android">${arenaMark('robot')}</div>
+    <svg class="wires" viewBox="0 0 600 490" aria-hidden="true">${wires.join('')}</svg>${buttons}`;
+  const a=picked===null?p.values.findIndex((v,i)=>!connected.has(i)):picked<3?picked:p.values.indexOf(p.sockets[picked-3]);
+  const title=picked===null?'Połącz pary':picked<3?'Dotknij wyniku':'Dotknij działania';
+  return {board,title,read:picked===null?'Obudź robota. Dotknij działania i jego wyniku.':title+'.',
+    tip:p.sums[a]+' = '+p.values[a],win:'Robot ożył!',detail:'Bip, bip! Dzięki!'};
+}
+
+function shield(p,m,done){
+  const meteors=p.sums.map((s,i)=>choice(i,mathWords(s),arenaMark('rock','0 0 158 158')+'<b>'+s+'</b>',
+    'meteor'+(m.includes(i)?' shattered':''),m.includes(i),targetAt(18+i*32,i===1?22:38))).join('');
+  const board=sceneArt('city')+`<div class="force-field" style="--power:${m.length}"></div>`+
+    `<div class="hero-cat">${arenaMark('hero','0 0 210 184')}</div>`+meteors;
+  const title=m.length===2?'Rozbij ostatni meteor!':'Wybierz największy wynik';
+  const tip=p.values.map((n,i)=>m.includes(i)?'':p.sums[i]+' = '+n).filter(Boolean).join(' · ');
+  const results=m.map(i=>p.values[i]);
+  return {board,title,read:m.length===2?title:title+'. Dotknij meteoru, żeby ochronić miasto.',tip,
+    win:'Miasto uratowane!',detail:results.join(' > '),spokenDetail:'Od największego do najmniejszego. '+results.join(', ')+'.'};
+}
+
+
+const games={goal:football,bridge,orbit,robot,shield};
+function cupNav(cup,btn){
+  const stops=arenas.map((kind,i)=>{
+    const medal=cup.stages[i].medal;
+    const label=arenaNames[i]+(medal?', gwiazdka zdobyta':'');
+    const badge=medal?'<svg class="earned" aria-hidden="true" viewBox="0 0 64 64"><use href="#star"/></svg>':'';
+    return btn('board',arenaMark(kind)+badge,'cup-stop',
+      `data-k="${i}" aria-label="${label}" aria-pressed="${cup.at===i}"`);
+  });
+  return '<nav class="cup-nav" aria-label="Puchar Galaktyki">'+stops.join('')+'</nav>';
+}
+
+/** Each game has one prompt, one scene and shared help and replay controls. */
+function cupScreen(cup,error,help,{btn,circle,icon}){
+  const nav=cupNav(cup,btn);
+  const kind=arenas[cup.at];
+  if(!kind){
+    const read='Puchar Galaktyki jest twój! Pięć gier, pięć gwiazdek!';
+    const html='<section class="cup podium">'+nav+'<h2>Puchar Galaktyki!</h2><div class="prize">'+trophy+
+      '</div><p>Pięć gier, pięć gwiazdek!</p>'+btn('newCup','Nowy turniej','btn gold')+'</section>';
+    return {html,read,done:true,focus:'[data-a="newCup"]'};
+  }
+  const {moves,seed}=cup.stages[cup.at],p=cupPuzzle(kind,seed);
+  const done=cupDone(kind,p,moves);
+  const view=games[kind](p,moves,done);
+  const all=cup.stages.every(s=>s.medal);
+  const heading=done?view.win:view.title;
+  let message='',controls='',read=view.read;
+  if(done){
+    message=view.detail;
+    read=view.win+' '+(view.spokenDetail??view.detail)+(all?' Odbierz puchar!':'');
+    controls=btn('rematch',icon('retry'),'round circle','aria-label="Zagraj jeszcze raz"')+
+      btn('advance',all?'Odbierz puchar!':'Dalej','btn'+(all?' gold':''));
+  }else{
+    if(error){
+      message=[error.detail,error.text].filter(Boolean).join(' · ');
+      read=message;
+    }else if(help){
+      message=view.tip;read=message;
+    }
+    controls=circle('listen','sound','Posłuchaj jeszcze raz')+
+      (view.undo?btn('move',icon('retry')+'Cofnij','soft','data-k="-1"'):'')+
+      btn('cupHelp',icon('bulb')+'Pomoc','soft','aria-pressed="'+help+'"');
+  }
+  const html=`<section class="cup ${kind}${done?' victory':''}">
+    ${nav}<h2>${heading}</h2><div class="arena">${view.board}</div>
+    <div class="cup-footer"><div class="cup-message" role="status">${message}</div>
+    <div class="cup-controls">${controls}</div></div></section>`;
+  let focus='.cup-choice:enabled:not(.picked)';
+  if(kind==='robot' && moves.length%2)focus='.terminal:enabled:nth-of-type('+(moves.at(-1)<3?'n+4':'-n+3')+')';
+  if(kind==='bridge' && builtLength(moves)===p.length-1)focus='[data-k="-1"]';
+  if(done)focus='[data-a="advance"]';
+  return {html,read:mathWords(read).replaceAll(' · ','. ').replaceAll(' → ',', '),done,focus};
+}
+
+
+// The moving piece starts on the previous square or shirt and ends on the new one.
+// Recomputing positions from the scene keeps the paths aligned at any screen size.
+function animateCup(root,cup,origin,id,error,done){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const scene=root.querySelector('.arena');
+  if(!scene?.animate)return;
+  if(error){
+    scene.querySelector('[data-k="'+id+'"]')?.animate([{marginLeft:'0'},{marginLeft:'-6px'},{marginLeft:'5px'},{marginLeft:'0'}],{duration:280});
+    return;
+  }
+  const kind=arenas[cup.at];
+  const {moves,seed}=cup.stages[cup.at];
+  const piece=scene.querySelector('.match-ball,.walker,.ship');
+  if(piece&&origin){
+    const end=piece.getBoundingClientRect();
+    const dx=origin.left-end.left,dy=origin.top-end.top;
+    const positions=[{translate:dx+'px '+dy+'px'}];
+    if(kind==='orbit'){
+      const path=cupPuzzle(kind,seed).path;
+      const start=path[moves.length-1],finish=path[moves.length];
+      if((start<=6)!==(finish<=6)){
+        const rect=scene.getBoundingClientRect();
+        const x=rect.width*(.90-(finish<=6?.10+(finish-1)*.16:.10+(12-finish)*.16));
+        positions.push({translate:x+'px '+dy+'px'},{translate:x+'px 0'});
+      }
+    }else{
+      positions.push({translate:dx/2+'px '+(dy/2-end.height*.85)+'px'});
+    }
+    positions.push({translate:'0 0'});
+    piece.animate(positions,{duration:done?670:450,easing:'ease-in-out'});
+    if(kind==='goal')piece.querySelector('svg').animate({rotate:['0deg','350deg']},{duration:550});
+  }
+  if(kind==='shield'){
+    const rock=scene.querySelector('[data-k="'+id+'"]');
+    rock.animate([{scale:1,opacity:1},{scale:1.16,filter:'brightness(3)'},{scale:0,opacity:0,rotate:'40deg'}],{duration:350});
+  }
+  if(kind==='robot' && moves.length%2===0){
+    scene.querySelector('.wires path:last-child')?.animate({strokeDashoffset:[400,0],strokeDasharray:['400','400']},{duration:350});
+  }
+}
+
+
+
 
 
 
@@ -1346,7 +2047,7 @@ function celebrate(big=false){
 }
 function toolbar(){
  let home=screen==='home';
- head.innerHTML=(screen==='cafe'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
+ head.innerHTML=(screen==='cafe'||screen==='cup'?btn('home',icon('home')+'Menu','round'):home?'<div class="tools">'+hubLink+btn('info',icon('users')+'Dla rodzica','round')+'</div>':('<div class="tools">'+circle('pause','pause','Pauza')+'<div class="points" aria-label="Poprawne za pierwszym razem">'+star+(score()+(screen==='game'&&S.current?.outcome==='yes'&&!S.current.errors.length?1:0))+'</div></div>'))+
  '<div class="tools">'+circle('sound',audioOn?'sound':'mute',audioOn?'Wyłącz dźwięk':'Włącz dźwięk')+(document.fullscreenEnabled?circle('full',document.fullscreenElement?'mini':'full',document.fullscreenElement?'Zamknij pełny ekran':'Pełny ekran'):'')+'</div>'
 }
 function mount(next,html,read='',say=true){
@@ -1377,7 +2078,8 @@ function drawSet(){
  pickSet(n>=selectedId?n+1:n);
 }
 function home(){
- if(screen==='cafe')$('toast').hidden=true;
+ if(screen==='cafe'||screen==='cup')$('toast').hidden=true;
+ if(screen==='cup')$('confetti').innerHTML='';
  selectedId=selectedSet();
  S=readSlot(selectedId);
  pool=S?restoreTasks(S):makeSet(selectedId);
@@ -1393,7 +2095,45 @@ function home(){
  const planets='<div class="routes"><h2>Wybierz planetę <span>· 8 zadań</span></h2>'+course(-1,true)+'</div>';
  mount('home','<section class="lobby"><div class="cover"><div class="title"><h1>Kosmiczne<span>liczby</span></h1>'+picker+
    '<div class="launch">'+launch+'<p class="fun">'+summary+'</p>'+alt+'</div></div>'+cat+'</div>'+planets+
-   btn('pancakes',breakfast+'Kosmiczne naleśniki'+icon('play'),'bonus-game')+'</section>');
+   '<div class="side-games">'+btn('cup',trophy+'Puchar Galaktyki'+icon('play'),'bonus-game cup-entry')+
+   btn('pancakes',breakfast+'<span>Naleśniki</span>','bonus-game cafe-entry','aria-label="Kosmiczne naleśniki"')+'</div></section>');
+}
+
+const cupKey='kosmiczne.puchar-v1';
+const moveSounds={goal:[494,659],bridge:[330,392],orbit:[392,523,784],robot:[880,660],shield:[523,262,131]};
+let tournament,showCupHelp=false;
+function openCup(){
+ const previous=get(cupKey);
+ tournament=validCup(previous)?previous:newCup();
+ showCupHelp=false;
+ drawCup();
+}
+function drawCup(action='',id,error){
+ const moved=action==='move';
+ $('confetti').innerHTML='';
+ const origin=moved && app.querySelector('.match-ball,.walker,.ship')?.getBoundingClientRect?.();
+ const {html,read,done,focus}=cupScreen(tournament,error,showCupHelp,{btn,circle,icon});
+ mount('cup',html,read);
+ if(moved){
+   animateCup(app,tournament,origin,id,error,done);
+   if(!error)music(done?[523,659,784,1047]:moveSounds[arenas[tournament.at]]);
+ }
+ if(action==='advance'&&tournament.at===arenas.length)music([523,659,784,1047,784,1047]);
+ if((moved&&done)||(action==='advance'&&tournament.at===arenas.length))celebrate(true);
+ app.querySelector(focus)?.focus({preventScroll:true});
+}
+function playCup(action,id){
+ if(screen!=='cup')return;
+ if(action==='cupHelp'){
+   showCupHelp=!showCupHelp;
+   drawCup();return;
+ }
+ const result=cupAction(tournament,action,id);
+ if(result.cup===tournament&&!result.error)return;
+ showCupHelp=false;
+ tournament=result.cup;
+ if(!result.error&&!put(cupKey,tournament)&&!warned){warned=true;toast('Po zamknięciu gry postęp może zniknąć.')}
+ drawCup(action,id,result.error);
 }
 
 // A former flight route cannot be interpreted as a plate. Leave the v1 save untouched.
@@ -1668,7 +2408,7 @@ function report(){
  }).join('');
  return '<p>Za pierwszym razem <b>'+score()+' z '+rec.length+'</b>, w tym bez podpowiedzi <b>'+independent+'</b>.</p>'+rows+'<p>Udane poprawki <b>'+rec.filter(r=>r.correct&&!r.first).length+'</b><br>Zadania z wybraną podpowiedzią <b>'+hints+' z '+rec.length+'</b></p>'+(notes?'<h3>Do powtórki</h3>'+notes:'')
 }
-const parentInfo='<p>Pięć planet po 8 zadań. Wszystkie liczby mieszczą się w zakresie do 1000. Cała misja zajmie około 20–25 minut. Nie ma odliczania. Dla chętnych jest jeszcze 6 dodatkowych zagadek.</p><h3>Jak grać?</h3><p>Na ekranie startowym dotknij numeru zestawu lub wylosuj inny. START uruchamia cały test. Każda planeta otwiera 8 zadań z tego samego zestawu i ma osobny zapis. Dotknij jej ponownie, żeby dokończyć trening.</p><p>Dotknij odpowiedzi. Jeśli Milo prosi o dwie liczby, zaznacz obie i wybierz „Sprawdź”. Ponowne dotknięcie cofa wybór.</p><p>Głośnik u góry włącza lub wyłącza automatyczne czytanie i dźwięki. Głośnik przy zadaniu powtarza polecenie. Do czytania potrzebny jest polski głos w przeglądarce. W pliku offline używamy wyłącznie głosu z urządzenia.</p><h3>Wynik</h3><p>Gwiazdka oznacza poprawną pierwszą odpowiedź, także po podpowiedzi. W wynikach osobno widać trafienia bez pomocy. Po pomyłce Milo daje wskazówkę i drugą szansę, a potem pokazuje wynik.</p><p>Postęp i 20 ostatnich ukończonych testów zapisuje ta przeglądarka, jeśli dostępna jest pamięć lokalna. Wyniki nie przechodzą na inne urządzenia. Pojedyncze planety, powtórki i dogrywki nie zmieniają wyniku pełnego testu.</p>';
+const parentInfo='<p>Pięć planet po 8 zadań. Wszystkie liczby mieszczą się w zakresie do 1000. Cała misja zajmie około 20–25 minut. Nie ma odliczania. Dla chętnych jest jeszcze 6 dodatkowych zagadek.</p><h3>Jak grać?</h3><p>Na ekranie startowym dotknij numeru zestawu lub wylosuj inny. START uruchamia cały test. Każda planeta otwiera 8 zadań z tego samego zestawu i ma osobny zapis. Dotknij jej ponownie, żeby dokończyć trening.</p><p>Dotknij odpowiedzi. Jeśli Milo prosi o dwie liczby, zaznacz obie i wybierz „Sprawdź”. Ponowne dotknięcie cofa wybór.</p><p>Głośnik u góry włącza lub wyłącza automatyczne czytanie i dźwięki. Głośnik przy zadaniu powtarza polecenie. Do czytania potrzebny jest polski głos w przeglądarce. W pliku offline używamy wyłącznie głosu z urządzenia.</p><h3>Gry pod planetami</h3><p>W Pucharze Galaktyki można zmieniać gry, dotykając obrazków u góry. Gwiazdka oznacza ukończenie gry, także z pomocą. Pięć gwiazdek daje puchar. Turniej i naleśniki mają osobne zapisy i nie wpływają na wynik testu.</p><h3>Wynik testu</h3><p>Gwiazdka oznacza poprawną pierwszą odpowiedź, także po podpowiedzi. W wynikach osobno widać trafienia bez pomocy. Po pomyłce Milo daje wskazówkę i drugą szansę, a potem pokazuje wynik.</p><p>Postęp i 20 ostatnich ukończonych testów zapisuje ta przeglądarka, jeśli dostępna jest pamięć lokalna. Wyniki nie przechodzą na inne urządzenia. Pojedyncze planety, powtórki i dogrywki nie zmieniają wyniku pełnego testu.</p>';
 function parentPanel(){
  const ongoing=S&&!finished(),isPractice=scope(S)>=0;
  const buttons=btn('sets','Wybierz zestaw','btn')+btn('history','Historia wyników','soft')+
@@ -1677,6 +2417,7 @@ function parentPanel(){
     'Wybrany zestaw '+selectedId+'.';
  popup('Dla rodzica','<p>'+text+'</p><p>Każdy z 1000 zestawów ma stałe zadania. Kliknij START, żeby przejść cały test. Wybierz planetę, żeby poćwiczyć 8 zadań osobno.</p>'+
     '<div class="actions parent-actions">'+buttons+'</div><details><summary>Jak działa test?</summary>'+parentInfo+'</details>'+
+    '<details><summary>Puchar Galaktyki</summary><p>Pięć krótkich gier. U góry można wybrać dowolną z nich. Za ukończenie każdej Milo dostaje gwiazdkę. Pięć gwiazdek daje puchar. Strzałka w kółko pozwala zagrać ponownie z innymi liczbami. Postęp jest zapisywany osobno i nie wpływa na wyniki testu.</p></details>'+
     '<details><summary>Kosmiczne naleśniki</summary><p>Ufoludek prosi o naleśniki. Dotknij naleśnika na tacy, żeby przenieść go na talerz. Dotknij go ponownie, żeby go zdjąć. Gdy porcja jest gotowa, wybierz „Podaj!”. Gra jest bez punktów i zapamiętuje talerz w tej przeglądarce.</p></details>',
     (location.protocol==='file:'?'':btn('download',icon('down')+'Zapisz grę offline','soft'))+btn('close','Wróć','soft'))
 }
@@ -1742,6 +2483,8 @@ document.addEventListener('click',event=>{
   case 'go':go();break;
   case 'last':lastResult();break;
   case 'planet':playPlanet(Number(b.dataset.k));break;
+  case 'cup':openCup();break;
+  case 'move':case 'board':case 'advance':case 'rematch':case 'newCup':case 'cupHelp':playCup(a,Number(b.dataset.k));break;
   case 'pancakes':openCafe();break;
   case 'cake':case 'serve':case 'another':playCafe(a,Number(b.dataset.k));break;
   case 'replay':start('planet',S.setId,scope(S));break;
@@ -1783,7 +2526,7 @@ document.addEventListener('click',event=>{
 dialog.addEventListener('click',e=>{if(e.target===dialog)closeModal()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target?.id==='setNumber'&&!dialog.hidden){e.preventDefault();selectTest();return}
- if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cafe')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
+ if(e.key==='Escape'){if(!dialog.hidden)closeModal();else if(screen==='cafe'||screen==='cup')home();else if(screen!=='home')head.querySelector('[data-a="pause"]').click()}
  if(e.key==='Tab'&&!dialog.hidden){
   let buttons=pane.querySelectorAll('button,input,summary,a[href]'),first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -1799,10 +2542,11 @@ stars();home();
 function openShortcut(){
  const shortcut=location.hash.slice(1);
  const planetIndex=hub.dataset.planets.split(',').indexOf(shortcut);
- if(shortcut!=='rodzic'&&shortcut!=='nalesniki'&&planetIndex<0)return;
+ if(shortcut!=='rodzic'&&shortcut!=='nalesniki'&&shortcut!=='puchar'&&planetIndex<0)return;
  if(!dialog.hidden)closeModal(false);
  if(shortcut==='rodzic')parentPanel();
  else if(shortcut==='nalesniki')openCafe();
+ else if(shortcut==='puchar')openCup();
  else playPlanet(planetIndex);
  history.replaceState(null,'',location.pathname);
 }

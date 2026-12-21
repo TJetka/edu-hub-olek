@@ -7,9 +7,14 @@ such as **Dodawanie** to open or resume eight questions. Restore each menu by
 choosing the first option. Settings and maths history stay in this browser.
 
 The [divisibility planet](https://tjetka.github.io/edu-hub-olek/licze/#podzielnosc)
-uses packs of 10, 5 and 2. In [Kosmiczne naleśniki](https://tjetka.github.io/edu-hub-olek/licze/#nalesniki)
-one alien at a time asks for pancakes. The child taps pancakes onto a plate,
-counts them and serves the guest. This optional game has its own local save and no score.
+uses packs of 10, 5 and 2. Two bonus games have separate local saves and parent
+shortcuts. Neither affects test scores.
+
+- [Puchar Galaktyki](https://tjetka.github.io/edu-hub-olek/licze/#puchar) lets the
+  child use arithmetic to score a goal, build a bridge, fly a rocket, wire a
+  robot and defend a city. Play in any order or replay a favourite.
+- In [Kosmiczne naleśniki](https://tjetka.github.io/edu-hub-olek/licze/#nalesniki)
+  the child counts pancakes onto a plate for one hungry alien at a time.
 
 Reading is a self-paced preview. Read together until the Polish recordings
 and syllables have been reviewed. No reading scores or history are collected.
@@ -34,8 +39,9 @@ Set `PORT` to change the port. The build assembles only public assets in
 
 `npm run check` builds the preview, validates all numbered sets and audio hashes,
 and runs the Node suites. For the optional browser checks use a local Playwright
-installation with Chromium, or select an installed Chrome with
-`BROWSER_CHANNEL=chrome npm run test:browser`. Browser tests use an isolated
+installation with Chromium and run `npm run test:browser`. To use another
+local browser, set `BROWSER_CHANNEL=chrome` or point `CHROMIUM_BIN` at the
+Chromium executable. Browser tests use an isolated
 profile and serve only the local build. The optional reading voice tools have
 [separate Python tests](src/activities/reading/tools/audio/README.md).
 

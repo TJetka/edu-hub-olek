@@ -28,9 +28,21 @@ Milo pakuje 20 gwiazdek po 10. Są dwie pełne paczki i nic nie zostaje. To wła
 
 Nowe treningi i misje pokazują dzielniki w kolejności 10, 5, 2. Rozpoczętą wcześniej lekcję lub rundę podzielności można dokończyć w poprzedniej kolejności. Numery zadań w zapisie, ich treść matematyczna i historia wyników pozostają bez zmian.
 
+## Puchar Galaktyki
+
+Wybierz złoty puchar pod planetami. Na górze ekranu jest pięć obrazków. Dotknij dowolnego z nich, żeby zmienić grę. Możesz też ustawić **Puchar Galaktyki** jako skrót do **Liczę** w menu **Dla rodzica** na stronie głównej.
+
+- **Gol.** Znajdź dwie koszulki, których numery dają razem liczbę nad bramką. Na początek pasują 4 i 6 albo 7 i 3. Wybierz róg i strzel!
+- **Most.** Układaj kawałki po 2, 3 lub 4 klocki, aż Milo przejdzie na drugą stronę. Zostało jedno puste pole? Wybierz **Cofnij** i spróbuj innego kawałka.
+- **Rakieta.** Wybierz kostkę, która przeniesie rakietę na zaznaczone pole. W kolejnych lotach rakieta może też lecieć wstecz.
+- **Robot.** Dotknij działania i jego wyniku, żeby połączyć je kablem. Trzy kable obudzą robota.
+- **Tarcza.** Rozbijaj meteory, zaczynając od największego wyniku. Każde trafienie wzmacnia tarczę miasta.
+
+Każda ukończona gra daje jedną gwiazdkę, także po skorzystaniu z **Pomocy**. Po zdobyciu pięciu wybierz **Odbierz puchar!** Okrągła strzałka po wygranej pozwala powtórzyć grę z innymi liczbami. **Nowy turniej** rozpoczyna kolejną piątkę gier. Nie ma limitu czasu. Przeglądarka zapamiętuje ruchy w każdej grze osobno. Gwiazdki nie zmieniają wyników testów.
+
 ## Kosmiczne naleśniki
 
-Pod planetami wybierz **Kosmiczne naleśniki**. Pierwszy ufoludek prosi o 2 naleśniki. Na talerzu są dwa puste miejsca. Dotknij dwóch naleśników na tacy, a potem wybierz **Podaj!**
+Pod planetami dotknij obrazka z naleśnikami obok pucharu. Pierwszy ufoludek prosi o 2 naleśniki. Na talerzu są dwa puste miejsca. Dotknij dwóch naleśników na tacy, a potem wybierz **Podaj!**
 
 Za dużo? Dotknij naleśnika na talerzu, żeby go zdjąć. Jeśli czegoś brakuje, gra podpowie, ile dołożyć. Każdy z pięciu gości zamawia od 1 do 5 naleśników. Nie ma punktów ani limitu czasu.
 
@@ -58,6 +70,8 @@ Polecenie buduje samodzielny HTML i sprawdza wszystkie zestawy, poprawność odp
 |---|---|
 | src/questions.js | Zakresy, typy zadań, obliczanie rozwiązań i podpowiedzi |
 | src/app.js | Ekrany, punkty, mowa, zapis i historia |
+| src/cup.js i src/arena.js | Zagadki, reguły ruchów i ekrany pięciu gier w Pucharze Galaktyki |
+| src/cup.css i src/cup.svg | Plansze, animacje i ilustracje turnieju |
 | src/pancakes.js i src/cafe.js | Zamówienia, przenoszenie naleśników i podpowiedzi |
 | src/pancakes.css i src/pancakes.svg | Ufoludki, talerz, taca i naleśniki |
 | src/layout.html i src/styles.css | Układ i własne ilustracje wektorowe |

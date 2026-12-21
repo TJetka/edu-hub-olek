@@ -1,0 +1,171 @@
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2=".35">
+    <stop stop-color="#f19021"/><stop offset=".23" stop-color="#ffce39"/><stop offset=".44" stop-color="#fff5a4"/><stop offset=".68" stop-color="#ffdc3f"/><stop offset="1" stop-color="#ef781b"/>
+  </linearGradient>
+  <linearGradient id="cupRed" x2="0" y2="1"><stop stop-color="#ff9163"/><stop offset=".5" stop-color="#ff4559"/><stop offset="1" stop-color="#9d215c"/></linearGradient>
+  <linearGradient id="cupNight" x2=".2" y2="1"><stop stop-color="#101345"/><stop offset=".54" stop-color="#30389c"/><stop offset="1" stop-color="#9a55dc"/></linearGradient>
+  <linearGradient id="cupSteel" x2="0" y2="1"><stop stop-color="#ccfbff"/><stop offset=".48" stop-color="#72d8ff"/><stop offset="1" stop-color="#3451bf"/></linearGradient>
+  <symbol id="cup-prize" viewBox="0 0 120 120">
+    <g stroke="#833c31" stroke-width="3.5" stroke-linejoin="round" fill="url(#cupGold)">
+      <path d="M37 24H4Q4 64 42 68L38 57Q15 52 15 34H35M83 24H116Q116 64 78 68L82 57Q105 52 105 34H85"/>
+      <path d="M53 67Q57 91 40 95H80Q63 91 67 67Z"/>
+      <path d="M24 17H96L91 46Q87 76 60 79Q33 76 29 46Z"/>
+      <rect x="20" y="12" width="80" height="12" rx="6"/>
+      <path d="M27 109L32 95Q60 89 88 95L93 109Z" fill="url(#metal)"/>
+      <rect x="23" y="106" width="74" height="9" rx="4"/>
+    </g>
+    <path d="M33 18H52M35 32L38 48" stroke="#fffacc" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="48" r="20" fill="#d77b19" stroke="#fff7ad" stroke-width="2"/>
+    <use href="#star" x="42" y="29" width="36" height="36"/>
+    <path d="M104 0l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM18 64l4 10 10 4-10 3-4 11-4-11-9-3 9-4Z" fill="#fff9cd"/>
+  </symbol>
+  <symbol id="cup-goal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="url(#suit)" stroke="#26205e" stroke-width="4"/>
+    <g fill="#28295c" stroke="#28295c" stroke-width="2" stroke-linejoin="round">
+      <path d="M50 29L69 43 62 64H38L31 43Z M34 9L50 17 66 9Q50 2 34 9 M5 41L20 34 18 19Q8 26 5 41 M95 41L80 34 82 19Q92 26 95 41 M9 70L24 72 27 89Q16 84 9 70 M91 70L76 72 73 89Q84 84 91 70 M35 93L50 83 65 93Q50 99 35 93"/>
+      <path d="M50 30V17M31 43L20 34M69 43L80 34M38 64L24 72M62 64L76 72M50 83L25 72M50 83L75 72" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="cup-bridge" viewBox="0 0 100 100">
+    <g stroke-linejoin="round" stroke-width="3" stroke="#1b3148">
+      <path d="M5 24L50 4 95 24 50 45Z" fill="#a5f059"/>
+      <path d="M5 24L50 45V96L5 74Z" fill="#c97742"/>
+      <path d="M50 45L95 24V74L50 96Z" fill="#874131"/>
+    </g>
+    <path d="M6 26L49 46V66L34 59V67L25 63V50L6 41Z" fill="#5bc13c"/>
+    <path d="M51 46L94 26V43L84 48V57L74 61V54L51 65Z" fill="#349639"/>
+    <path d="M24 24l16-7 11 5-15 7zm29 6 14-7 9 4-13 7z" fill="#7bd940"/>
+    <path d="M12 52l9 4v9l-9-4zm22 20 9 5v8l-9-4z" fill="#f3a761"/>
+    <path d="M58 67l9-4v9l-9 4zm18 2 12-6v8l-12 6z" fill="#5d3540"/>
+  </symbol>
+  <symbol id="cup-orbit" viewBox="0 0 100 100">
+    <g transform="rotate(40 50 50)" stroke="#24205d" stroke-width="3.3" stroke-linejoin="round">
+      <path d="M38 69Q30 84 50 100Q70 84 62 69Z" fill="#ff862e" stroke="none"/>
+      <path d="M45 70Q39 82 50 92Q61 82 55 70Z" fill="#fffa87" stroke="none"/>
+      <path d="M35 39Q8 51 18 81L37 67H63L82 81Q92 51 65 39" fill="url(#cupRed)"/>
+      <path d="M35 69Q19 27 50 1Q81 27 65 69L59 75H41Z" fill="url(#suit)"/>
+      <path d="M32 25Q37 10 50 1Q63 10 68 25Z" fill="url(#cupRed)"/>
+      <circle cx="50" cy="42" r="13" fill="url(#aqua)"/>
+      <path d="M44 41q0-5 5-5" stroke="white" fill="none" stroke-linecap="round" stroke-width="4"/>
+      <path d="M35 68H65L62 76H38Z" fill="url(#metal)"/>
+    </g>
+  </symbol>
+  <symbol id="cup-robot" viewBox="0 0 100 100">
+    <g fill="url(#cupSteel)" stroke="#202057" stroke-width="4">
+      <path d="M50 14V30" stroke-width="6"/><circle cx="50" cy="13" r="9" fill="#ffe24c"/>
+      <rect x="3" y="44" width="94" height="28" rx="10" fill="#ff9d42"/>
+      <rect x="12" y="26" width="76" height="60" rx="21"/>
+      <rect x="20" y="38" width="60" height="37" rx="14" fill="#1e2457"/>
+    </g>
+    <path d="M35 51v7M65 51v7" stroke="#9ffafa" stroke-width="8" stroke-linecap="round"/>
+    <path d="M44 62q6 8 12 0" fill="none" stroke="#9ffafa" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 33H44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cup-shield" viewBox="0 0 100 100">
+    <path d="M50 3L94 20L88 58Q81 80 50 97Q19 80 12 58L6 20Z" fill="url(#cupGold)" stroke="#602854" stroke-width="4"/>
+    <path d="M50 14L83 27L78 54Q72 71 50 84Q28 71 22 54L17 27Z" fill="url(#cupRed)" stroke="#fff799" stroke-width="3"/>
+    <path d="M52 22L30 53H47L41 76L72 41H54L65 22Z" fill="#fff0a5" stroke="#b35118" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cup-kit" viewBox="0 0 116 122">
+    <path d="M40 11Q58 20 76 11L110 30 98 57 86 52 91 108Q58 117 25 108L30 52 18 57 6 30Z" fill="currentColor" stroke="#22225a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M9 29L40 12 46 24 18 42M107 29L76 12 70 24 98 42" fill="#fff" opacity=".34"/>
+    <path d="M24 54l5-3-3 56 65 1-5-57 8 4-5 15 2 38Q55 118 25 108l3-43Z" fill="#2b226c" opacity=".35"/>
+    <path d="M41 12Q58 44 75 12M14 46l13-6M102 46l-13-6" fill="none" stroke="#fffcda" stroke-width="6"/>
+  </symbol>
+  <pattern id="crowd" width="58" height="32" patternUnits="userSpaceOnUse">
+    <rect width="58" height="32" fill="#342473"/>
+    <g stroke-width="8" stroke-linecap="round">
+      <path d="M4 6h2M41 25h3" stroke="#aecbff"/><path d="M17 7h3M55 24h1" stroke="#f55c91"/>
+      <path d="M32 5h2M10 23h3" stroke="#fbd073"/><path d="M26 25h2M49 8h1" stroke="#65d5e0"/>
+    </g>
+  </pattern>
+  <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="M0 11H22M11 0V22" stroke="#deffff" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <linearGradient id="turf" x2="0" y2="1"><stop stop-color="#198477"/><stop offset=".5" stop-color="#21ae70"/><stop offset="1" stop-color="#43d081"/></linearGradient>
+  <symbol id="cup-pitch" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#cupNight)"/>
+    <path d="M0 30Q300 175 600 30V230H0Z" fill="url(#crowd)" stroke="#939fff" stroke-width="8"/>
+    <path d="M0 104Q300 217 600 104M0 174Q300 258 600 174" stroke="#442d84" stroke-width="18" fill="none"/>
+    <path d="M0 106Q300 219 600 106" stroke="#8beaff" stroke-width="4" fill="none"/>
+    <path d="M0 187Q300 238 600 187V490H0Z" fill="url(#turf)" stroke="#bbffdf" stroke-width="4"/>
+    <path d="M0 219H600V244H0ZM0 276H600V313H0ZM0 353H600V404H0ZM0 449H600V490H0Z" fill="#056959" opacity=".23"/>
+    <path d="M88 215L23 293H577L512 215M188 293Q300 361 412 293" fill="none" stroke="#b2fcd3" stroke-width="5"/>
+    <ellipse cx="300" cy="257" rx="9" ry="5" fill="#d9ffe9"/>
+    <path d="M108 229L122 86H478L492 229Z" fill="#102159" stroke="#1d2559" stroke-width="12"/>
+    <path d="M108 229L122 86H478L492 229Z" fill="url(#net)"/>
+    <path d="M108 229L122 86H478L492 229" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M14 16L96 39 166 232 0 154ZM586 16L504 39 434 232 600 154Z" fill="#dafaff" opacity=".22"/>
+    <path d="M16 19L90 39M584 19L510 39" stroke="#fffde1" stroke-width="19" stroke-dasharray="14 5"/>
+  </symbol>
+  <symbol id="cup-keeper" viewBox="0 0 160 132">
+    <ellipse cx="80" cy="123" rx="60" ry="7" fill="#102447" opacity=".54"/>
+    <g stroke="#22205b" stroke-width="5" stroke-linejoin="round">
+      <path d="M57 89L41 118M103 89L119 118" stroke="#2b315c" stroke-width="17"/>
+      <path d="M49 71L19 52M111 71L141 52" stroke="#ffd04a" stroke-width="16"/>
+      <path d="M36 116H50M110 116H124" stroke="#b2e8ff" stroke-width="14" stroke-linecap="round"/>
+      <rect x="41" y="56" width="78" height="48" rx="19" fill="url(#cupGold)"/>
+      <path d="M13 68Q-3 50 9 28Q18 19 24 45L35 40Q44 48 26 64ZM147 68Q163 50 151 28Q142 19 136 45L125 40Q116 48 134 64Z" fill="url(#suit)"/>
+    </g>
+    <use href="#cup-robot" x="26" y="-19" width="108" height="108"/>
+    <use href="#star" x="65" y="72" width="30" height="30"/>
+  </symbol>
+  <linearGradient id="cupSky" x2="0" y2="1"><stop stop-color="#28b8fa"/><stop offset="1" stop-color="#bbfaff"/></linearGradient>
+  <pattern id="rockFace" width="72" height="72" patternUnits="userSpaceOnUse">
+    <rect width="72" height="72" fill="#6d4762"/>
+    <path d="M0 0H35V36H0M36 36H72V72H36Z" fill="#905b55"/>
+    <path d="M0 48H24V72H0M35 0H60V15H35Z" fill="#553b56"/>
+    <path d="M8 5h20v7H8zm37 44h16v13H45z" fill="#b77457"/>
+  </pattern>
+  <g id="cliff">
+    <rect x="0" y="214" width="100" height="276" fill="url(#rockFace)"/>
+    <path d="M0 238H100V291H72V318H50V277H14V302H0Z" fill="#39644c"/>
+    <path d="M0 235H100V277H70V300H48V268H13V284H0Z" fill="#39a247"/>
+    <path d="M0 205H100V241H0Z" fill="#80d740"/>
+    <path d="M0 205H100V217H0Z" fill="#d2ff74"/>
+  </g>
+  <symbol id="cup-canyon" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#cupSky)"/>
+    <path d="M0 78H46V52H119V70H154V101H0M432 66H480V40H553V60H600V90H432Z" fill="#ecffff" opacity=".8"/>
+    <path d="M0 206H84V148H123V103H157V148H186V177H213V240H340V190H390V130H439V81H516V167H600V400H0Z" fill="#5bb7c8"/>
+    <path d="M0 177H54V121H82V163H125V264H165V215H193V276H235V315H330V277H413V237H450V182H538V114H600V385H0Z" fill="#2887a0"/>
+    <path d="M0 295H137V323H187V368H370V339H435V295H600V490H0Z" fill="#325488"/>
+    <path d="M149 304H194V490H149ZM415 277H460V490H415Z" fill="#79deff"/>
+    <path d="M119 348h50v14h-50zm18 43h79v14h-79zm253-77h38v10h-38zm22 37h67v12h-67z" fill="#e1fcff"/>
+    <rect y="405" width="600" height="85" fill="#249bdd"/>
+    <path d="M0 411H600M170 439h78M393 468h77M363 430h35" stroke="#77fcff" stroke-width="9"/>
+    <use href="#cliff"/><use href="#cliff" transform="translate(600 0) scale(-1 1)"/>
+    <path d="M555 203V76" stroke="#383365" stroke-width="9"/>
+    <path d="M552 77H485L500 106 485 134H552Z" fill="url(#cupRed)" stroke="#af284a" stroke-width="3"/>
+    <use href="#star" x="508" y="87" width="36" height="36"/>
+    <path d="M530 386h18v-24h19v25h-19v19h-18zm-486 6h20v-18h12v31H44z" fill="#62f3f5"/>
+  </symbol>
+  <symbol id="cup-rock" viewBox="0 0 158 158">
+    <path d="M5 87L18 36 49 12 96 5 140 32 154 87 130 127 89 152 42 143Z" fill="#9d493d" stroke="#ffac4d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M5 87L18 36 49 12 96 5 140 32 130 64 145 94 99 133 43 123Z" fill="#dd6b3f"/>
+    <path d="M20 37L53 15 96 8 127 32 70 29 38 55Z" fill="#ffc16b"/>
+    <path d="M20 72L43 36 101 27 136 52 143 96 108 122 42 119 14 92Z" fill="#432649"/>
+    <path d="M44 130l19-4 12 15zm78-105 11 12-24-5zm-65-5 19-4-4 8z" fill="#883e44"/>
+  </symbol>
+  <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#222467"/><stop offset=".48" stop-color="#8643b2"/><stop offset=".8" stop-color="#ff8577"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
+  <pattern id="windows" width="31" height="29" patternUnits="userSpaceOnUse">
+    <path d="M3 3h7v10H3zm15 0h8v10h-8z" fill="#ffe983"/>
+    <path d="M3 18h7v8H3" fill="#649cf3"/>
+  </pattern>
+  <symbol id="cup-city" viewBox="0 0 600 490">
+    <rect width="600" height="490" fill="url(#twilight)"/>
+    <circle cx="460" cy="320" r="118" fill="#ffc99e"/>
+    <path d="M0 240h60v70h72v-58h40v74h87v-22h77v-55h18v44h54v-35h62v55h63v-76h36v-41h31v340H0Z" fill="#814976"/>
+    <defs><path id="cityEdge" d="M0 298H47V268H84V392H101V345H166V416H185V366H249V400H280V340H299V317H320V339H340V396H403V354H475V288H491V244H512V289H533V377H560V330H600V490H0Z"/></defs>
+    <use href="#cityEdge" fill="#22245b"/>
+    <use href="#cityEdge" fill="url(#windows)" opacity=".72"/>
+    <path d="M0 424H94V465H194V423H260V480H445V416H510V457H600V490H0Z" fill="#191843"/>
+  </symbol>
+  <symbol id="cup-hero" viewBox="0 0 210 184">
+    <path d="M102 97Q51 72 26 111T-10 157L18 151 23 169Q78 161 110 133Z" fill="url(#cupRed)" stroke="#861947" stroke-width="4"/>
+    <use href="#milo" x="32" y="0" width="179" height="175"/>
+    <use href="#cup-shield" x="112" y="87" width="93" height="93"/>
+  </symbol>
+</defs>
+</svg>

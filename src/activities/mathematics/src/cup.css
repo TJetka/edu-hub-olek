@@ -1,0 +1,156 @@
+/* One game at a time, with a five-stop path to the cup. */
+.side-games,.cup,.cup-nav,.cup-controls,.cup-footer,.cup-message,.cup-display,.squad,.supplies,.dice-rack,.blocks{
+  display:flex;align-items:center;justify-content:center
+}
+.side-games{gap:14px}
+.cup-entry{background:linear-gradient(160deg,#ffe98a,#ffb435);box-shadow:0 5px #b15a30,0 8px #170f4666;border-color:#fff1b1;color:#291c53}
+.cafe-entry{color:#fff;border-color:#9984d5}
+body:has(.cup) .toast{top:8px;bottom:auto;pointer-events:none}
+.cup{
+  width:min(94vw,68svh,680px);flex-direction:column;gap:clamp(8px,1.8svh,20px);
+  padding:1svh 0 2.4svh;--cup-edge:#8984db;--cup-dark:#171449
+}
+.cup-nav{width:96%;max-width:510px;position:relative;justify-content:space-between}
+.cup-nav:before{content:'';position:absolute;inset:49% 4% auto;border-top:3px dashed #aaa4ed8c}
+.cup-stop{
+  position:relative;width:clamp(44px,min(13vw,7.3svh),72px);aspect-ratio:1;border-radius:50%;
+  border:2px solid #9597f4;padding:5px;background:linear-gradient(#524594,#2c2066);box-shadow:0 4px #130e46
+}
+.cup-stop[aria-pressed=true]{border-color:#fff6a1;background:linear-gradient(#ffce54,#f17628);box-shadow:0 3px #a13656,0 0 20px #ffc14e77}
+.cup-stop svg,.cup .backdrop svg,.match-ball svg,.keeper svg,.cup .walker svg,.ship svg,.android svg,.hero-cat svg,.cup .prize svg{width:100%;height:100%}
+.cup .earned{position:absolute;right:-16%;bottom:-10%;width:48%;height:48%;filter:drop-shadow(0 2px 2px #241356)}
+.cup h2{font-size:clamp(20px,min(5.7vw,3.8svh),37px);line-height:1.15;text-wrap:balance}
+.cup.victory h2,.podium h2{color:#ffdc57;text-shadow:0 3px #7f4089}
+.cup .arena{
+  width:100%;aspect-ratio:600/490;position:relative;isolation:isolate;overflow:hidden;
+  border-radius:clamp(20px,4.7vw,40px);background:#201c65;container-type:inline-size;
+  box-shadow:0 0 0 3px #aaa6ff8c,0 7px #221656,0 13px 40px #10093466
+}
+.cup .backdrop,.space-track,.wires{position:absolute;inset:0;pointer-events:none}
+.cup-choice{padding:0;min-width:44px;min-height:44px;position:relative;touch-action:manipulation}
+.cup-choice:focus-visible{outline:4px solid #fff;outline-offset:1px;box-shadow:0 0 0 7px #412693}
+.cup-message{min-height:1.5em;color:#ffdf80;font-size:clamp(16px,min(4.5vw,2.9svh),28px);line-height:1.17;text-wrap:balance}
+.victory .cup-message{color:var(--mint)}
+.cup-footer{flex-direction:column;gap:clamp(5px,1svh,12px);width:100%}
+.cup-controls{gap:clamp(8px,2.7vw,20px);min-height:52px}
+.cup-controls button{min-height:46px;font-size:clamp(16px,min(4.5vw,2.7svh),22px);padding:8px 18px}
+.cup-controls .circle{padding:0}
+.cup-controls .btn{min-width:7em}
+.cup-controls .soft[aria-pressed=true]{background:#5b4788;border-color:#ffd653}
+.cup-display{
+  position:absolute;top:2.5%;left:50%;translate:-50% 0;font-size:6.4cqw;padding:1% 4%;gap:.3em;white-space:nowrap;line-height:1.1;
+  background:linear-gradient(#25255e,#10163b);border-radius:16px;border:2px solid #9deafa;box-shadow:0 4px #19194f;
+  font-variant-numeric:tabular-nums
+}
+.cup-display strong{color:var(--mango)}
+.cup-display b{color:#a7fff5}
+.squad{position:absolute;top:61%;width:96%;left:2%;justify-content:space-around}
+.jersey{width:20%;aspect-ratio:116/122;border-radius:14px;color:var(--shirt)}
+.jersey svg{width:100%;filter:drop-shadow(0 4px 2px #053c5390)}
+.jersey b{position:absolute;color:#fff;text-shadow:0 2px 1px #2326679c;font-size:8.7cqw;top:21%}
+.jersey.picked svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff13b)}
+.jersey.picked:after{content:'✓';position:absolute;right:-5%;top:-2%;border-radius:50%;width:1.35em;background:#fff079;font-size:4.7cqw;color:#262366}
+.keeper{position:absolute;top:22%;left:50%;translate:-50% 0;width:27%;transform-origin:50% 80%}
+.keeper.dive-left{transform:translate(-65%,4%) rotate(-58deg)}
+.keeper.dive-right{transform:translate(65%,4%) rotate(58deg)}
+.victory .keeper{animation:dive .56s ease-in-out both}
+@keyframes dive{from{transform:none}}
+.match-ball,.aim,.walker,.square,.ship,.terminal,.meteor{position:absolute;translate:-50% -50%}
+.match-ball{width:10%;pointer-events:none;filter:drop-shadow(0 4px 2px #19344a88)}
+.aim{
+  width:15%;aspect-ratio:1;border-radius:50%;background:#ffdf3c4d;border:4px dashed #fff079;
+  box-shadow:0 0 25px #ffe93c66
+}
+.aim span{width:40%;height:40%;border-radius:50%;background:#ffde46;box-shadow:0 0 0 3px white;animation:aim-glow .65s ease-in-out alternate infinite}
+@keyframes aim-glow{to{scale:1.35}}
+.span-gap{position:absolute;left:16.5%;width:67%;top:42%;display:flex;align-items:center}
+.span-gap .blocks{display:contents}
+.blocks i{flex:none;position:relative;display:block;width:calc(100% / var(--cells));aspect-ratio:1;
+  background:var(--side);box-shadow:inset 0 0 0 1px #20245e7d,inset 0 -4px #21194b4a}
+.blocks i:before{content:'';display:block;height:30%;background:var(--top-edge);border:1px solid #ffffff50}
+.blocks i:after{content:'';position:absolute;left:15%;top:45%;width:26%;height:24%;background:#fff3}
+.material-2{--side:#bb6739;--top-edge:#ffbe61}
+.material-3{--side:#5066c5;--top-edge:#98bcff}
+.material-4{--side:#883fc2;--top-edge:#df9dff}
+.material-empty i{background:#1238669e;box-shadow:none;border:1.6px dashed #effdff}
+.material-empty i:before,.material-empty i:after{display:none}
+.walker{width:17%;top:31.8%;filter:drop-shadow(0 3px 1px #16224a66)}
+.supplies,.dice-rack{position:absolute;width:100%;bottom:4%;gap:3%}
+.beam{
+  width:28%;padding:2.4% 1.5% 1.6%;flex-direction:column;gap:1cqw;font-size:6cqw;
+  border-radius:4cqw;border:2px solid #cfe7ff;background:#17214ded;box-shadow:0 5px #16214e
+}
+.beam .blocks i{width:5.7cqw}
+.beam b{line-height:1.1}
+.orbit .arena{
+  background:radial-gradient(ellipse at 98% 90%,#dd89d6,transparent 55%),radial-gradient(ellipse at 12% 25%,#2176ae,transparent 55%),
+             linear-gradient(165deg,#141039,#282969 45%,#772f9e)
+}
+.space-track{background:radial-gradient(#fff9 1px,transparent 1.4px) 7px 11px/51px 67px,radial-gradient(#ffd28298 1.3px,transparent 1.5px) 16px 9px/71px 49px}
+.space-track path{stroke:#dbe5ff;stroke-width:6;fill:none;stroke-dasharray:6 5}
+.square{
+  display:grid;place-items:center;width:13%;aspect-ratio:1.04;font-size:5.5cqw;background:linear-gradient(#6758bb,#443f94);
+  border:2px solid #aebafa;color:white;border-radius:25%;box-shadow:0 4px #211e60
+}
+.square.destination{background:linear-gradient(#fff9a3,#ffc342);color:#32234f;border-color:white;box-shadow:0 4px #c3691f,0 0 19px #ffdb61}
+.square.current{background:#1b7279;border-color:var(--mint);color:#d8fff9}
+.ship{width:11%;pointer-events:none;transform:translate(-42%,-42%);filter:drop-shadow(0 1px 2px #12214aa3)}
+.dice-rack{gap:8%}
+.space-die{
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10%;padding:2%;
+  width:16%;aspect-ratio:1;border-radius:23%;background:linear-gradient(#fff,#e3e3ff);
+  box-shadow:0 5px #a9a4ed,0 8px #2c2351
+}
+.space-die i{width:100%;height:100%;border-radius:50%;background:#30275e}
+.robot .arena{
+  background:radial-gradient(circle at 50% 60%,#154069,transparent 55%),
+    repeating-linear-gradient(#7e9bee22 0 1px,transparent 1px 5cqw),
+    repeating-linear-gradient(90deg,#7e9bee22 0 1px,transparent 1px 5cqw),linear-gradient(145deg,#141844,#29235b)
+}
+.android{position:absolute;top:.7%;left:50%;width:25%;translate:-50% 0;filter:grayscale(.85)}
+.robot.victory .android{filter:drop-shadow(0 0 12px #80fbff);animation:robot-dance .47s ease-in-out 4 alternate}
+@keyframes robot-dance{to{transform:translateY(-8%) rotate(-13deg) scale(1.09)}}
+.wires{width:100%;height:100%}
+.wires path{stroke:currentColor;fill:none;stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 4px currentColor)}
+.terminal{
+  width:26%;height:17%;background:linear-gradient(#feffff,#c4d5ff);border-radius:3cqw;
+  color:#221d53;font-size:6.8cqw;box-shadow:0 5px #7d89cf,0 8px #111635
+}
+.terminal:after{content:'';position:absolute;right:-10%;width:16%;aspect-ratio:1;border-radius:50%;border:3px solid #959fe1;background:#252652}
+.terminal:nth-of-type(n+4):after{right:auto;left:-10%}
+.terminal.picked{background:#ffde53;box-shadow:0 5px #de8729,0 0 18px #ffcd44}
+.terminal.wired{background:#142454;color:var(--cable);border:2px solid var(--cable);box-shadow:none}
+.terminal.wired:after{background:var(--cable)}
+.terminal small{font-size:.48em;position:absolute;top:-18%;right:-5%;width:1.35em;border-radius:50%;background:var(--cable);color:#142454}
+.meteor{width:29%;aspect-ratio:1;border-radius:50%;font-size:6.2cqw;filter:drop-shadow(0 0 10px #ff812faa)}
+.meteor svg{width:100%}
+.meteor b{position:absolute;text-shadow:0 2px #311b46}
+.shattered{opacity:0;pointer-events:none}
+.hero-cat{position:absolute;left:28%;width:43%;bottom:0;filter:drop-shadow(0 5px 5px #10092999)}
+.force-field{position:absolute;bottom:-72%;left:-6%;width:112%;height:117%;border:5px solid #74fcff;border-radius:50%;
+  opacity:calc(.12 + var(--power) * .28);background:linear-gradient(#46edfd70,transparent 36%);box-shadow:0 0 20px #5bf7ff,inset 0 0 16px #47fff4}
+.podium .prize{width:55%;filter:drop-shadow(0 0 35px #ffc42f70);animation:cup-float 2.6s ease-in-out infinite alternate}
+@keyframes cup-float{to{transform:translateY(-5%) rotate(6deg)}}
+.podium p{font-size:clamp(19px,3.4svh,31px);margin-bottom:12px}
+@media(max-width:620px){
+  .side-games{gap:8px}
+  .side-games .bonus-game{gap:6px;padding:4px 12px;font-size:clamp(14px,4vw,18px)}
+  .side-games .cafe-entry{padding:4px 10px}
+  .side-games .cafe-entry svg:first-child{width:32px}
+  .cup-controls .soft{padding:8px 11px}
+  .cup-message{min-height:2.35em}
+}
+@media(max-width:365px),(max-height:540px) and (orientation:landscape){
+  .side-games .cafe-entry span{display:none}
+  .side-games .bonus-game{padding:3px 11px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .cup{width:min(96vw,920px);display:grid;grid-template-columns:56fr 44fr;gap:10px 16px;justify-items:center;padding:1svh 0 3svh}
+  .cup .arena,.podium .prize{grid-area:1/1/4/2;width:min(92svh,52vw)}
+  .cup-nav{width:100%}
+  .cup-stop{width:clamp(44px,6.6vw,54px);padding:4px}
+  .cup-controls{gap:7px}
+  .cup-controls .soft,.cup-controls .btn{padding:8px;font-size:16px}
+  .cup-message{font-size:16px}
+  .podium .prize{width:48svh}
+}

@@ -9,6 +9,11 @@ mascots and short Polish labels make both choices usable before fluent reading.
   unassisted results, local history and the standalone offline download.
   Show divisibility by packing stars in tens, fives and pairs. Let the child
   change the number and see the remainder before learning a last-digit rule.
+- **Puchar Galaktyki.** Use small sums, differences and doubles to score a goal,
+  build a bridge, fly a rocket, connect a robot or shield a city. Give each
+  game one rule and a visible result for each move. Let the child switch freely,
+  recover from mistakes and replay a favourite with different numbers. Five
+  stars earn the cup. They record completion only, separately from test results.
 - **Kosmiczne naleśniki.** Practise counting to five with one hungry alien
   and one plate. Match each requested pancake to a visible space. The child
   can tap pancakes onto the plate or back onto the tray, correct the portion
@@ -16,7 +21,7 @@ mascots and short Polish labels make both choices usable before fluent reading.
 - **Czytam.** Offer two levels, twelve words and tap-to-listen syllables. Keep
   pace and completion under the child's control. Show the adult-assisted preview
   notice until editorial and audio review. No reading scores or history.
-- **Parent.** Offer optional shortcuts to a planet or a reading level on this
+- **Parent.** Offer optional shortcuts to a planet, bonus game or reading level on this
   device. The default opens each activity's own menu. No accounts, analytics,
   child identifiers, combined scores or compulsory sequence.
 - **Return.** Give both activities a consistent route back to the chooser.

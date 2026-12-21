@@ -278,6 +278,30 @@ test('the café resumes one plate without altering the old route, mission, plane
   assert.doesNotMatch(h.nodes.app.innerHTML,/<img>/);
   h.click('home');h.click('go');assert.equal(h.run('S.current.hint'),true);
 });
+test('the cup resumes a pass, preserves the café and main test and ignores a corrupted board',()=>{
+  const storage=new Map(),g=game(storage);
+  g.click('start');g.click('hint');g.click('home');
+  g.click('pancakes');g.click('cake',2);g.click('home');
+  const before=[...storage];
+  g.click('cup');g.click('move',0);g.click('cupHelp');
+  assert.match(g.run('narration'),/Do 10 brakuje 6/);
+  const h=game(storage);
+  h.click('cup');
+  assert.equal(h.run('tournament.stages[0].moves.join()'),'0');
+  h.click('move',1);
+  assert.match(h.run('narration'),/4 plus 7.*11/);
+  h.click('move',2);h.click('move',5);
+  assert.match(h.nodes.app.innerHTML,/Gooool!/);
+  const cupKey=h.run('cupKey');
+  assert.deepEqual([...storage].filter(([key])=>key!==cupKey),before);
+  const broken=JSON.parse(storage.get(cupKey));
+  broken.stages[0].moves=['<img>'];
+  storage.set(cupKey,JSON.stringify(broken));
+  h.click('home');h.click('cup');
+  assert.equal(h.run('tournament.stages[0].moves.length'),0);
+  assert.doesNotMatch(h.nodes.app.innerHTML,/<img>|undefined|NaN/);
+  h.click('home');h.click('go');assert.equal(h.run('S.current.hint'),true);
+});
 test('v1 results and attempts are retained, upcoming multiplications are updated',()=>{
   const storage=new Map(),g=game(storage);
   const prior='kosmiczne.milo-1000-v1';
